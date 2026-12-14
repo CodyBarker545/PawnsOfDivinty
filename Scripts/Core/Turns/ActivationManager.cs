@@ -89,6 +89,15 @@ public sealed class ActivationManager
         ActiveCharacter = character;
     }
 
+    /// <summary>Undoes StartActivation while nothing has been spent, so inspecting a command does not commit the unit.</summary>
+    /// <returns>True when an untouched activation was released; the same team still selects next.</returns>
+    public bool ReleaseUnusedActivation()
+    {
+        if (ActiveCharacter is null || MovementUsed || UtilityActionUsed || MainActionUsed) return false;
+        ActiveCharacter = null;
+        return true;
+    }
+
     /// <summary>Spends the one unsplit movement opportunity. A movement coordinator calls this once, not per tile.</summary>
     public void RecordMovement()
     {

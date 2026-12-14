@@ -5,7 +5,58 @@ namespace PawnsOfDivinity.Tests.Levels;
 
 public class CharacterAnimationStateTests
 {
+    [Fact]
+    public void CounterAndFollowUpQueueBehindBasicThenResumeWalking()
+    {
+        var state = Full();
+        state.Reset();
+        Assert.True(state.Request(CharacterAnimationState.Attack_Basic));
+        Assert.False(state.Request(CharacterAnimationState.Attack_Counter));
+        Assert.False(state.Request(CharacterAnimationState.Attack_FollowUp));
+        Assert.False(state.SetMoving(true));
+        Assert.True(state.Complete(CharacterAnimationState.Attack_Basic));
+        Assert.Equal(CharacterAnimationState.Attack_Counter, state.Current);
+        Assert.True(state.Complete(CharacterAnimationState.Attack_Counter));
+        Assert.Equal(CharacterAnimationState.Attack_FollowUp, state.Current);
+        Assert.True(state.Complete(CharacterAnimationState.Attack_FollowUp));
+        Assert.Equal(CharacterAnimationState.Walk, state.Current);
+    }
+
+    [Fact]
+    public void AuthoredBasicTakesPriorityOverLegacyAttackForMissingVariants()
+    {
+        var state = new CharacterAnimationStateMachine(new[] { CharacterAnimationState.Idle,
+            CharacterAnimationState.Attack, CharacterAnimationState.Attack_Basic });
+        Assert.Equal(CharacterAnimationState.Attack_Basic, state.Resolve(CharacterAnimationState.Attack_Counter));
+        Assert.Equal(CharacterAnimationState.Attack_Basic, state.Resolve(CharacterAnimationState.Attack_Critical));
+        Assert.False(state.Request(CharacterAnimationState.Ability_Cast));
+    }
+
     private static CharacterAnimationStateMachine Full() => new(Enum.GetValues<CharacterAnimationState>());
+    [Fact]
+    public void CinematicFlourishNeverDelaysMovementOrAttack()
+    {
+        var state=Full(); state.Reset();
+        state.Request(CharacterAnimationState.Idle_Flourish);
+        Assert.True(state.SetMoving(true));
+        Assert.Equal(CharacterAnimationState.Walk,state.Current);
+        state.SetMoving(false);
+        state.Request(CharacterAnimationState.Idle_Flourish);
+        Assert.True(state.Request(CharacterAnimationState.Attack_Basic));
+        Assert.Equal(CharacterAnimationState.Attack_Basic,state.Current);
+    }
+
+    [Theory]
+    [InlineData(CharacterAnimationState.Portrait_Flourish, CharacterAnimationState.Portrait_Idle)]
+    [InlineData(CharacterAnimationState.Victory, CharacterAnimationState.Victory_Idle)]
+    [InlineData(CharacterAnimationState.Ability_SmokeBomb, CharacterAnimationState.Idle)]
+    public void CinematicActionsReturnToTheirOwnLoop(CharacterAnimationState action, CharacterAnimationState loop)
+    {
+        var state=Full(); state.Reset();
+        Assert.True(state.Request(action));
+        Assert.True(state.Complete(action));
+        Assert.Equal(loop,state.Current);
+    }
     [Fact]
     public void LocomotionChangesOnlyWhenNeeded()
     {

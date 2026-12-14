@@ -46,7 +46,7 @@ public sealed record SpiritFrostPlacementResult
     }
 }
 
-public enum SpiritFrostMovementOutcome { Unaffected, AlliedMovementUnchanged, TerrainFrostbiteRulesUnresolved }
+public enum SpiritFrostMovementOutcome { Unaffected, AlliedMovementUnchanged, EnemyIce, TerrainFrostbiteRulesUnresolved }
 
 /// <summary>Only the ice interaction, not overall movement permission or a path cost.</summary>
 public sealed record SpiritFrostMovementResult
@@ -66,7 +66,7 @@ public sealed record SpiritFrostMovementResult
 }
 
 /// <summary>Owns created ice only. Terrain Frostbite application and movement execution are deliberately separate.</summary>
-public sealed class SpiritFrostService
+public sealed class SpiritFrostService(bool terrainPenalty = false)
 {
     private readonly List<SpiritFrostArea> _active = new();
     private readonly HashSet<string> _usedIds = new(StringComparer.Ordinal);
@@ -127,7 +127,7 @@ public sealed class SpiritFrostService
         }
         // Creating ice under an enemy also requires an immediate status sequence. Its duration,
         // removal and interaction with an arrow's Frostbite are not settled, so do not half-cast.
-        if (occupants.Any(c => c.TeamId != caster.TeamId))
+        if (!terrainPenalty && occupants.Any(c => c.TeamId != caster.TeamId))
             return Reject(SpiritFrostReason.TerrainFrostbiteRulesUnresolved, area, affected: affected);
         return new(this, SpiritFrostReason.None, area, affected: affected);
 
@@ -144,6 +144,9 @@ public sealed class SpiritFrostService
         return area;
     }
 
+    public bool Slows(Character actor, GridPosition cell) => terrainPenalty &&
+        _active.Any(a => a.OwnerTeamId != actor.TeamId && a.Tiles.Contains(cell));
+
     public bool IsCovered(GridPosition position) => _active.Any(a => a.Tiles.Contains(position));
 
     public SpiritFrostMovementResult EvaluateMovement(Character character, GridPosition position)
@@ -151,7 +154,7 @@ public sealed class SpiritFrostService
         ArgumentNullException.ThrowIfNull(character);
         var areas = _active.Where(a => a.Tiles.Contains(position)).ToArray();
         var outcome = areas.Length == 0 ? SpiritFrostMovementOutcome.Unaffected
-            : areas.Any(a => a.OwnerTeamId != character.TeamId) ? SpiritFrostMovementOutcome.TerrainFrostbiteRulesUnresolved
+            : areas.Any(a => a.OwnerTeamId != character.TeamId) ? (terrainPenalty ? SpiritFrostMovementOutcome.EnemyIce : SpiritFrostMovementOutcome.TerrainFrostbiteRulesUnresolved)
                 : SpiritFrostMovementOutcome.AlliedMovementUnchanged;
         return new(character, position, outcome, areas.Select(a => a.Id));
     }

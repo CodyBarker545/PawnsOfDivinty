@@ -107,7 +107,7 @@ public class CombatReadinessTests
     }
 
     [Fact]
-    public void QualifyingDeadSanctuarySourceRemainsAnExplicitScopeQuestion()
+    public void DeadSanctuarySourceGivesNoBonus()
     {
         var scenario = new CombatScenarioBuilder()
             .AddCharacter("source", "gravebound_colossus", 2, new(5, 4))
@@ -115,8 +115,8 @@ public class CombatReadinessTests
             .AddCharacter("enemy", "nigel", 1, new(5, 5)).Build();
         scenario.Characters["source"].TakeDamage(int.MaxValue);
         var result = SanctuaryOfTheForgotten.Evaluate(scenario.Characters["source"], scenario.Characters["recipient"], scenario.Characters["enemy"]);
-        Assert.False(result.IsResolved); Assert.Equal(SanctuaryReason.SourceDeathUnresolved, result.Reason);
-        Assert.Null(result.DefenseBonus); Assert.Equal(11, scenario.Characters["recipient"].BaseStats.Defense);
+        Assert.True(result.IsResolved); Assert.Equal(SanctuaryReason.SourceDefeated, result.Reason);
+        Assert.Equal(0, result.DefenseBonus); Assert.Equal(11, scenario.Characters["recipient"].BaseStats.Defense);
     }
 
     [Fact]

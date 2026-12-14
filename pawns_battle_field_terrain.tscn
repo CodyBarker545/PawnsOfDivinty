@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://re87gdqdo5rt"]
+
+[ext_resource type="PackedScene" uid="uid://chkeitw6q4gky" path="res://Assets/Meshy/Meshy_AI_stylized_crystal_mono_1120191633_texture.glb" id="2_5ruxs"]
+[ext_resource type="PackedScene" uid="uid://bemquuwaskpd0" path="res://Assets/Meshy/Meshy_AI_teleportation_platfor_1120194533_texture.glb" id="2_7mmuw"]
+[ext_resource type="PackedScene" uid="uid://dnmhc8hp65e3k" path="res://Assets/Meshy/Meshy_AI_GrandAetherSpire_1120043810_image-to-3d-texture.glb" id="2_hsqb6"]
+[ext_resource type="PackedScene" uid="uid://cxgqhw6t2br4u" path="res://Assets/Meshy/Meshy_AI_n64_drawbridge_prop_1120195253_texture.glb" id="3_ny7tw"]
+[ext_resource type="Terrain3DAssets" uid="uid://b27g51tt4rj8w" path="res://Assets/Levels/BattlefieldAuthoring/ImpactFieldPalette.tres" id="assets"]
+[ext_resource type="Script" uid="uid://belk2ovdrtgik" path="res://Assets/Levels/BattlefieldAuthoring/FieldGuides.gd" id="guides"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_c1eb0"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null
+}
+
+[node name="PawnsBattleFieldTerrain" type="Node3D" unique_id=504630296]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1367837984]
+data_directory = "res://Assets/Levels/TerrainData"
+material = SubResource("Terrain3DMaterial_c1eb0")
+assets = ExtResource("assets")
+displacement_sharpness = 0.5
+free_editor_textures = false
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Meshy_AI_n64_drawbridge_prop_1120195253_texture" parent="Terrain3D" unique_id=1051356239 instance=ExtResource("3_ny7tw")]
+transform = Transform3D(22.713522, 0, 0.13892968, 0, 37.02618, 0, -0.09907547, 0, 31.850315, 43.224228, 4.881027, 0.04095936)
+
+[node name="Meshy_AI_n64_drawbridge_prop_1120195253_texture2" parent="Terrain3D" unique_id=1631893513 instance=ExtResource("3_ny7tw")]
+transform = Transform3D(-22.713737, 0, -2.7844694e-06, 0, 37.02618, 0, 1.985698e-06, 0, -31.850618, -43.1399, 4.881027, 0.04095936)
+
+[node name="Meshy_AI_GrandAetherSpire_1120043810_image-to-3d-texture2" parent="Terrain3D" unique_id=934568657 instance=ExtResource("2_hsqb6")]
+transform = Transform3D(3.4699788, 0, 40.332478, 0, 32.43058, 0, -33.308426, 0, 4.2017255, -85.026634, 30.412094, 0.6161995)
+
+[node name="Lanes" type="Node3D" parent="." unique_id=1484999889]
+metadata/cell_size_m = 2.5
+metadata/columns = 30
+
+[node name="UpperForest" type="Node3D" parent="Lanes" unique_id=1174831681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.5)
+metadata/rows = 6
+metadata/size_xz_m = Vector2(75, 15)
+
+[node name="CentralField" type="Node3D" parent="Lanes" unique_id=1445753297]
+metadata/rows = 8
+metadata/size_xz_m = Vector2(75, 20)
+
+[node name="CrystalLandingSite" type="Marker3D" parent="Lanes/CentralField" unique_id=76490768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+
+[node name="Meshy_AI_teleportation_platfor_1120194533_texture" parent="Lanes/CentralField/CrystalLandingSite" unique_id=1875691042 instance=ExtResource("2_7mmuw")]
+transform = Transform3D(10.738622, 0, 0, 0, 1, 0, 0, 0, 10.296124, -17.50911, 1.3124815, -0.03999996)
+
+[node name="Meshy_AI_teleportation_platfor_1120194533_texture2" parent="Lanes/CentralField/CrystalLandingSite" unique_id=2013092352 instance=ExtResource("2_7mmuw")]
+transform = Transform3D(10.738622, 0, 0, 0, 1, 0, 0, 0, 10.296124, 15, 1.272, 0)
+
+[node name="Meshy_AI_stylized_crystal_mono_1120191633_texture" parent="Lanes/CentralField/CrystalLandingSite" unique_id=1191830308 instance=ExtResource("2_5ruxs")]
+transform = Transform3D(-1.3535054, -0.0006094759, -0.037349425, 0, 1.6322511, -0.027321188, 0.030587768, -0.026969241, -1.6527079, -0.018266618, 1.3294432, -0.19175857)
+
+[node name="LowerWarfield" type="Node3D" parent="Lanes" unique_id=2104949154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.5)
+metadata/rows = 6
+metadata/size_xz_m = Vector2(75, 15)
+
+[node name="EditorGuides" type="Node3D" parent="." unique_id=1676180442]
+script = ExtResource("guides")

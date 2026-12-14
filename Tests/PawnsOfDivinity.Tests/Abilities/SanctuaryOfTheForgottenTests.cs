@@ -273,18 +273,17 @@ public class SanctuaryOfTheForgottenTests
     }
 
     [Fact]
-    public void QualifyingSourceDeathDoesNotSilentlyRemoveOrPersistAnUnconfirmedAura()
+    public void AuraEndsWhenItsColossusDies()
     {
         var s = new Setup();
         s.Source.TakeDamage(int.MaxValue);
         var result = SanctuaryOfTheForgotten.Evaluate(s.Source, s.Recipient, s.Attacker);
-        Assert.True(result.ConditionSatisfied);
-        Assert.False(result.IsResolved);
-        Assert.Equal(SanctuaryReason.SourceDeathUnresolved, result.Reason);
-        Assert.Equal(SanctuaryDefenseReason.SourceDeathUnresolved, s.Context.Evaluate(s.Attacker, s.Recipient).Reason);
-        Assert.Throws<SanctuaryDefenseUnresolvedException>(() => s.Combat.Resolve(s.Request()));
-        Assert.Equal(0, s.Random.Calls);
-        Assert.Equal(44, s.Recipient.CurrentHealth);
+        Assert.True(result.IsResolved);
+        Assert.False(result.BonusApplies);
+        Assert.Equal(SanctuaryReason.SourceDefeated, result.Reason);
+        Assert.Equal(11, s.Context.Evaluate(s.Attacker, s.Recipient).EffectiveDefense);
+        s.Combat.Resolve(s.Request());
+        Assert.True(s.Random.Calls > 0);
     }
 
     [Fact]

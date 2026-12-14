@@ -6,6 +6,8 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);github-publish-work/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
+    <!-- The active court loads the script in Assets/Levels. -->
+    <Compile Remove="Scenes\Assets\Levels\HollowCourt\CourtOwnership.cs" />
     <Compile Remove="Tests\**\*.cs" />
     <EmbeddedResource Remove="Tests\**\*" />
     <None Remove="Tests\**\*" />

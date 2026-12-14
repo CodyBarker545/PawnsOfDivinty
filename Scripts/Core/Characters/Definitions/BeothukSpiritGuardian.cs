@@ -50,7 +50,7 @@ public static class BeothukSpiritGuardian
                 AbilityClassification.Active, requiredAction: AbilityActionType.MainAction,
                 range: new(AbilityRangeKind.EquippedWeapon), reuseInterval: 0),
             new AbilityDefinition(WinterHunterId, "Winter Hunter",
-                "+3 physical damage against targets already Frostbitten, including eligible ordinary attacks, counters, " +
+                "+3 physical damage against targets already Frostbitten or standing on terrain that modifies anything, including eligible ordinary attacks, counters, " +
                 "follow-ups and Frostbite Arrow. The hit first applying Frostbite does not retroactively gain this bonus.",
                 AbilityClassification.Passive)
         }

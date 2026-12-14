@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://g5qiflf3aj21"]
+
+[ext_resource type="PackedScene" uid="uid://rrp6okq1fmpi" path="res://Assets/Characters/Generated/N64BeothukSpiritGuardian.glb" id="beothuk_spirit_guardian"]
+[ext_resource type="Script" uid="uid://bw4jsg2mvh7mi" path="res://Scripts/Gameplay/Levels/StaticTacticalCharacter.cs" id="fixture"]
+[ext_resource type="Script" uid="uid://c0dsgpxsagj4p" path="res://Scripts/Gameplay/Levels/CharacterGallery.cs" id="gallery"]
+[ext_resource type="PackedScene" uid="uid://8clknyr8gu8c" path="res://Assets/Characters/Generated/N64GentleGuardian.glb" id="gentle_guardian"]
+[ext_resource type="PackedScene" uid="uid://7ojk3atgad2o" path="res://Assets/Characters/Generated/N64GraveboundColossus.glb" id="gravebound_colossus"]
+[ext_resource type="PackedScene" uid="uid://dyj0va4tg2aso" path="res://Assets/Characters/Generated/N64HoodedAssassin.glb" id="hooded_assassin"]
+[ext_resource type="PackedScene" path="res://Assets/Levels/Environment/OuterKingdom/WorldLighting.tscn" id="lighting"]
+[ext_resource type="PackedScene" uid="uid://wn1cda1n48gg" path="res://Assets/Characters/Generated/N64Nigel.glb" id="nigel"]
+
+[sub_resource type="StandardMaterial3D" id="Stone"]
+albedo_color = Color(0.3, 0.32, 0.36, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="Ground"]
+size = Vector2(60, 40)
+
+[sub_resource type="StandardMaterial3D" id="Ring1"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.28, 0.59, 0.76, 0.86)
+
+[sub_resource type="TorusMesh" id="RingMesh"]
+inner_radius = 0.36
+outer_radius = 0.44
+rings = 24
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Ring2"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.77, 0.36, 0.34, 0.86)
+
+[node name="CharacterGallery" type="Node3D" unique_id=460926068]
+script = ExtResource("gallery")
+
+[node name="WorldLighting" parent="." unique_id=390153187 instance=ExtResource("lighting")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=243698092]
+transform = Transform3D(1, 0, 0, 0, 0.97, 0.242, 0, -0.242, 0.97, 4.4, 5.8, 19.4)
+projection = 1
+current = true
+size = 7.4
+far = 190.0
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1374471146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4471107, -0.17987186, 0.086235285)
+material_override = SubResource("Stone")
+mesh = SubResource("Ground")
+
+[node name="CharacterFixtures" type="Node3D" parent="." unique_id=2123427852]
+
+[node name="hooded_assassin" type="Node3D" parent="CharacterFixtures" unique_id=270554018]
+script = ExtResource("fixture")
+CharacterId = "hooded_assassin"
+DefinitionId = "hooded_assassin"
+DisplayName = "Hooded Assassin"
+TeamId = 1
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/hooded_assassin" unique_id=1686748150]
+
+[node name="Model" parent="CharacterFixtures/hooded_assassin/Facing" unique_id=1642968066 instance=ExtResource("hooded_assassin")]
+process_mode = 4
+transform = Transform3D(0.97058797, 0, 0, 0, 0.97058797, 0, 0, 0, 0.97058797, 0, 0, 0)
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/hooded_assassin" unique_id=1894219614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("Ring1")
+cast_shadow = 0
+mesh = SubResource("RingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/hooded_assassin" unique_id=1328142717]
+visible = false
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/hooded_assassin" unique_id=1723858197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Hooded Assassin"
+font_size = 22
+
+[node name="gentle_guardian" type="Node3D" parent="CharacterFixtures" unique_id=2140245753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0)
+script = ExtResource("fixture")
+CharacterId = "gentle_guardian"
+DefinitionId = "gentle_guardian"
+DisplayName = "Gentle Guardian"
+TeamId = 1
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/gentle_guardian" unique_id=1533011783]
+
+[node name="Model" parent="CharacterFixtures/gentle_guardian/Facing" unique_id=328694271 instance=ExtResource("gentle_guardian")]
+process_mode = 4
+transform = Transform3D(0.970588, 0, 0, 0, 0.970588, 0, 0, 0, 0.970588, 0, 0, 0)
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/gentle_guardian" unique_id=478251583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("Ring1")
+cast_shadow = 0
+mesh = SubResource("RingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/gentle_guardian" unique_id=2105628900]
+visible = false
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/gentle_guardian" unique_id=155034776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Gentle Guardian"
+font_size = 22
+
+[node name="nigel" type="Node3D" parent="CharacterFixtures" unique_id=218229688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, 0)
+script = ExtResource("fixture")
+CharacterId = "nigel"
+DefinitionId = "nigel"
+DisplayName = "Nigel"
+TeamId = 2
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/nigel" unique_id=1006350697]
+
+[node name="Model" parent="CharacterFixtures/nigel/Facing" unique_id=516531203 instance=ExtResource("nigel")]
+process_mode = 4
+transform = Transform3D(0.9705882, 0, 0, 0, 0.9705882, 0, 0, 0, 0.9705882, 0, 0, 0)
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/nigel" unique_id=1436008554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("Ring2")
+cast_shadow = 0
+mesh = SubResource("RingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/nigel" unique_id=1131069974]
+visible = false
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/nigel" unique_id=239348646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Nigel"
+font_size = 22
+
+[node name="gravebound_colossus" type="Node3D" parent="CharacterFixtures" unique_id=204947781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 0)
+script = ExtResource("fixture")
+CharacterId = "gravebound_colossus"
+DefinitionId = "gravebound_colossus"
+DisplayName = "Gravebound Colossus"
+TeamId = 2
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/gravebound_colossus" unique_id=290827315]
+
+[node name="Model" parent="CharacterFixtures/gravebound_colossus/Facing" unique_id=1765656540 instance=ExtResource("gravebound_colossus")]
+process_mode = 4
+transform = Transform3D(0.69, 0, 0, 0, 0.69, 0, 0, 0, 0.69, 0, 0, 0)
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/gravebound_colossus" unique_id=365775109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("Ring2")
+cast_shadow = 0
+mesh = SubResource("RingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/gravebound_colossus" unique_id=1042441136]
+visible = false
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/gravebound_colossus" unique_id=794006554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Gravebound Colossus"
+font_size = 22
+
+[node name="beothuk_spirit_guardian" type="Node3D" parent="CharacterFixtures" unique_id=44158703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 0, 0)
+script = ExtResource("fixture")
+CharacterId = "beothuk_spirit_guardian"
+DefinitionId = "beothuk_spirit_guardian"
+DisplayName = "Beothuk Spirit Guardian"
+TeamId = 1
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/beothuk_spirit_guardian" unique_id=1906604064]
+
+[node name="Model" parent="CharacterFixtures/beothuk_spirit_guardian/Facing" unique_id=1225323705 instance=ExtResource("beothuk_spirit_guardian")]
+process_mode = 4
+transform = Transform3D(0.9705882, 0, 0, 0, 0.9705882, 0, 0, 0, 0.9705882, 0, 0, 0)
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/beothuk_spirit_guardian" unique_id=540556499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("Ring1")
+cast_shadow = 0
+mesh = SubResource("RingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/beothuk_spirit_guardian" unique_id=824821356]
+visible = false
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/beothuk_spirit_guardian" unique_id=738513519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Beothuk Spirit Guardian"
+font_size = 22

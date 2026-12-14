@@ -347,14 +347,13 @@ public class MovementActionExecutorTests
     }
 
     [Fact]
-    public void PositionDependentSanctuaryFailureIsDetectedBeforeTheReactionStepCommits()
+    public void ADeadColossusDoesNotBlockTheReactionStep()
     {
         var s = new Setup(); s.Prepare();
         s.SecondOwner.SetTacticalPosition(new(3, 2)); s.SecondOwner.TakeDamage(int.MaxValue);
         var result = s.Executor.Execute(s.Request());
-        Assert.Equal(MovementOutcome.UnresolvedRule, result.Outcome);
-        Assert.Contains("SourceDeathUnresolved", result.Reason);
-        Assert.Empty(result.TraversedPath); Assert.False(s.Activations.MovementUsed); Assert.Equal(0, s.Random.Calls);
+        Assert.NotEqual(MovementOutcome.UnresolvedRule, result.Outcome);
+        Assert.NotEmpty(result.Reactions); Assert.True(s.Activations.MovementUsed);
     }
 
     [Fact]

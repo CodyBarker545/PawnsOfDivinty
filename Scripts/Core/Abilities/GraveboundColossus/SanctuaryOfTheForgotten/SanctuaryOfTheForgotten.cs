@@ -8,7 +8,7 @@ namespace PawnsOfDivinity.Core.Abilities;
 public enum SanctuaryReason
 {
     Applies, NotPassiveOwner, RecipientNotAlly, SourceExcluded, RecipientDefeated, AttackerNotEnemy,
-    AttackerDefeated, OutsideRadius, AttackerNotAdjacent, MissingPosition, SourceDeathUnresolved
+    AttackerDefeated, OutsideRadius, AttackerNotAdjacent, MissingPosition, SourceDefeated
 }
 
 /// <summary>The condition for one incoming attack, captured without storing a buff on its recipient.</summary>
@@ -24,7 +24,7 @@ public sealed record SanctuaryEvaluation
     public long? AttackerDistance { get; }
     public bool? ConditionSatisfied { get; }
     public SanctuaryReason Reason { get; }
-    public bool IsResolved => Reason is not (SanctuaryReason.MissingPosition or SanctuaryReason.SourceDeathUnresolved);
+    public bool IsResolved => Reason != SanctuaryReason.MissingPosition;
     public bool BonusApplies => Reason == SanctuaryReason.Applies;
     public int? DefenseBonus => IsResolved ? (BonusApplies ? 3 : 0) : null;
 
@@ -62,6 +62,8 @@ public static class SanctuaryOfTheForgotten
         ArgumentNullException.ThrowIfNull(attacker);
         long? recipientDistance = null, attackerDistance = null;
         if (!IsPassiveOwner(source)) return Result(SanctuaryReason.NotPassiveOwner, false);
+        // Designer ruling, 14 December 2026: the aura ends when its Colossus dies.
+        if (source.IsDefeated) return Result(SanctuaryReason.SourceDefeated, false);
         if (source.Id == recipient.Id) return Result(SanctuaryReason.SourceExcluded, false);
         if (source.TeamId != recipient.TeamId) return Result(SanctuaryReason.RecipientNotAlly, false);
         if (recipient.IsDefeated) return Result(SanctuaryReason.RecipientDefeated, false);
@@ -74,9 +76,6 @@ public static class SanctuaryOfTheForgotten
         if (positions(attacker) is not { } incoming) return Result(SanctuaryReason.MissingPosition, null);
         attackerDistance = center.ManhattanDistanceTo(incoming);
         if (attackerDistance != 1) return Result(SanctuaryReason.AttackerNotAdjacent, false);
-        // Section 10 preserves effects placed on other characters, but does not explicitly
-        // settle this continuously calculated aura after source death. Do not guess persistence.
-        if (source.IsDefeated) return Result(SanctuaryReason.SourceDeathUnresolved, true);
         return Result(SanctuaryReason.Applies, true);
 
         SanctuaryEvaluation Result(SanctuaryReason reason, bool? condition)

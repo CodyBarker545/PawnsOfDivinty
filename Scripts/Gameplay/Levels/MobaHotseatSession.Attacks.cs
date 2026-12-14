@@ -12,6 +12,7 @@ public sealed record MobaAttackPreview(BattlefieldOutcome Outcome,string Reason,
     long? Distance=null,int? MinimumRange=null,int? MaximumRange=null,int? HitChance=null,int? EstimatedOpeningDamage=null)
 {
     public bool CanExecute=>Outcome==BattlefieldOutcome.Ready;
+    public IReadOnlyList<CombatExchangeResolver.ForecastStrike> Strikes {get;init;}=Array.Empty<CombatExchangeResolver.ForecastStrike>();
 }
 
 public sealed partial class MobaHotseatSession
@@ -26,10 +27,27 @@ public sealed partial class MobaHotseatSession
     public MobaHotseatSession CreateResetSession(IRandomRollProvider? random=null,IActivationTimeSource? timeSource=null)
     {
         if(!CanResetMatch)throw new InvalidOperationException("Wait for combat resolution before resetting.");
-        return new(_layout,StartingPlayer,random,_developmentOpenTargeting,Victory.Profile,ActivationTimer.Configuration,timeSource??_timeSource,AssassinProfile,FreeTesting);
+        return new(_layout,StartingPlayer,random,_developmentOpenTargeting,Victory.Profile,ActivationTimer.Configuration,timeSource??_timeSource,AssassinProfile,FreeTesting,TreeEvasion);
     }
+    public const int DefaultTreeEvasion=20;
+    /// <summary>DEV amount: hit-chance points removed against any unit standing on a tree tile.</summary>
+    public int TreeEvasion {get;}
+    public bool InTrees(GridPosition cell)=>_layout.TreeCover.Contains(cell);
+    /// <summary>Ice, smoke, Spectral Walls, trees and slow ground: any tile that changes something, whoever placed it.</summary>
+    public bool IsModifyingTerrain(GridPosition cell)=>ActiveFields.Any(f=>f.Tiles.Contains(cell))
+        ||(TreeEvasion>0&&InTrees(cell))||_layout.RoughGround.Contains(cell);
+    /// <summary>DEV: smoke and trees do not add up; the better one applies.</summary>
+    public int Dodge(Character c)=>c.TacticalPosition is not { } cell?0:
+        Math.Max(SmokeVeil.GetEvasionModifier(c,cell,Smoke),InTrees(cell)?TreeEvasion:0);
+    private string? DodgeLabel(Character c)=>Dodge(c) is var dodge and >0
+        ?$"{(SmokeVeil.GetEvasionModifier(c,c.TacticalPosition!.Value,Smoke)==dodge?"Smoke Veil":"Trees")} +{dodge} dodge":null;
     public bool CanAttack=>SelectedCharacter is { } c&&CanSelect(c.Id)
         &&(Activations.ActiveCharacter is null||Activations.CanUseMainAction);
+
+    public WeaponCategory VisibleEquipment(string fixtureId) =>
+        DisarmEligibility.GetEffectiveAttack(Characters[fixtureId], _loadouts[fixtureId], AssassinProfile.Unarmed).Category;
+
+    public string EquippedAttackName(string fixtureId)=>_loadouts[fixtureId].Category.ToString();
 
     private void InitializeCombat(CombatExchangeResolver combat,bool developmentOpenTargeting)
     {
@@ -42,22 +60,72 @@ public sealed partial class MobaHotseatSession
         using var timing=BeginTimedCommand();if(!timing.Accepted)return new(BattlefieldOutcome.Rejected,"Activation timed out; targeting cancelled.");
         if(!CanAttack)return new(BattlefieldOutcome.Rejected,"Selected unit has no available basic attack.");
         if(Activations.ActiveCharacter is null)Activations.StartActivation(SelectedCharacter!);
-        return new(BattlefieldOutcome.Completed,"Choose an enemy, review the opening estimate, then Confirm Attack.");
+        return new(BattlefieldOutcome.Completed,"Choose an enemy pawn to open the battle forecast.");
+    }
+    private bool MapAllowsAttack(GridPosition from,GridPosition to)=>
+        MovementMap.IsValidPosition(from)==true&&MovementMap.IsValidPosition(to)==true&&_layout.HasClearSight(from,to);
+
+    /// <summary>
+    /// Tiles the selected unit's basic attack can reach. With no standing cell this covers its current tile and
+    /// every reachable destination. Read-only range information: each target is still validated by PreviewAttack.
+    /// </summary>
+    public IReadOnlySet<GridPosition> AttackableCells(GridPosition? standing=null)
+    {
+        var cells=new HashSet<GridPosition>();
+        if(!CanAttack||!_developmentOpenTargeting||SelectedCharacter is not {TacticalPosition:{ } origin} actor)return cells;
+        // Disarmed without a configured unarmed attack: no legal attack, so no range to show.
+        if(!DisarmEligibility.CanUseEquippedWeapon(actor)&&AssassinProfile.Unarmed is null)return cells;
+        var attack=DisarmEligibility.GetEffectiveAttack(actor,_loadouts[actor.Id],AssassinProfile.Unarmed);
+        var allies=Characters.Values.Where(c=>!c.IsDefeated&&c.TeamId==actor.TeamId&&c!=actor&&c.TacticalPosition is not null)
+            .Select(c=>c.TacticalPosition!.Value).ToHashSet();
+        IEnumerable<GridPosition> stands=standing is { } only?new[]{only}:ReachableDestinations().Keys.Append(origin);
+        int reach=attack.MaximumRange;
+        foreach(var from in stands)
+        for(int dy=-reach;dy<=reach;dy++)
+        for(int dx=-(reach-Math.Abs(dy));dx<=reach-Math.Abs(dy);dx++)
+        {
+            int distance=Math.Abs(dx)+Math.Abs(dy);
+            if(distance==0||distance<attack.MinimumRange)continue;
+            var to=new GridPosition(from.X+dx,from.Y+dy);
+            if(cells.Contains(to)||!_layout.Board.Contains(to)||allies.Contains(to)||!MapAllowsAttack(from,to))continue;
+            cells.Add(to);
+        }
+        return cells;
+    }
+    /// <summary>Whether a visible enemy is in basic-attack range of the selected unit's current tile. Starts no activation.</summary>
+    public bool HasAttackTarget
+    {
+        get
+        {
+            if(SelectedCharacter is not {TacticalPosition:{ } cell} actor)return false;
+            var range=AttackableCells(cell);
+            if(range.Count==0)return false;
+            var restrictions=Activations.ActionRestrictions;
+            var taunt=restrictions.GetActive(actor.Id);
+            if(taunt is not null&&restrictions.SourceDefinitelyInvalid(taunt))taunt=null;
+            return Characters.Values.Any(c=>!c.IsDefeated&&c.TeamId!=actor.TeamId&&c.TacticalPosition is { } at&&range.Contains(at)
+                &&(taunt is null||taunt.SourceCharacterId==c.Id)&&SmokeVisibility.CanTargetThroughVisibility(actor,Visibility(c.Id),false));
+        }
     }
     private (AttackIntent Intent,CombatExchangeRequest Request,AttackConfiguration Attack) AttackContext(Character actor,Character target,string actionId="ordinary_attack")
     {
         var attack=DisarmEligibility.GetEffectiveAttack(actor,_loadouts[actor.Id],AssassinProfile.Unarmed);
         var counter=DisarmEligibility.GetEffectiveAttack(target,_loadouts[target.Id],AssassinProfile.Unarmed);
+        // Capture legality before the synchronous command marks the session busy.
+        bool requiredTargetAvailable=Activations.ActionRestrictions.GetActive(actor.Id)!=null&&HasAttackTarget;
         var intent=new AttackIntent(actor,target,actionId,Activations,true,
             new(AbilityTargetType.Character,false,AbilityTargetTeam.Enemy,true,true,false,false),
+            requiredAttack:()=>Activations.ActionRestrictions.GetActive(actor.Id) is { } taunt
+                ?new(taunt.SourceCharacterId,true,true,requiredTargetAvailable):null,
             mapTargetLegal:()=>_developmentOpenTargeting
-                ?MovementMap.IsValidPosition(actor.TacticalPosition!.Value)==true&&MovementMap.IsValidPosition(target.TacticalPosition!.Value)==true&&_layout.HasClearSight(actor.TacticalPosition.Value,target.TacticalPosition.Value)&&SmokeVisibility.CanTargetThroughVisibility(actor,Visibility(target.Id),false)
+                ?MapAllowsAttack(actor.TacticalPosition!.Value,target.TacticalPosition!.Value)&&SmokeVisibility.CanTargetThroughVisibility(actor,Visibility(target.Id),false)
                 :null);
         var request=new CombatExchangeRequest(actor,target,attack.Type,attack.Power,attack.Category,counter.Category,attack.BaseAccuracy,
             counter.Type,counter.Power,counter.BaseAccuracy,counter.MinimumRange,counter.MaximumRange,
             checked((int)actor.TacticalPosition!.Value.ManhattanDistanceTo(target.TacticalPosition!.Value)),true,false,
             IncomingAttackPermitsFollowUps:true,AttackerUnarmedAttack:AssassinProfile.Unarmed,DefenderUnarmedAttack:AssassinProfile.Unarmed,
-            OpeningEvasionModifier:SmokeVeil.GetEvasionModifier(target,target.TacticalPosition!.Value,Smoke),CounterattackEvasionModifier:SmokeVeil.GetEvasionModifier(actor,actor.TacticalPosition!.Value,Smoke),Sanctuary:SanctuaryDefenseContext.FromActivations(Activations));
+            OpeningEvasionModifier:Dodge(target),CounterattackEvasionModifier:Dodge(actor),Sanctuary:SanctuaryDefenseContext.FromActivations(Activations),
+            AttackerOnModifyingTerrain:IsModifyingTerrain(actor.TacticalPosition!.Value),DefenderOnModifyingTerrain:IsModifyingTerrain(target.TacticalPosition!.Value));
         return(intent,request,attack);
     }
     public MobaAttackPreview PreviewAttack(string targetId)
@@ -81,9 +149,10 @@ public sealed partial class MobaHotseatSession
                 return Reject(unresolved?BattlefieldOutcome.Unresolved:BattlefieldOutcome.Rejected,$"{preview.Validation.Outcome}: {reason}");
             }
             var r=context.Request;var a=context.Attack;
-            var opening=CombatExchangeResolver.PrepareStrike(a.Type,actor,target,a.Power,a.Category,r.DefenderWeapon,a.BaseAccuracy,r.OpeningEvasionModifier,r.Sanctuary);
-            return new(BattlefieldOutcome.Ready,"Opening estimate only. Counters and follow-ups can change total damage. DEV loadouts.",actor.Id,target.Id,
-                r.Distance,a.MinimumRange,a.MaximumRange,opening.HitChance,opening.CandidateDamage);
+            var strikes=CombatExchangeResolver.Forecast(r);
+            var opening=strikes[0];
+            return new(BattlefieldOutcome.Ready,"Review the potential strikes, then choose Fight or Back.",actor.Id,target.Id,
+                r.Distance,a.MinimumRange,a.MaximumRange,opening.HitChance,opening.Damage) {Strikes=strikes};
         }
         catch(Exception error) when(error is ArgumentException or InvalidOperationException or OverflowException)
         {return Reject(BattlefieldOutcome.Unresolved,error.Message);}

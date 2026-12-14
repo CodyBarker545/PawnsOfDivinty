@@ -1,0 +1,62 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://Assets/Levels/GoldMine/MineWorks.scn" id="works"]
+[ext_resource type="Shader" path="res://Assets/Levels/GoldMine/Outflow.gdshader" id="water"]
+[ext_resource type="Terrain3DAssets" path="res://Assets/Levels/GoldMine/MineGround.tres" id="assets"]
+[ext_resource type="Script" path="res://Assets/Levels/GoldMine/GoldMineLane.gd" id="lane_script"]
+[sub_resource type="Terrain3DMaterial" id="terrainMat"]
+show_checkered = false
+show_colormap = false
+world_background = 0
+[sub_resource type="ShaderMaterial" id="stream"]
+shader = ExtResource("water")
+[sub_resource type="PlaneMesh" id="channel"]
+material = SubResource("stream")
+size = Vector2(1.35, 8.8)
+subdivide_width = 8
+subdivide_depth = 100
+[node name="GoldMineLane" type="Node3D"]
+script = ExtResource("lane_script")
+[node name="MineTerrain" type="Terrain3D" parent="."]
+region_size = 256
+vertex_spacing = 0.25
+data_directory = "res://Assets/Levels/GoldMine/Regions"
+material = SubResource("terrainMat")
+assets = ExtResource("assets")
+free_editor_textures = false
+collision_mode = 0
+[node name="MineWorks" parent="." instance=ExtResource("works")]
+[node name="TunnelOutflow" type="MeshInstance3D" parent="."]
+position = Vector3(16,-1.842,25.4)
+mesh = SubResource("channel")
+cast_shadow = 0
+[node name="Lantern1" type="OmniLight3D" parent="."]
+position = Vector3(14.48, -0.27, 24.17)
+light_color = Color(1,0.57,0.22,1)
+light_energy = 0.58
+omni_range = 3.3
+[node name="Lantern2" type="OmniLight3D" parent="."]
+position = Vector3(17.52, -0.27, 24.17)
+light_color = Color(1,0.57,0.22,1)
+light_energy = 0.58
+omni_range = 3.3
+[node name="Lantern3" type="OmniLight3D" parent="."]
+position = Vector3(7.12, -0.88, 25.25)
+light_color = Color(1,0.57,0.22,1)
+light_energy = 0.58
+omni_range = 3.3
+[node name="Lantern4" type="OmniLight3D" parent="."]
+position = Vector3(24.88, -0.88, 25.25)
+light_color = Color(1,0.57,0.22,1)
+light_energy = 0.58
+omni_range = 3.3
+[node name="Lantern5" type="OmniLight3D" parent="."]
+position = Vector3(2, -0.63, 24.080000000000002)
+light_color = Color(1,0.57,0.22,1)
+light_energy = 0.58
+omni_range = 3.3
+[node name="Lantern6" type="OmniLight3D" parent="."]
+position = Vector3(29.4, -0.63, 24.080000000000002)
+light_color = Color(1,0.57,0.22,1)
+light_energy = 0.58
+omni_range = 3.3
+

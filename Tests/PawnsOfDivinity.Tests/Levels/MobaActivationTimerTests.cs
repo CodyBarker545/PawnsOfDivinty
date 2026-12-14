@@ -94,10 +94,71 @@ public class MobaActivationTimerTests
         var newer=s.HoldClockForCombatPresentation("hit")!;Assert.False(s.AcknowledgeCombatClockPresentation(token));
         Assert.True(s.AcknowledgeCombatClockPresentation(newer));Tick(s,t,2);Assert.Equal(28,s.ActivationTimer.RemainingSeconds);Assert.Equal(0,s.TimeoutCount);
     }
+    [Fact] public void TimeUpKeepsAWalkedMoveAndCapturesWhereTheUnitStands()
+    {
+        var t=new Time();var s=Match(t);s.Characters["hooded_assassin"].SetTacticalPosition(new(19,10));s.Select("hooded_assassin");
+        s.TimeoutIntent=new("hooded_assassin",s.PreviewMovement(new(20,10)),true);Tick(s,t,30);
+        Assert.Equal(new GridPosition(20,10),s.Characters["hooded_assassin"].TacticalPosition);Assert.Equal(1,s.Control.Castle("red_forward").OwnerTeamId);
+        Assert.True(s.Characters["hooded_assassin"].HasActedThisRound);Assert.False(s.IsPresentationBusy);
+        Assert.Equal(2,s.CurrentPlayer);Assert.Equal(1,s.TimeoutCount);Assert.Equal(30,s.ActivationTimer.RemainingSeconds);Assert.Null(s.TimeoutIntent);
+    }
+    [Fact] public void TimeUpOnAHoveredTileMovesThereAndHoldsTheNextClockWhileItWalks()
+    {
+        var t=new Time();var s=Match(t);s.Select("hooded_assassin");var tile=s.ReachableDestinations().First().Key;
+        s.TimeoutIntent=new("hooded_assassin",s.PreviewMovement(tile));Tick(s,t,30);
+        Assert.Equal(tile,s.Characters["hooded_assassin"].TacticalPosition);Assert.Equal(2,s.CurrentPlayer);Assert.True(s.IsPresentationBusy);
+        Tick(s,t,100);Assert.Equal(30,s.ActivationTimer.RemainingSeconds);
+        var move=s.PendingVisualMovement!;s.AcknowledgeVisualMovement(move.RequestId,tile);Assert.False(s.IsPresentationBusy);
+    }
+    [Theory] [InlineData(false)] [InlineData(true)]
+    public void TimeUpWhileReadingTheForecastAttacksOnce(bool afterMoving)
+    {
+        var t=new Time();var s=Match(t);AttackPositions(s);MobaMovementPlan? plan=null;
+        if(afterMoving){s.Characters["hooded_assassin"].SetTacticalPosition(new(13,10));plan=s.PreviewMovement(new(14,10));}
+        s.TimeoutIntent=new("hooded_assassin",plan,afterMoving,AttackTargetId:"nigel");t.Advance(30);
+        Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteBasicAttack("late-click","nigel").Outcome); // The clock already attacked.
+        var record=Assert.Single(s.CombatHistory.Records);Assert.Equal(record.RequestId,s.LastTimeoutCombatId);
+        Assert.Equal(new GridPosition(14,10),s.Characters["hooded_assassin"].TacticalPosition);
+        Assert.True(s.Characters["nigel"].CurrentHealth<s.Characters["nigel"].BaseStats.MaxHealth);
+        Assert.True(s.Characters["hooded_assassin"].HasActedThisRound);Assert.Equal(2,s.CurrentPlayer);Assert.Equal(1,s.TimeoutCount);
+        for(int i=0;i<3;i++)s.UpdateActivationTimer();Assert.Single(s.CombatHistory.Records);
+    }
+    [Fact] public void TimeUpWithATargetThatIsNoLongerLegalJustEndsTheActivation()
+    {
+        var t=new Time();var s=Match(t);AttackPositions(s);s.Characters["nigel"].SetTacticalPosition(new(18,10));
+        s.TimeoutIntent=new("hooded_assassin",AttackTargetId:"nigel");Tick(s,t,30);
+        Assert.Empty(s.CombatHistory.Records);Assert.Null(s.LastTimeoutCombatId);Assert.True(s.Characters["hooded_assassin"].HasActedThisRound);Assert.Equal(2,s.CurrentPlayer);
+    }
+    [Fact] public void TimeUpIgnoresAnIntentForAnotherUnit()
+    {
+        var t=new Time();var s=Match(t);s.Select("hooded_assassin");var plan=s.PreviewMovement(s.ReachableDestinations().First().Key)!;
+        s.Select("gentle_guardian");var start=s.Characters["hooded_assassin"].TacticalPosition;
+        s.TimeoutIntent=new("hooded_assassin",plan,true);Tick(s,t,30);
+        Assert.Equal(start,s.Characters["hooded_assassin"].TacticalPosition);Assert.True(s.Characters["gentle_guardian"].HasActedThisRound);
+    }
+    [Fact] public void TimeUpOnATeleportTileTeleports()
+    {
+        var t=new Time();var s=Match(t);s.Characters["hooded_assassin"].SetTacticalPosition(new(19,10));s.Select("hooded_assassin");
+        var capture=s.MoveTo(new(20,10));s.AcknowledgeVisualMovement(capture.RequestId,new(20,10));NextRound(s);s.Select("hooded_assassin");s.BeginTransferTargeting();
+        s.TimeoutIntent=new("hooded_assassin",Teleport:s.PreviewTransfer("blue_forward",new(7,12)).Plan);Tick(s,t,30);
+        Assert.Equal(new GridPosition(7,12),s.Characters["hooded_assassin"].TacticalPosition);Assert.Equal(2,s.CurrentPlayer);Assert.Equal(1,s.TimeoutCount);
+    }
+    [Fact] public void TimeUpOnAnAbilityTileCastsIt()
+    {
+        var t=new Time();var s=Match(t);s.Characters["hooded_assassin"].SetTacticalPosition(new(14,10));s.Select("hooded_assassin");
+        Assert.Equal(BattlefieldOutcome.Completed,s.BeginAssassinAbility(PawnsOfDivinity.Core.Characters.Definitions.HoodedAssassin.SmokeBombId).Outcome);
+        s.TimeoutIntent=new("hooded_assassin",AbilityDestination:new(13,10));Tick(s,t,30);
+        Assert.Equal(new GridPosition(13,10),s.Characters["hooded_assassin"].TacticalPosition);Assert.Single(s.Smoke.ActiveAreas);Assert.Equal(2,s.CurrentPlayer);
+    }
+    private static void NextRound(MobaHotseatSession s)
+    {
+        s.EndSelectedActivation();
+        for(int round=s.Round;s.Round==round;){s.Select(s.Characters.Values.First(c=>s.CanSelect(c.Id)).Id);s.EndSelectedActivation();}
+    }
     [Fact] public void TransferTargetingTimeoutCancelsUnconfirmedTransferWithoutMoving()
     {
         var t=new Time();var s=Match(t);s.Characters["hooded_assassin"].SetTacticalPosition(new(19,10));s.Select("hooded_assassin");
-        var capture=s.MoveTo(new(20,10));s.AcknowledgeVisualMovement(capture.RequestId,new(20,10));s.BeginTransferTargeting();
+        var capture=s.MoveTo(new(20,10));s.AcknowledgeVisualMovement(capture.RequestId,new(20,10));NextRound(s);s.Select("hooded_assassin");s.BeginTransferTargeting();
         var plan=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;Assert.NotNull(plan);t.Advance(30);
         Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteTransfer("late",plan).Outcome);Assert.Equal(new GridPosition(20,10),s.Characters["hooded_assassin"].TacticalPosition);
         Assert.Equal(2,s.CurrentPlayer);Assert.True(s.Characters["hooded_assassin"].HasActedThisRound);Assert.False(s.Activations.MainActionUsed);
@@ -105,7 +166,7 @@ public class MobaActivationTimerTests
     [Fact] public void TransferExecutionPausesClockAndHandsOffWithFullNextAllowance()
     {
         var t=new Time();var s=Match(t);s.Characters["hooded_assassin"].SetTacticalPosition(new(19,10));s.Select("hooded_assassin");
-        var capture=s.MoveTo(new(20,10));s.AcknowledgeVisualMovement(capture.RequestId,new(20,10));s.BeginTransferTargeting();
+        var capture=s.MoveTo(new(20,10));s.AcknowledgeVisualMovement(capture.RequestId,new(20,10));NextRound(s);s.Select("hooded_assassin");s.BeginTransferTargeting();
         var plan=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;Tick(s,t,29.9);bool observed=false;
         t.DuringRead=()=>{if(!s.CanResetMatch&&s.ActivationTimer.Pause==ActivationTimerPause.Command){observed=true;t.Advance(60);}};
         Assert.Equal(BattlefieldOutcome.Completed,s.ExecuteTransfer("near-zero",plan).Outcome);t.DuringRead=null;
@@ -172,7 +233,7 @@ public class MobaActivationTimerTests
         var t=new Time();var s=Match(t);s.Characters["hooded_assassin"].SetTacticalPosition(new(14,10));s.Characters["nigel"].SetTacticalPosition(new(15,10));
         var restriction=new TauntRestriction("timer-test-taunt","test-effect","nigel","hooded_assassin",1,1);
         Assert.True(s.Activations.ActionRestrictions.Apply(restriction).Applied);s.Select("hooded_assassin");s.BeginAttackTargeting();
-        Assert.Throws<InvalidOperationException>(()=>s.EndSelectedActivation());int hp=s.Characters["nigel"].CurrentHealth;
+        Assert.Equal(BattlefieldOutcome.Rejected,s.EndSelectedActivation().Outcome);int hp=s.Characters["nigel"].CurrentHealth;
         Tick(s,t,30);Assert.Equal(2,s.CurrentPlayer);Assert.Equal(1,s.TimeoutCount);Assert.False(s.RequiresManualRecovery);
         Assert.Equal(hp,s.Characters["nigel"].CurrentHealth);Assert.Empty(s.CombatHistory.Records);Assert.False(s.Activations.MainActionUsed);
         Assert.NotNull(s.Activations.ActionRestrictions.GetActive("hooded_assassin"));

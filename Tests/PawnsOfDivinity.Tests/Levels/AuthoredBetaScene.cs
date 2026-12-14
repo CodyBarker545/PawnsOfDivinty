@@ -10,6 +10,7 @@ internal static class AuthoredBetaScene
 {
     private static readonly Lazy<AuthoredLevelData> Snapshot=new(() => Extract("Scenes/Battlefields/MobaBeta/MobaBetaBattlefield.tscn"));
     internal static readonly Lazy<MobaBetaLayout> Cliffside = new(() => new(Extract("Scenes/Battlefields/CliffsideArena/CliffsideArena.tscn")));
+    internal static readonly Lazy<MobaBetaLayout> HollowCourt = new(() => new(Extract("Scenes/CliffsideArenaHollowCourt.tscn")));
     public static AuthoredLevelData Data=>Snapshot.Value;
     public static MobaBetaLayout Layout=>new(Data);
     // Explicit historical 3v3 adapter fixtures retain the B.1/B.2 regression scenarios while
@@ -46,7 +47,7 @@ internal static class AuthoredBetaScene
                 CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
             foreach(string arg in new[]{"--headless","--path",root.FullName,"--log-file",Path.Combine(temp,"godot.log"),
                 scenePath,"--",(scenePath.Contains("CliffsideArena") ? "--export-authored-layout=" : "--export-beta-layout=")+output})start.ArgumentList.Add(arg);
-            if (scenePath.Contains("CliffsideArena"))
+            if (scenePath.EndsWith("/CliffsideArena.tscn"))
             {
                 start.ArgumentList.Add("--verify-stair-preview");
                 start.ArgumentList.Add("--verify-tile-picking");

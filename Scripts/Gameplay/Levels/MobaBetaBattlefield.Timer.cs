@@ -29,7 +29,7 @@ public partial class MobaBetaBattlefield
         if(Session.FreeTesting){_timerEnabled.Disabled=true;_timerPause.Disabled=true;return;}
         if(_seenTimeout!=Session.TimeoutCount)
         {
-            _seenTimeout=Session.TimeoutCount;_pendingSelection=null;_attackMode=false;_attackTargetId=null;_transferMode=false;_hoverPlan=null;
+            _seenTimeout=Session.TimeoutCount;PresentTimeoutOutcome();_pendingSelection=null;_attackMode=false;_attackTargetId=null;_transferMode=false;_hoverPlan=null;
             CancelAbilityUi();
             _message.Text=Session.LastTimeoutMessage;
         }
@@ -43,9 +43,31 @@ public partial class MobaBetaBattlefield
     }
     private void AdvanceActivationClock()
     {
-        if(_combatClockToken is { } token&&_combatHud.FloatingCount==0)
+        if(_combatClockToken is { } token&&!_combatHud.CombatPlaying&&_combatHud.FloatingCount==0)
         {Session.AcknowledgeCombatClockPresentation(token);_combatClockToken=null;}
+        Session.TimeoutIntent=CurrentIntent();
         Session.UpdateActivationTimer();
+    }
+    /// <summary>What the player is looking at right now: a chosen option first, otherwise the one under the cursor.</summary>
+    private MobaTimeoutIntent? CurrentIntent()
+    {
+        if(Session.SelectedFixtureId is not { } actor)return null;
+        var intent=new MobaTimeoutIntent(actor,_plannedMove??_hoverPlan,_plannedMove is not null);
+        if(_transferMode)return intent with {Move=null,Teleport=_transferPlans.FirstOrDefault(p=>p.DeploymentCell==_hoverCell)};
+        if(_attackMode)return intent with {AttackTargetId=_attackTargetId??_hoverUnit};
+        if(!_abilityMode)return intent;
+        return Session.TargetedAbilityId!=PawnsOfDivinity.Core.Characters.Definitions.GentleGuardian.HealingLightId
+            ?intent with {AbilityDestination=_abilityDestination??_hoverCell}:intent with {AbilityTargetId=_abilityTarget??_hoverUnit};
+    }
+    /// <summary>Shows what the session did at zero. Positions and damage are already final here.</summary>
+    private void PresentTimeoutOutcome()
+    {
+        _plannedMove=null;Session.StagedMovementPresenting=false;
+        if(FindPawn(Session.LastTimeoutActorId) is not { } view)return;
+        if(Session.PendingVisualMovement is { } move&&move.ActorId==view.CharacterId)view.PresentMovement(move,Layout.Board);
+        else view.ReconcileToRuntime(Layout.Board);
+        if(Session.LastTimeoutCombatId is { } id&&Session.CombatHistory.Records.LastOrDefault(r=>r.RequestId==id) is { } record)
+        {_combatClockToken=Session.HoldClockForCombatPresentation(id);_combatHud.Present(record);}
     }
     private SmokeTime UseTimerSmokeClock()
     {
@@ -71,10 +93,25 @@ public partial class MobaBetaBattlefield
         Session.Characters["hooded_assassin"].SetTacticalPosition(new(14,10));Session.Characters["nigel"].SetTacticalPosition(new(15,10));
         foreach(var id in new[]{"hooded_assassin","nigel"})_fixtures.Single(f=>f.CharacterId==id).ReconcileToRuntime(Layout.Board);
         RunCommand(()=>Session.Select("hooded_assassin"));ToggleAttackMode();_attackTargetId="nigel";RefreshMatchHud();int hp=Session.Characters["nigel"].CurrentHealth;
-        Step(duration);Check(!_attackMode&&_attackTargetId is null&&Session.Characters["nigel"].CurrentHealth==hp,"Timeout cancels unconfirmed attack without damage");
-        Session.Characters["time_weaver"].SetTacticalPosition(new(7,10));_fixtures.Single(f=>f.CharacterId=="time_weaver").ReconcileToRuntime(Layout.Board);
-        RunCommand(()=>Session.Select("time_weaver"));MoveAt(new(8,10));AdvanceMovementViews(20);RefreshMatchHud();ToggleTransfer();Check(_transferMode&&_transferPlans.Count>0,"Transfer preview setup");
-        Step(duration);Check(!_transferMode&&_transferPlans.Count==0&&Session.Characters["time_weaver"].TacticalPosition==new PawnsOfDivinity.Core.Abilities.GridPosition(8,10),"Timeout cancels transfer preview and keeps committed position");
+        int fights=Session.CombatHistory.Records.Count;
+        Step(duration);Check(!_attackMode&&_attackTargetId is null&&Session.CombatHistory.Records.Count==fights+1&&Session.Characters["hooded_assassin"].HasActedThisRound
+            &&_combatClockToken is not null,"Timeout carries out the attack being previewed and plays it back");
+        Check(Session.Characters["nigel"].CurrentHealth<=hp,"Timeout attack uses the normal combat result");
+        _combatHud._Process(100);AdvanceActivationClock();RefreshMatchHud();
+        // A walked but unconfirmed move is kept, and a hovered blue tile is walked to.
+        foreach(bool hovering in new[]{false,true})
+        {
+            var mover=Session.Characters.Values.First(c=>c.Id!="nigel"&&Session.CanSelect(c.Id));RunCommand(()=>Session.Select(mover.Id));
+            var tile=_reachable.Keys.OrderBy(c=>c.X).ThenBy(c=>c.Y).First();
+            if(hovering)UpdateMovementOverlay(tile);else{PlanMove(tile);AdvanceMovementViews(20);}
+            Step(duration+.01);AdvanceMovementViews(20);RefreshMatchHud();
+            Check(mover.TacticalPosition==tile&&mover.HasActedThisRound&&_plannedMove is null&&!Session.IsPresentationBusy
+                &&FindPawn(mover.Id)!.GlobalPosition.DistanceTo(CellPosition(tile))<.01f,$"Timeout keeps the {(hovering?"hovered":"walked")} move");
+        }
+        var transferActor=Session.Characters.Values.First(c=>c.Id!="nigel"&&Session.CanSelect(c.Id));
+        transferActor.SetTacticalPosition(new(7,10));_fixtures.Single(f=>f.CharacterId==transferActor.Id).ReconcileToRuntime(Layout.Board);
+        RunCommand(()=>Session.Select(transferActor.Id));MoveAt(new(8,10));AdvanceMovementViews(20);RefreshMatchHud();SelectNextRound(transferActor.Id);ToggleTransfer();Check(_transferMode&&_transferPlans.Count>0,"Transfer preview setup");
+        Step(duration);Check(!_transferMode&&_transferPlans.Count==0&&transferActor.TacticalPosition==new PawnsOfDivinity.Core.Abilities.GridPosition(8,10),"Timeout cancels transfer preview and keeps committed position");
         ResetMatch();Session.SetDevelopmentTimerEnabled(true);StageAttackDemonstration();ConfirmBasicAttack();before=Session.ActivationTimer.RemainingSeconds;Step(100);
         Check(Session.ActivationTimer.Pause==ActivationTimerPause.CombatPresentation&&Session.ActivationTimer.RemainingSeconds==before,"Floating combat playback pauses next player's clock");
         _combatHud._Process(100);AdvanceActivationClock();RefreshMatchHud();Check(Session.PendingCombatClockPresentation is null,"Playback acknowledgment releases pause");

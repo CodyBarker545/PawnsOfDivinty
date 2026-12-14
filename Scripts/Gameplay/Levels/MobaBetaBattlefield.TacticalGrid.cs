@@ -8,9 +8,30 @@ public partial class MobaBetaBattlefield
     private const string TacticalGridAction="toggle_tactical_grid";
     private const float TacticalGridLift=.025f;
     private MeshInstance3D? _batchedTacticalGrid;
+    private MeshInstance3D? _surfaceFittedGrid;
     private int _legacyGridMeshCount;
     private int _batchedGridVertexCount;
     private bool _tacticalGridVerificationStarted;
+    private Button _gridToggle=null!;
+
+    private void BuildGridToggle()
+    {
+        _gridToggle=MobaTacticalHud.Command(_hud.TopRight,"");
+        _gridToggle.TooltipText="Toggle tactical grid (G).";
+        MobaTacticalHud.BindCommand(_gridToggle,ToggleGrid);
+        UpdateGridToggleText();
+    }
+
+    private void ToggleGrid()
+    {
+        _grid.Visible=!_grid.Visible;
+        UpdateGridToggleText();
+    }
+
+    private void UpdateGridToggleText()
+    {
+        _gridToggle.Text=_grid.Visible?"Hide Grid":"Show Grid";
+    }
 
     private bool TacticalTextInputFocused()
     {
@@ -24,6 +45,12 @@ public partial class MobaBetaBattlefield
         _grid.Visible=TacticalGridInitiallyVisible;
         var authored=_grid.GetChildren().OfType<MeshInstance3D>().ToArray();
         _legacyGridMeshCount=authored.Length;
+        if(UsesVisibleSurface)
+        {
+            BuildSurfaceGrid();
+            foreach(var part in authored)part.Visible=false;
+            return;
+        }
         // The original beta already has one shared line mesh. Retain its established rendering.
         if(authored.Length<=1)return;
         var vertices=new List<Vector3>();var normals=new List<Vector3>();
@@ -59,5 +86,29 @@ public partial class MobaBetaBattlefield
             CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
         _grid.AddChild(_batchedTacticalGrid);_batchedGridVertexCount=vertices.Count;
         foreach(var part in authored)part.Visible=false;
+    }
+
+    private void BuildSurfaceGrid()
+    {
+        var surface=new SurfaceTool();
+        surface.Begin(Mesh.PrimitiveType.Lines);
+        float half=(float)Layout.Board.CellSize/2;
+        foreach(var cell in Layout.Board.Cells.Where(Layout.Walkable))
+        {
+            var center=CellPosition(cell);
+            var a=center+new Vector3(-half,0,-half);
+            var b=center+new Vector3(half,0,-half);
+            var c=center+new Vector3(half,0,half);
+            var d=center+new Vector3(-half,0,half);
+            AddSurfaceGridEdge(surface,a,b,center.Y);
+            AddSurfaceGridEdge(surface,a,d,center.Y);
+            if(!Layout.Walkable(new(cell.X+1,cell.Y)))AddSurfaceGridEdge(surface,b,c,center.Y);
+            if(!Layout.Walkable(new(cell.X,cell.Y+1)))AddSurfaceGridEdge(surface,d,c,center.Y);
+        }
+        var material=new StandardMaterial3D { AlbedoColor=new(.13f,.15f,.18f,.75f),
+            ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded,Transparency=BaseMaterial3D.TransparencyEnum.Alpha };
+        _surfaceFittedGrid=new MeshInstance3D {Name="TacticalGridLines",Mesh=surface.Commit(),MaterialOverride=material,
+            CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
+        _grid.AddChild(_surfaceFittedGrid);
     }
 }

@@ -1,9 +1,9 @@
-[gd_resource type="Terrain3DAssets" format=3]
+[gd_resource type="Terrain3DAssets" format=3 uid="uid://d0hcu00xkrgcp"]
 
-[ext_resource type="Texture2D" path="res://Assets/Levels/OathstoneCrossing/Textures/ground037_alb_ht.png" id="1_cqenm"]
-[ext_resource type="Texture2D" path="res://Assets/Levels/OathstoneCrossing/Textures/ground037_nrm_rgh.png" id="2_dce8d"]
-[ext_resource type="Texture2D" path="res://Assets/Levels/OathstoneCrossing/Textures/rock023_alb_ht.png" id="3_mi0ml"]
-[ext_resource type="Texture2D" path="res://Assets/Levels/OathstoneCrossing/Textures/rock023_nrm_rgh.png" id="4_7yuh6"]
+[ext_resource type="Texture2D" uid="uid://by11obacjtss1" path="res://Assets/Levels/OathstoneCrossing/Textures/ground037_alb_ht.png" id="1_cqenm"]
+[ext_resource type="Texture2D" uid="uid://u2rgbyh42psv" path="res://Assets/Levels/OathstoneCrossing/Textures/ground037_nrm_rgh.png" id="2_dce8d"]
+[ext_resource type="Texture2D" uid="uid://npfiej1nl7bo" path="res://Assets/Levels/OathstoneCrossing/Textures/rock023_alb_ht.png" id="3_mi0ml"]
+[ext_resource type="Texture2D" uid="uid://bptl75qim32l1" path="res://Assets/Levels/OathstoneCrossing/Textures/rock023_nrm_rgh.png" id="4_7yuh6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_23hnp"]
 transparency = 4
@@ -18,6 +18,7 @@ distance_fade_max_distance = 96.0
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_tr3ax"]
 generated_type = 1
 height_offset = 0.5
+density = 10.0
 material_override = SubResource("StandardMaterial3D_23hnp")
 last_lod = 0
 last_shadow_lod = 0

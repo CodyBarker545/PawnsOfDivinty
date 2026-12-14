@@ -332,6 +332,11 @@ public class CliffsideArenaTests
         s.EndSelectedActivation();
         while (!s.CanSelect("blue_gravebound_colossus")) Pass();
         Move("blue_gravebound_colossus",new(1,10));
+        Assert.Equal(BattlefieldOutcome.Rejected,s.BeginTransferTargeting().Outcome); // Moving spends this turn's teleport.
+        s.EndSelectedActivation();
+        for (int round = s.Round; s.Round == round;) Pass();
+        while (!s.CanSelect("blue_gravebound_colossus")) Pass();
+        s.Select("blue_gravebound_colossus");
         Assert.Equal(BattlefieldOutcome.Completed,s.BeginTransferTargeting().Outcome);
         var arrival = Map.Castles.Single(c => c.Id == "blue_forward").DeploymentCells.First();
         s.Characters["nigel"].SetTacticalPosition(new(9,10));

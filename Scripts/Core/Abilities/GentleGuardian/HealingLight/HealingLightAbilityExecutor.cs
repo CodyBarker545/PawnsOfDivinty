@@ -11,7 +11,7 @@ namespace PawnsOfDivinity.Core.Abilities;
 /// execution applies the heal and finalizes synchronously without callbacks or rollback infrastructure.
 /// There is no Wisdom modifier in the current rules, so the calculator uses immutable base WIS.
 /// </remarks>
-public sealed class HealingLightAbilityExecutor
+public sealed class HealingLightAbilityExecutor(bool shieldBlessing = false)
 {
     /// <summary>Predicts healing without consuming an action, cooldown or recipient healing event.</summary>
     public HealingLightUseResult Preview(AbilityUse use, Character target, AbilityTargetingConstraints targetingRules,
@@ -38,7 +38,7 @@ public sealed class HealingLightAbilityExecutor
         var healing = HealingApplicator.Preview(baseHealing, target);
         // Low-level application provisionally counts full-health events. That does not
         // establish whether spending a gameplay action on such a target is allowed.
-        var reason = target.CurrentHealth == target.BaseStats.MaxHealth
+        var reason = !shieldBlessing && target.CurrentHealth == target.BaseStats.MaxHealth
             ? HealingLightRejectionReason.FullHealthActionRuleUnresolved : HealingLightRejectionReason.None;
         return Result(approval.Eligibility, targeting, reason, healing);
 
@@ -59,7 +59,10 @@ public sealed class HealingLightAbilityExecutor
             return new(use.CharacterId, target.Id, use.RoundNumber, approval.Eligibility,
                 target.CurrentHealth, target.CurrentHealth, preview.Targeting);
         var healing = HealingApplicator.Apply(preview.BaseHealing, target);
-        var (finalization, blessing) = GuardianSupportiveUseCoordinator.Finalize(use, target);
+        // The one-active match kit replaces the old stat buff with the Guardian's shield.
+        var (finalization, blessing) = shieldBlessing
+            ? (AbilityUseFinalizer.FinalizeSuccessfulUse(use), (GentleBlessingResult?)null)
+            : GuardianSupportiveUseCoordinator.Finalize(use, target);
         return new(use.CharacterId, target.Id, use.RoundNumber, preview.Eligibility,
             preview.TargetHealthBefore, target.CurrentHealth, preview.Targeting,
             previewHealing: preview.PreviewHealing, healing: healing, finalization: finalization, gentleBlessing: blessing);

@@ -15,6 +15,8 @@ public partial class MobaBetaBattlefield : Node3D
     [Export(PropertyHint.Range,"1,2,1")] public int StartingPlayer { get; set; } = 1;
     [Export] public bool DevelopmentOpenTargeting { get; set; } = true;
     [Export] public bool FreeTesting {get;set;}=false;
+    /// <summary>DEV balance value: hit-chance points removed against a unit standing on a tree tile.</summary>
+    [Export(PropertyHint.Range,"0,100,5")] public int DevelopmentTreeEvasion {get;set;}=MobaHotseatSession.DefaultTreeEvasion;
     [Export] public bool TacticalGridInitiallyVisible {get;set;}=true;
     [ExportToolButton("Validate authored level")]
     public Callable ValidateLevel => Callable.From(ValidateAuthoring);
@@ -46,6 +48,8 @@ public partial class MobaBetaBattlefield : Node3D
     private MobaMovementPreview? _movementPreview;
     private StandardMaterial3D _neutralHoverMaterial=null!;
     private MobaMovementPlan? _hoverPlan;
+    private Cell? _hoverCell;
+    private string? _hoverUnit;
     private Mesh _flatHoverMesh = null!;
     private readonly Dictionary<Cell,Mesh> _stairHoverMeshes = new();
     private Vector3 _focus;
@@ -64,14 +68,16 @@ public partial class MobaBetaBattlefield : Node3D
             var launchArgs=OS.GetCmdlineUserArgs();
             // Existing regression/capture scenarios explicitly exercise the retained normal match.
             bool normalVerification=launchArgs.Any(a=>a=="--beta-smoke-test"||a.StartsWith("--export-beta-layout=")||(a.StartsWith("--capture-")&&a!="--capture-free-testing"));
-            Session=new MobaHotseatSession(Layout,StartingPlayer,developmentOpenTargeting:DevelopmentOpenTargeting,scoringProfile:DevelopmentScoring.Snapshot(),timerConfiguration:DevelopmentTimer.Snapshot(),assassinProfile:DevelopmentAssassin.Snapshot(),freeTesting:FreeTesting&&!normalVerification);
+            Session=new MobaHotseatSession(Layout,StartingPlayer,developmentOpenTargeting:DevelopmentOpenTargeting,scoringProfile:DevelopmentScoring.Snapshot(),timerConfiguration:DevelopmentTimer.Snapshot(),assassinProfile:DevelopmentAssassin.Snapshot(),freeTesting:FreeTesting&&!normalVerification,treeEvasion:DevelopmentTreeEvasion);
             _camera=GetNode<Camera3D>("Camera3D");_grid=GetNode<Node3D>("GridOverlay");
+            InitializeVisibleSurface();
             InitializeTacticalGrid();
             foreach(var view in GetNode("CharacterFixtures").GetChildren().OfType<StaticTacticalCharacter>())
             {
-                view.SurfaceHeight=Layout.SurfaceHeight;
+                view.SurfaceHeight=VisibleCellHeight;
                 view.Bind(Layout.Fixtures.Single(f=>f.CharacterId==view.CharacterId));
-                view.BindRuntime(Session.Characters[view.CharacterId]);_fixtures.Add(view);
+                view.RemoveWhenDefeated=true;view.BindRuntime(Session.Characters[view.CharacterId]);_fixtures.Add(view);
+                if(UsesVisibleSurface)view.ReconcileToRuntime(Layout.Board);
                 var ring=new MeshInstance3D {Name="RuntimeAttackTarget",Position=new(0,.075f,0),Visible=false,
                     Mesh=new TorusMesh {InnerRadius=.64f,OuterRadius=.72f,Rings=24,RingSegments=8},
                     MaterialOverride=_hostileTargetMaterial};
@@ -81,12 +87,13 @@ public partial class MobaBetaBattlefield : Node3D
                 Mesh=new BoxMesh {Size=new((float)Layout.Board.CellSize,.012f,(float)Layout.Board.CellSize)},
                 MaterialOverride=new StandardMaterial3D {AlbedoColor=new(.4f,.95f,1,.18f),Transparency=BaseMaterial3D.TransparencyEnum.Alpha,
                     ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded}};
+            InitializeTrees();
             AddChild(_hover);ResetCamera();BuildHud();RefreshMatchHud();
             _flatHoverMesh = _hover.Mesh;
             _neutralHoverMaterial=(StandardMaterial3D)_hover.MaterialOverride;
-            _reachableMaterial=Overlay(new(.25f,.7f,.59f,.36f));
+            _reachableMaterial=Overlay(new(.62f,.82f,1,.45f));
             _pathMaterial=Overlay(new(.65f,1,.96f,.85f));
-            _invalidMaterial=Overlay(new(1,.15f,.2f,.24f));
+            _invalidMaterial=Overlay(new(.1f,.1f,.12f,.35f)); // Neutral: red is reserved for attack range.
             var args=OS.GetCmdlineUserArgs();
             _captureHotseat=args.Contains("--capture-hotseat");
             _captureMovement=args.Contains("--capture-movement");
@@ -122,7 +129,11 @@ public partial class MobaBetaBattlefield : Node3D
             if(_captureTimer)_captureTime=UseTimerSmokeClock();
             if(_captureAssassin)StageSmokePreview();
             if(_capturePolish){RunCommand(()=>Session.Select("hooded_assassin"));_focus=CellPosition(new(12,10));_camera.Size=27;UpdateCamera();}
-            if(_captureFreeTesting){RunCommand(()=>Session.Select("nigel"));MoveAt(new(25,12));}
+            if(_captureFreeTesting)
+            {
+                RunCommand(()=>Session.Select("nigel"));
+                MoveAt(Session.ReachableDestinations().MaxBy(route=>route.Value.Cost).Key);
+            }
             _authoredSnapshotPath = args.FirstOrDefault(a => a.StartsWith("--export-authored-layout="))?.Split('=',2)[1];
             _snapshotPath=args.FirstOrDefault(a=>a.StartsWith("--export-beta-layout="))?.Split('=',2)[1];
             _smoke=args.Contains("--beta-smoke-test")||_snapshotPath is not null;
@@ -134,7 +145,7 @@ public partial class MobaBetaBattlefield : Node3D
     }
     public override string[] _GetConfigurationWarnings()
     {
-        try{_ = new MobaHotseatSession(BetaSceneReader.Extract(this),StartingPlayer,developmentOpenTargeting:DevelopmentOpenTargeting,scoringProfile:DevelopmentScoring.Snapshot(),timerConfiguration:DevelopmentTimer.Snapshot(),assassinProfile:DevelopmentAssassin.Snapshot());return Array.Empty<string>();}
+        try{_ = new MobaHotseatSession(BetaSceneReader.Extract(this),StartingPlayer,developmentOpenTargeting:DevelopmentOpenTargeting,scoringProfile:DevelopmentScoring.Snapshot(),timerConfiguration:DevelopmentTimer.Snapshot(),assassinProfile:DevelopmentAssassin.Snapshot(),treeEvasion:DevelopmentTreeEvasion);return Array.Empty<string>();}
         catch(Exception e){return new[]{e.Message};}
     }
     private void ValidateAuthoring()
@@ -144,24 +155,29 @@ public partial class MobaBetaBattlefield : Node3D
         else GD.Print($"AUTHORING VALID: {Name}; {BetaSceneReader.Extract(this).Obstacles.Count} blocked cells. No nodes changed.");
     }
     public Vector3 CellPosition(Cell cell,float height=0)
-    {var p=Layout.Board.CellCenter(cell);return new((float)p.X,height+Layout.SurfaceHeight(cell),(float)p.Z);}
+    {var p=Layout.Board.CellCenter(cell);return new((float)p.X,height+VisibleCellHeight(cell),(float)p.Z);}
     private void BuildHud()
     {
         _hud=new MobaTacticalHud();AddChild(_hud);_hud.Initialize(GetWorld3D(),_camera);_hud.RetainPortraitResources(_fixtures);
+        // Terrain3D needs the tactical camera explicitly once it moves to the HUD's shared-world viewport.
+        foreach(var terrain in FindChildren("*","Terrain3D",true,false))
+            terrain.Call("set_camera",_camera);
         _turn=MobaTacticalHud.Text(_hud.TopLeft,"",MobaHudStyle.Heading);_readiness=MobaTacticalHud.Text(_hud.TopLeft,"",MobaHudStyle.Caption);
+        BuildGridToggle();
         _status=MobaTacticalHud.Text(_hud.Developer,"",12);_status.AutowrapMode=TextServer.AutowrapMode.WordSmart;
         _details=MobaTacticalHud.Text(_hud.Developer,"",12);_details.AutowrapMode=TextServer.AutowrapMode.WordSmart;
         _message=_hud.Message;_attackPreview=_hud.Context;
-        _moveButton=MobaTacticalHud.Command(_hud.Commands,"Move");MobaTacticalHud.BindCommand(_moveButton,()=>{CancelAbilityUi();_attackMode=false;_transferMode=false;_attackTargetId=null;RefreshMatchHud();UpdateMovementOverlay(null);_message.Text="Choose a mint-outlined destination; hover to inspect actual MOV cost.";});
+        _moveButton=MobaTacticalHud.Command(_hud.Commands,"Move");MobaTacticalHud.BindCommand(_moveButton,()=>{CancelAbilityUi();_attackMode=false;_transferMode=false;_attackTargetId=null;RefreshMatchHud();UpdateMovementOverlay(null);_message.Text="Choose a blue tile; hover to inspect actual MOV cost.";});
         _attack=MobaTacticalHud.Command(_hud.Commands,"Attack");MobaTacticalHud.BindCommand(_attack,ToggleAttackMode);
-        _confirmAttack=MobaTacticalHud.Command(_hud.Commands,"Confirm Attack");MobaTacticalHud.BindCommand(_confirmAttack,ConfirmBasicAttack);
-        _endActivation=MobaTacticalHud.Command(_hud.Commands,"End Activation");MobaTacticalHud.BindCommand(_endActivation,()=>RunCommand(()=>Session.EndSelectedActivation()));
+        _confirmAttack=_hud.CreateForecast(BackToPlanning);MobaTacticalHud.BindCommand(_confirmAttack,()=>CommitPlanThen(ConfirmBasicAttack));
+        _endActivation=MobaTacticalHud.Command(_hud.Commands,"End");MobaTacticalHud.BindCommand(_endActivation,()=>CommitPlanThen(()=>RunCommand(()=>Session.EndSelectedActivation())));
         _resetMatch=MobaTacticalHud.Command(_hud.Developer,"Reset Match (DEV)");MobaTacticalHud.BindCommand(_resetMatch,ResetMatch);
         BuildTimerHud();
         _combatHud=new MobaCombatHud();AddChild(_combatHud);_combatHud.Initialize(_fixtures,_camera,_hud);
         BuildTerritoryHud();
         BuildAssassinHud();
-        _hud.Commands.MoveChild(_abilitiesButton,2);_hud.Commands.MoveChild(_transfer,3);_hud.Commands.MoveChild(_endActivation,4);
+        _moveButton.Hide();
+        _hud.CreateFloatingCommands(_attack,_abilitiesButton,_transfer,_endActivation);
         _hud.LayoutChanged+=()=>{_pendingSelection=null;FitCameraToBoard();};
         FitCameraToBoard();
     }
@@ -187,6 +203,7 @@ public partial class MobaBetaBattlefield : Node3D
     private void RefreshMatchHud()
     {
         RefreshTimerHud();
+        RefreshPlannedMovement();
         var player=Session.CurrentPlayer;
         _turn.Text=$"ROUND {Session.Round} · "+(player==1?"BLUE TEAM":player==2?"RED TEAM":"NO ACTIVE TEAM");
         if(Session.FreeTesting)_turn.Text="FREE TESTING · SELECT EITHER TEAM";
@@ -205,11 +222,12 @@ public partial class MobaBetaBattlefield : Node3D
                 $"Position {position} · Movement available {Session.RemainingMovement}{(Session.IsPresentationBusy?" · TRAVELLING":"")}";
             if(state.Statuses.Count>0)_details.Text+=$" · {string.Join(", ",state.Statuses)}";
         }
-        else _details.Text="No unit selected. Left click a friendly model or its tile; right click to deselect.\nMint outlines: reachable · Pale cyan: path · Red: unavailable · Cyan/gold/purple floors are authored zones.";
-        _endActivation.Disabled=!MobaCommandPresentation.CanEndActivation(Session);
+        else _details.Text="No unit selected. Left click a friendly model or its tile; right click to deselect.\nBlue: can move · Red: can attack · White outline: path · Cyan/gold/purple floors are authored zones.";
+        _endActivation.Disabled=!FromPlannedCell(()=>MobaCommandPresentation.CanEndActivation(Session));
         foreach(var view in _fixtures)
         {
             if(!GodotObject.IsInstanceValid(view)||!view.IsInsideTree()||view.IsQueuedForDeletion()||!Session.Characters.ContainsKey(view.CharacterId))continue;
+            view.SyncEquipment(Session.VisibleEquipment(view.CharacterId));
             var visibility=Session.Visibility(view.CharacterId);
             view.RefreshRuntime(view.CharacterId==Session.SelectedFixtureId,Session.CanSelect(view.CharacterId),Session.IsVisibleToPlayer(view.CharacterId),visibility.IsInvisible?"INVISIBLE":visibility.IsInSmoke?"IN SMOKE":"");
         }
@@ -218,27 +236,30 @@ public partial class MobaBetaBattlefield : Node3D
         RefreshTerritoryHud();
         RefreshAssassinHud();
         // Refresh after targeting modes have reconciled completion/cancellation/timeout.
-        string? healthTarget=_abilityMode&&_abilityTarget is { } abilityTarget&&Session.PreviewAssassinAbility(_abilityDestination,abilityTarget).CanExecute?abilityTarget:
-            _attackMode&&_attackTargetId is { } attackTarget&&Session.PreviewAttack(attackTarget).CanExecute?attackTarget:null;
+        string? healthTarget=_abilityMode&&_abilityTarget is { } abilityTarget&&FromPlannedCell(()=>Session.PreviewAbility(_abilityDestination,abilityTarget)).CanExecute?abilityTarget:
+            _attackMode&&_attackTargetId is { } attackTarget&&PreviewPlannedAttack(attackTarget).CanExecute?attackTarget:null;
         _combatHud.Refresh(Session,healthTarget);
         foreach(var view in _fixtures)
         {
             if(!GodotObject.IsInstanceValid(view))continue;
             var ring=_attackRings[view.CharacterId];
-            ring.Visible=view.IsInsideTree()&&!view.IsQueuedForDeletion()&&view.CharacterId==healthTarget&&view.CharacterId!=Session.SelectedFixtureId
+            ring.Visible=view.IsInsideTree()&&!view.IsQueuedForDeletion()&&(view.CharacterId==healthTarget || (_abilityMode&&_abilityRings.Contains(view.CharacterId)))
                 &&view.VisibleToObserver&&view.Presentation?.Defeated==false;
             if(ring.Visible)ring.MaterialOverride=view.TeamId==Session.SelectedCharacter?.TeamId?_friendlyTargetMaterial:_hostileTargetMaterial;
         }
-        _hud.Refresh(Session,_fixtures.FirstOrDefault(f=>GodotObject.IsInstanceValid(f)&&f.IsInsideTree()&&!f.IsQueuedForDeletion()&&f.CharacterId==Session.SelectedFixtureId));
+        var selected=FindPawn(Session.SelectedFixtureId);
+        _hud.Refresh(Session,selected);
+        Vector3? commandAnchor=selected is not null?selected.PickingAnchor+Vector3.Up*.55f:null;
+        _hud.SetCommandHint(_abilityMode?AbilityHint():_transferMode?"Click a tile · Backspace: back":_attackMode||_abilitiesOpen?"Backspace: back":_plannedMove is not null?"Backspace: undo move":"Backspace: cancel");
+        _hud.PlaceFloatingCommands(commandAnchor is { } point&&!_camera.IsPositionBehind(point)?WorldToScreen(point):null,
+            _combatHud.CombatPlaying||Session.IsPresentationBusy||StagedWalking,hintOnly:_transferMode||_abilityMode);
         _hud.Details.Visible=!_abilitiesOpen;
         _moveButton.Disabled=Session.RemainingMovement<=0;_moveButton.Text=Session.PendingVisualMovement is not null?"Moving…":"Move";
         _moveButton.TooltipText=_moveButton.Disabled?"Select a ready friendly unit with movement available; wait for committed playback.":"Show legal destinations. Hover previews shortest path and actual MOV cost.";
-        _endActivation.TooltipText=_endActivation.Disabled?"Requires the current player's eligible living unit. Taunt may require its validated attack/fallback.":"End this activation and skip any remaining actions.";
-        _attack.TooltipText=_attack.Disabled?"Requires an eligible selected unit and available Main Action.":_attackMode?"Attack mode active. Click again to cancel targeting.":"Preview a legal enemy, then Confirm Attack.";
-        _confirmAttack.Visible=_attackMode;_confirmAttack.TooltipText=_confirmAttack.Disabled?"Choose a legal enemy target first.":"Commit the production combat exchange and end activation.";
-        _confirmTransfer.Visible=_transferMode;_transferChoices.Visible=_transferMode;
-        _transfer.TooltipText=_transfer.Disabled?"Requires a friendly, uncontested origin capture zone and a legal friendly destination.":"Choose an unoccupied friendly castle deployment tile, then confirm.";
-        _confirmTransfer.TooltipText=_confirmTransfer.Disabled?"Choose a valid friendly deployment destination.":"Transfer costs the Main Action and ends activation.";
+        _endActivation.TooltipText=Session.FreeTesting?"End is available in match mode.":_endActivation.Disabled?"Requires the current player's eligible living unit. Taunt may require its validated attack/fallback.":"End this activation and skip any remaining actions.";
+        _attack.TooltipText=_attack.Disabled?"No enemy is in range from this tile.":_attackMode?"Attack mode active. Click again to cancel targeting.":"Choose an enemy pawn to open the battle forecast.";
+        _confirmAttack.TooltipText=_confirmAttack.Disabled?"Choose a legal enemy target first.":"Commit the production combat exchange and end activation.";
+        _transfer.TooltipText=_transfer.Disabled&&(_plannedMove is not null||Session.RemainingMovement<=0)?"A unit cannot move and teleport in the same turn.":_transfer.Disabled?"You need another castle of yours with a free inner tile.":"Warp to an inner tile of another castle you own. Ends this unit's activation.";
         var mode=MobaCommandPresentation.Mode(Session.SelectedCharacter is not null,_attackMode,_abilitiesOpen,_transferMode,Session.RemainingMovement>0);
         MobaTacticalHud.ApplyCommandState(_moveButton,MobaCommandPresentation.State(!_moveButton.Disabled,mode,MobaCommandMode.Move));
         MobaTacticalHud.ApplyCommandState(_attack,MobaCommandPresentation.State(!_attack.Disabled,mode,MobaCommandMode.Attack));
@@ -260,16 +281,18 @@ public partial class MobaBetaBattlefield : Node3D
     private void RefreshAttackHud()
     {
         if(_attackMode&&!Session.CanAttack){_attackMode=false;_attackTargetId=null;}
-        _attack.Disabled=!Session.CanAttack;_attack.Text="Attack";
-        var preview=_attackTargetId is { } id&&_attackMode?Session.PreviewAttack(id):null;
-        _confirmAttack.Disabled=preview?.CanExecute!=true;
+        _attack.Disabled=!_attackMode&&!FromPlannedCell(()=>Session.HasAttackTarget);_attack.Text="Attack";
+        var preview=_attackTargetId is { } id&&_attackMode?PreviewPlannedAttack(id):null;
+        _hud.RefreshForecast(Session,preview?.CanExecute==true&&!Session.IsPresentationBusy&&!_combatHud.CombatPlaying?preview:null,
+            FindPawn(preview?.ActorId),FindPawn(preview?.TargetId));
+        _confirmAttack.Disabled=preview?.CanExecute!=true||_combatHud.CombatPlaying;
         _attackPreview.Text=preview?.CanExecute==true
             ?$"{Session.Characters[preview!.TargetId].Name}: distance {preview.Distance} / range {preview.MinimumRange}–{preview.MaximumRange} · {preview.HitChance}% hit · ESTIMATE {preview.EstimatedOpeningDamage} opening damage on hit; shields/counters/follow-ups apply."
-            :_attackMode?"Choose an enemy to preview; only the chosen target has a warm ring. No roll until confirmation.":"Move: click a reachable tile · Main Action ends activation.";
+            :_attackMode?"Choose an enemy to preview; only the chosen target has a warm ring. No roll until confirmation.":_plannedMove is not null?"Moved. Choose an action, or press Backspace to undo the move.":"Click a blue tile to move there, or choose an action.";
     }
     private void ConfirmBasicAttack()
     {
-        if(!_attackMode||_attackTargetId is not { } target||Session.IsPresentationBusy)return;
+        if(!_attackMode||_attackTargetId is not { } target||Session.IsPresentationBusy||_combatHud.CombatPlaying)return;
         var result=Session.ExecuteBasicAttack($"ui-basic-{++_attackSequence}",target);_message.Text=result.Reason;
         if(result.Combat is not null&&Session.CombatHistory.Records.LastOrDefault() is { } playback)
         {_combatClockToken=Session.HoldClockForCombatPresentation(playback.RequestId);_combatHud.Present(playback);}
@@ -279,7 +302,7 @@ public partial class MobaBetaBattlefield : Node3D
     {
         if(!Session.CanResetMatch)return;
         var fresh=Session.CreateResetSession();
-        Session=fresh;_pendingSelection=null;_attackMode=false;_attackTargetId=null;_attackSequence=0;_transferMode=false;_transferSequence=0;
+        Session=fresh;_plannedMove=null;_pendingSelection=null;_attackMode=false;_attackTargetId=null;_attackSequence=0;_transferMode=false;_transferSequence=0;
         _combatHud.Clear();_combatClockToken=null;_seenTimeout=0;
         _hud.DeveloperPanel.Visible=false;if(_hud.HelpVisible)_hud.ToggleHelp();
         CancelAbilityUi();_abilityRequest=0;
@@ -290,12 +313,41 @@ public partial class MobaBetaBattlefield : Node3D
     }
     private void SelectAt(Vector2 screen)
     {
-        if(Session.IsPresentationBusy||Session.Victory.IsFinished||!IsBattlefieldPoint(screen))return;
+        if(Session.IsPresentationBusy||_combatHud.CombatPlaying||Session.Victory.IsFinished||!IsBattlefieldPoint(screen))return;
+        string? id=UnitAt(screen,out var floor,out var floorOccupant);
+        if(_abilityMode)
+        {
+            AimAbilityAt(floor,id);return;
+        }
+        if(_transferMode)
+        {
+            TeleportTo(floor);return;
+        }
+        if(_attackMode)
+        {
+            var preview=id is null?null:PreviewPlannedAttack(id);
+            _attackTargetId=preview?.CanExecute==true?id:null;
+            _message.Text=preview?.Reason??"Select a legal enemy target; movement is not submitted in attack mode.";
+            RefreshMatchHud();return;
+        }
+        if(_plannedMove is not null)
+        {_message.Text="This unit has moved. Choose an action, or press Backspace to undo the move.";return;}
+        // A blue tile is a move order even where a neighbour's tall model covers it; that unit's own tile still selects it.
+        if(floor is { } open&&floorOccupant is null&&Session.SelectedCharacter is not null&&_reachable.ContainsKey(open))
+        {PlanMove(open);return;}
+        if(id is not null&&id==Session.SelectedFixtureId&&Session.SelectedCharacter?.TacticalPosition is { } current)
+        {PlanMove(current);return;}
+        if(id is null&&floor is { } destination&&Session.SelectedCharacter is not null)
+        {PlanMove(destination);return;}
+        RunCommand(()=>Session.Select(id));
+    }
+    /// <summary>The unit and floor tile under a screen point, using the same rules for clicks and for hovering.</summary>
+    private string? UnitAt(Vector2 screen,out Cell? floor,out string? floorOccupant)
+    {
         var local=GameplayPoint(screen);var from=_camera.ProjectRayOrigin(local);var direction=_camera.ProjectRayNormal(local);
-        string? id=null;
-        Cell? floor=null;
+        floor=null;
         var candidates=new List<MobaModelHit>();
-        string? floorOccupant=null;
+        floorOccupant=null;
         var query=PhysicsRayQueryParameters3D.Create(from,from+direction*200,2);
         var excluded=new Godot.Collections.Array<Rid>();
         // Resolve overlapping model proxies by projected model center. A model hit always wins
@@ -313,41 +365,24 @@ public partial class MobaBetaBattlefield : Node3D
         if(Pick(screen,out var cell))
         {
             floor=cell;
-            var occupant=Session.Characters.Values.FirstOrDefault(c=>!c.IsDefeated&&c.TacticalPosition==cell);
+            // A walked but uncommitted unit is clicked where it stands, not on the tile it left.
+            var occupant=Session.Characters.Values.FirstOrDefault(c=>!c.IsDefeated&&c.TacticalPosition is not null&&AimCell(c.Id)==cell);
             if(occupant is not null&&Session.IsVisibleToPlayer(occupant.Id))floorOccupant=occupant.Id;
         }
         // Preserve ordinary crowded-unit tile selection. In a unit-targeting command, a model
         // hit is authoritative for picking; a different floor occupant must not steal it.
         if(!_attackMode&&!_abilityMode&&floorOccupant is not null&&floor is { } occupiedCell)
             candidates.Add(new(floorOccupant,screen.DistanceSquaredTo(WorldToScreen(CellPosition(occupiedCell)))));
-        id=MobaUnitPicking.Choose(candidates,floorOccupant);
-        if(_abilityMode)
-        {
-            if(Session.TargetedAbilityId==HoodedAssassin.SmokeBombId)_abilityDestination=floor??(Pick(screen,out var tile)?tile:null);
-            else _abilityTarget=id;
-            RefreshMatchHud();return;
-        }
-        if(_transferMode)
-        {
-            int index=_transferPlans.FindIndex(p=>p.DeploymentCell==floor);
-            if(index>=0){_transferChoices.Select(index);_message.Text="Deployment tile selected; Confirm Transfer.";}
-            else _message.Text="Choose a valid friendly destination deployment tile or use the dropdown.";
-            RefreshMatchHud();return;
-        }
-        if(_attackMode)
-        {
-            var preview=id is null?null:Session.PreviewAttack(id);
-            _attackTargetId=preview?.CanExecute==true?id:null;
-            _message.Text=preview?.Reason??"Select a legal enemy target; movement is not submitted in attack mode.";
-            RefreshMatchHud();return;
-        }
-        if(id is null&&floor is { } destination&&Session.SelectedCharacter is not null){MoveAt(destination);return;}
-        RunCommand(()=>Session.Select(id));
+        return MobaUnitPicking.Choose(candidates,floorOccupant);
     }
     private void MoveAt(Cell destination)
     {
         UpdateMovementOverlay(destination); // Re-read the same session query before using a displayed plan.
         var result=_hoverPlan is { } plan&&plan.Destination==destination?Session.CommitMovement(plan):Session.MoveTo(destination);
+        PresentMovement(result);
+    }
+    private void PresentMovement(MovementActionResult result)
+    {
         _message.Text=$"{result.Outcome}: {result.Reason} · cost {result.TraversedCost}/{result.ApprovedCost?.ToString()??"—"}.";
         if(Session.PendingVisualMovement is { } move)
         {
@@ -460,9 +495,11 @@ public partial class MobaBetaBattlefield : Node3D
     }
     private void UpdateMovementOverlay(Cell? hover)
     {
+        _hoverCell=hover;
         _status.Text=hover is { } inspected?DescribeTile(inspected):Session.Victory.IsFinished?"Match finished; Reset Match starts a fresh game.":"Hover a tile to inspect its coordinates and runtime control.";
         _movementPreview=MobaMovementPreview.Capture(Session);
         _reachable=_movementPreview.Routes;
+        bool choosingTile=!_attackMode&&!_transferMode&&!_abilitiesOpen&&_plannedMove is null;
         {
             foreach(var tile in _movementTiles.Values)tile.Visible=false;
             foreach(var cell in _reachable.Keys)
@@ -470,7 +507,8 @@ public partial class MobaBetaBattlefield : Node3D
                 if(!_movementTiles.TryGetValue(cell,out var tile))
                 {
                     Mesh mesh;
-                    if (Layout.Terrain[cell] == "stairs") mesh = CreateStairOverlay(cell,false);
+                    if (UsesVisibleSurface) mesh = CreateSurfaceOverlay(cell,false);
+                    else if (Layout.Terrain[cell] == "stairs") mesh = CreateStairOverlay(cell,false);
                     else
                     {
                         var edge=new SurfaceTool();edge.Begin(Mesh.PrimitiveType.Lines);
@@ -482,27 +520,33 @@ public partial class MobaBetaBattlefield : Node3D
                     tile=new MeshInstance3D {Name=$"Reachable_{cell.X}_{cell.Y}",Position=CellPosition(cell,.035f),Mesh=mesh};
                     AddChild(tile);_movementTiles.Add(cell,tile);
                 }
-                tile.Visible=!_attackMode&&!_transferMode&&!_abilitiesOpen;
+                tile.Visible=choosingTile;
             }
         }
-        _hoverPlan=!_attackMode&&!_transferMode&&!_abilitiesOpen&&hover is { } destination?_movementPreview.PlanFor(destination):null;
+        _hoverPlan=choosingTile&&hover is { } destination?_movementPreview.PlanFor(destination):null;
         var path=_hoverPlan?.Path.ToHashSet();
         foreach(var entry in _movementTiles.Where(e=>e.Value.Visible))
             entry.Value.MaterialOverride=path?.Contains(entry.Key)==true?_pathMaterial:_reachableMaterial;
-        if (hover is { } stair && Layout.Terrain[stair] == "stairs")
+        UpdateRangeZones();
+        if (hover is { } tileCell && (UsesVisibleSurface || Layout.Terrain[tileCell] == "stairs"))
         {
-            if (!_stairHoverMeshes.TryGetValue(stair,out var hoveredMesh))
-                _stairHoverMeshes[stair] = hoveredMesh = CreateStairOverlay(stair,true);
+            if (!_stairHoverMeshes.TryGetValue(tileCell,out var hoveredMesh))
+                _stairHoverMeshes[tileCell] = hoveredMesh = UsesVisibleSurface ? CreateSurfaceOverlay(tileCell,true) : CreateStairOverlay(tileCell,true);
             _hover.Mesh = hoveredMesh;
         }
         else _hover.Mesh = _flatHoverMesh;
         _hover.MaterialOverride=_neutralHoverMaterial;
+        if(_transferMode&&hover is { } warp&&_warpZone.Contains(warp))return;
         if(_attackMode||_transferMode||_abilitiesOpen){_hover.Visible=false;return;}
-        if(hover is { } h&&Session.SelectedCharacter is not null)
+        string? hoveredField=hover is { } placed&&Session.ActiveFields.FirstOrDefault(f=>f.Tiles.Contains(placed)) is { } field
+            ?$"{(field.TeamId==1?"Blue":"Red")} {field.Name} · until the end of round {field.LastRound}.":null;
+        if(hover is { } under&&Session.InTrees(under))hoveredField=(hoveredField is null?"":hoveredField+"\n")+$"Trees · +{Session.TreeEvasion} dodge while standing here.";
+        if(hoveredField is not null)_attackPreview.Text=hoveredField;
+        if(choosingTile&&hover is { } h&&Session.SelectedCharacter is not null)
         {
             _hover.MaterialOverride=_reachable.ContainsKey(h)?_neutralHoverMaterial:_invalidMaterial;
             _status.Text+=$" · {(_hoverPlan is { } p?$"Shortest path: {p.Cost}/{_movementPreview.Allowance} MOV · {p.Path.Count-1} steps":"No available legal movement to this tile")}";
-            if(_hoverPlan is { } route)_attackPreview.Text=$"Move · {route.Cost}/{_movementPreview.Allowance} MOV · {route.Path.Count-1} steps. Click to confirm movement.";
+            if(_hoverPlan is { } route)_attackPreview.Text=(hoveredField is null?"":hoveredField+"\n")+$"Move · {route.Cost}/{_movementPreview.Allowance} MOV · {route.Path.Count-1} steps. Click to move.";
         }
     }
     private string DescribeTile(Cell cell)
@@ -515,6 +559,7 @@ public partial class MobaBetaBattlefield : Node3D
     private void AdvanceMovementViews(double delta)
     {
         foreach(var view in _fixtures)view.AdvanceMovement(delta);
+        Session.StagedMovementPresenting=StagedWalking;
         if(Session.PendingVisualMovement is { } move)
         {
             var view=_fixtures.Single(f=>f.CharacterId==move.ActorId);
@@ -528,8 +573,12 @@ public partial class MobaBetaBattlefield : Node3D
     }
     public override void _PhysicsProcess(double delta)
     {
-        if(Engine.IsEditorHint()||_pendingSelection is not { } screen)return;
-        _pendingSelection=null;if(!Session.IsPresentationBusy)SelectAt(screen);
+        if(Engine.IsEditorHint())return;
+        // Physics picking is only valid here; the clock reads the result if time runs out while a target is hovered.
+        var cursor=GetViewport().GetMousePosition();
+        _hoverUnit=(_attackMode||_abilityMode)&&IsBattlefieldPoint(cursor)?UnitAt(cursor,out _,out _):null;
+        if(_pendingSelection is not { } screen)return;
+        _pendingSelection=null;if(!Session.IsPresentationBusy&&!StagedWalking)SelectAt(screen);
     }
 
     // Adapted directly from Battlefield's existing free tactical camera controls/equations.
@@ -543,13 +592,13 @@ public partial class MobaBetaBattlefield : Node3D
         var local=GameplayPoint(screen);var origin=_camera.ProjectRayOrigin(local);var direction=_camera.ProjectRayNormal(local);
         cell=default;if(!IsBattlefieldPoint(screen)||Mathf.Abs(direction.Y)<.00001f) return false;
         float closest=float.PositiveInfinity;
-        foreach (int level in Layout.PickingLevels)
+        foreach (float level in _pickingHeights)
         {
-            float t = (level * MobaBetaLayout.ElevationStep - origin.Y) / direction.Y;
+            float t = (level - origin.Y) / direction.Y;
             if (t < 0) continue;
             var point = origin + direction * t;
             var candidate = Layout.Board.WorldToCell(point.X, point.Z);
-            if (Layout.Elevations.TryGetValue(candidate, out int elevation) && elevation == level)
+            if (Layout.Terrain.ContainsKey(candidate) && VisibleCellHeight(candidate) == level)
             {
                 // Elevated tile footprints can overlap on screen. Resolve tactical intent
                 // by the nearest projected center instead of always selecting the upper floor.
@@ -589,7 +638,18 @@ public partial class MobaBetaBattlefield : Node3D
             var code=key.PhysicalKeycode!=Key.None ? key.PhysicalKeycode : key.Keycode;
             if(code==Key.F1){_hud.ToggleHelp();GetViewport().SetInputAsHandled();return;}
             if(key.IsActionPressed(TacticalGridAction,exactMatch:true) && !TacticalTextInputFocused())
-            {_grid.Visible=!_grid.Visible;GetViewport().SetInputAsHandled();return;}
+            {ToggleGrid();GetViewport().SetInputAsHandled();return;}
+            if(code==Key.Escape&&(_attackMode||_transferMode||_abilitiesOpen)&&!Session.IsPresentationBusy)
+            {BackToPlanning();GetViewport().SetInputAsHandled();return;}
+            if(code==Key.R&&_abilityMode&&!TacticalTextInputFocused()){RotateWall();GetViewport().SetInputAsHandled();return;}
+            if(code==Key.Backspace&&!TacticalTextInputFocused()){GoBack();GetViewport().SetInputAsHandled();return;}
+            if(code is Key.Enter or Key.KpEnter && _abilityMode && !_confirmAbility.Disabled &&
+                !_hud.HelpVisible && !_hud.DeveloperPanel.Visible && !TacticalTextInputFocused())
+            {
+                CommitPlanThen(ConfirmAbilityUi);
+                GetViewport().SetInputAsHandled();
+                return;
+            }
             if(code==Key.Home)ResetCamera();
         }
         if(input is InputEventMouseMotion motion && (motion.ButtonMask&MouseButtonMask.Middle)!=0)
@@ -597,8 +657,9 @@ public partial class MobaBetaBattlefield : Node3D
         if(input is not InputEventMouseButton mouse || !mouse.Pressed||!IsBattlefieldPoint(mouse.Position))return;
         if(mouse.ButtonIndex==MouseButton.WheelUp)_camera.Size=Mathf.Max(12,_camera.Size-1.5f);
         if(mouse.ButtonIndex==MouseButton.WheelDown)_camera.Size=Mathf.Min((float)(Layout.Board.Width*Layout.Board.CellSize*1.8),_camera.Size+1.5f);
-        if(Session.IsPresentationBusy)return;
-        if(mouse.ButtonIndex==MouseButton.Right){_pendingSelection=null;_attackMode=false;_attackTargetId=null;_transferMode=false;CancelAbilityUi();RunCommand(()=>Session.Select(null));}
+        if(Session.IsPresentationBusy||_combatHud.CombatPlaying)return;
+        if(mouse.ButtonIndex==MouseButton.Right)
+        {GoBack();return;}
         if(mouse.ButtonIndex==MouseButton.Left)_pendingSelection=mouse.Position;
     }
     private void AdvanceCamera(double delta,float x,float z,float turn)
@@ -617,6 +678,8 @@ public partial class MobaBetaBattlefield : Node3D
         float turn=(Input.IsPhysicalKeyPressed(Key.Q)?1:0)-(Input.IsPhysicalKeyPressed(Key.E)?1:0);
         AdvanceCamera(delta,x,z,turn);
         AdvanceMovementViews(delta);
+        foreach(var view in _fixtures)view.AdvanceDefeat(delta);
+        UpdateTrees(delta);
         AdvanceActivationClock();
         RefreshMatchHud();
         Cell? hovered=null;
@@ -662,12 +725,10 @@ public partial class MobaBetaBattlefield : Node3D
             if(_captureHud){CaptureTacticalHud();return;}
             if(_captureAssassin)
             {
-                string[] names={"preview","smoke","shadow_preview","shadow_result","reset"};string file=$"res://artifacts/moba_assassin_{names[_captureStep]}.png";
+                string[] names={"preview","smoke","reset"};string file=$"res://artifacts/moba_assassin_{names[_captureStep]}.png";
                 GetViewport().GetTexture().GetImage().SavePng(file);GD.Print($"ASSASSIN CAPTURE (runtime-only staging): {file}");
                 if(_captureStep++==0)_confirmAbility.EmitSignal(Button.SignalName.Pressed);
-                else if(_captureStep==2)StageInvisibleShadowPreview();
-                else if(_captureStep==3)_confirmAbility.EmitSignal(Button.SignalName.Pressed);
-                else if(_captureStep==4){ResetMatch();ResetCamera();}
+                else if(_captureStep==2){ResetMatch();ResetCamera();}
                 else GetTree().Quit();
                 return;
             }
@@ -691,7 +752,7 @@ public partial class MobaBetaBattlefield : Node3D
             {
                 string[] names={"overhead","blue_castle","red_castle"};string file=$"res://artifacts/moba_5v5_{names[_captureStep]}.png";
                 GetViewport().GetTexture().GetImage().SavePng(file);GD.Print($"5V5 CAPTURE: {file}");
-                if(_captureStep++==0){_focus=CellPosition(new(8,12));_camera.Size=14;UpdateCamera();RunCommand(()=>Session.Select("blue_time_weaver"));}
+                if(_captureStep++==0){_focus=CellPosition(new(8,12));_camera.Size=14;UpdateCamera();RunCommand(()=>Session.Select("blue_gravebound_colossus"));}
                 else if(_captureStep==2){_endActivation.EmitSignal(Button.SignalName.Pressed);_focus=CellPosition(new(21,12));UpdateCamera();RunCommand(()=>Session.Select("red_gentle_guardian"));}
                 else GetTree().Quit();
                 return;
@@ -776,6 +837,20 @@ public partial class MobaBetaBattlefield : Node3D
             Check(_details.Text.Contains($"HP {friendly.RuntimeCharacter!.CurrentHealth}/{friendly.RuntimeCharacter.BaseStats.MaxHealth}"),"Runtime HP HUD");
             _UnhandledInput(new InputEventMouseButton {ButtonIndex=MouseButton.Right,Pressed=true,Position=_hud.BattlefieldRect.GetCenter()});
             Check(Session.SelectedFixtureId is null&&_endActivation.Disabled,"Right-click deselection");
+            // Every blue tile takes a move order, including those hidden behind a neighbour's model.
+            foreach(var mover in Session.Characters.Values.Where(c=>Session.CanSelect(c.Id)).ToArray())
+            {
+                RunCommand(()=>Session.Select(mover.Id));
+                foreach(var tile in _reachable.Keys.ToArray())
+                {
+                    var click=WorldToScreen(CellPosition(tile));
+                    if(!IsBattlefieldPoint(click))continue; // Under the unit menu.
+                    SelectAt(click);
+                    Check(_plannedMove?.ActorId==mover.Id&&_plannedMove.Destination==tile,$"{mover.Id} can click reachable tile {tile} beside other units");
+                    GoBack();
+                }
+            }
+            RunCommand(()=>Session.Select(null));
             int initialRound=Session.Round;var completed=new HashSet<string>();
             while(Session.Round==initialRound)
             {
@@ -808,9 +883,9 @@ public partial class MobaBetaBattlefield : Node3D
             // Staged transforms have not reached a physics tick; use the authoritative occupied tile.
             SelectAt(WorldToScreen(nigel.Position));
             Check(Session.SelectedFixtureId=="nigel"&&Session.RemainingMovement==4,"Nigel MOV 4 selection");
-            UpdateMovementOverlay(new(23,12));
+            UpdateMovementOverlay(new(23,14));
             Check(_hoverPlan is null&&_hover.MaterialOverride==_invalidMaterial,"Blocked destination presentation");
-            Check(Session.MoveTo(new(23,12)).Outcome==MovementOutcome.Rejected&&Session.Activations.ActiveCharacter is null,"Invalid move consumes nothing");
+            Check(Session.MoveTo(new(23,14)).Outcome==MovementOutcome.Rejected&&Session.Activations.ActiveCharacter is null,"Invalid move consumes nothing");
             UpdateMovementOverlay(new(25,12));
             Check(_hoverPlan?.Cost==2&&_movementTiles[new(25,12)].Visible,"Reachable highlight and shortest-path preview");
             Check(_status.Text.Contains("2/4 MOV"),"Actual path cost / movement budget label");
@@ -821,16 +896,26 @@ public partial class MobaBetaBattlefield : Node3D
             Check(_reachableMaterial.AlbedoColor!=_pathMaterial.AlbedoColor,"Reachable and path colors differ");
             var visualStart=nigel.Position;
             SelectAt(WorldToScreen(CellPosition(new(25,12))));
-            Check(Session.Characters["nigel"].TacticalPosition==new Cell(25,12),"Production position commit");
-            Check(Session.IsPresentationBusy&&nigel.Moving&&_endActivation.Disabled,"Animation input lock");
-            Check(nigel.Position==visualStart,"Visual starts at actual traversed origin");
-            Check(Session.MoveTo(new(24,12)).Outcome==MovementOutcome.Rejected,"Duplicate movement blocked");
+            // A floor click walks the unit at once, but the session commits only with an action.
+            Check(_plannedMove?.Destination==new Cell(25,12)&&Session.Characters["nigel"].TacticalPosition==new Cell(27,12)
+                &&Session.Activations.ActiveCharacter is null,"Click walks without committing");
+            Check(nigel.Moving&&nigel.AnimationController.State==CharacterAnimationState.Walk&&nigel.Position==visualStart,"Walk starts at the origin");
             _endActivation.EmitSignal(Button.SignalName.Pressed);
-            Check(!Session.Characters["nigel"].HasActedThisRound,"End blocked during animation");
+            Check(!Session.Characters["nigel"].HasActedThisRound&&_plannedMove is not null,"End blocked while walking");
             AdvanceMovementViews(.1);
             Check(nigel.Position.DistanceTo(visualStart)>0&&nigel.Position.DistanceTo(visualStart)<1,"Smooth intermediate position");
-            AdvanceMovementViews(20);RefreshMatchHud();
-            Check(!Session.IsPresentationBusy&&!nigel.Moving&&nigel.Position==CellPosition(new(25,12)),"Visual/domain reconciliation");
+            AdvanceMovementViews(20);RefreshMatchHud();UpdateMovementOverlay(null);
+            Check(!nigel.Moving&&nigel.Position==CellPosition(new(25,12))&&nigel.AnimationController.State==CharacterAnimationState.Idle,"Unit arrives and idles");
+            Check(_moveZone.Count==0&&_attackZone.SetEquals(Session.AttackableCells(new Cell(25,12))),"Only attack range from the new tile remains");
+            SelectAt(WorldToScreen(CellPosition(new(26,12))));
+            Check(_plannedMove?.Destination==new Cell(25,12),"A second tile click does not move again");
+            _UnhandledInput(new InputEventKey {PhysicalKeycode=Key.Backspace,Pressed=true});
+            Check(_plannedMove is null&&nigel.Position==visualStart&&Session.SelectedFixtureId=="nigel"&&Session.RemainingMovement==4
+                &&Session.Activations.ActiveCharacter is null&&_moveZone.Count>0,"Backspace undoes the move and restores the range");
+            SelectAt(WorldToScreen(CellPosition(new(25,12))));AdvanceMovementViews(20);RefreshMatchHud();
+            bool acted=false;CommitPlanThen(()=>acted=true);RefreshMatchHud();
+            Check(acted&&Session.Characters["nigel"].TacticalPosition==new Cell(25,12)&&!Session.IsPresentationBusy&&!nigel.Moving
+                &&nigel.Position==CellPosition(new(25,12)),"Choosing an action commits the move without replaying it");
             Check(Session.Activations.CanUseMainAction&&!Session.Characters["nigel"].HasActedThisRound,"Move retains activation/Main Action");
             Check(_details.Text.Contains("Position (25, 12)"),"Runtime coordinate HUD");
             Check(Session.RemainingMovement==0&&Session.MoveTo(new(24,12)).Outcome==MovementOutcome.Rejected,"Unsplit movement opportunity");
@@ -879,7 +964,13 @@ public partial class MobaBetaBattlefield : Node3D
                 Check(target.IsDefeated&&!Session.CanSelect(target.Id)&&!_combatHud.HealthVisible(target.Id),"Lethal attack hides health and rejects active selection");
                 Check(_readiness.Text.Contains(Session.Readiness(2).Text)&&Session.Readiness(2).Ready==Session.Readiness(2).Total-1,"Defeated units are excluded from the readiness HUD");
                 Check(nigel.GetNode<StaticBody3D>("RuntimeSelectionBody").CollisionLayer==0&&nigel.GetNode<Label3D>("Nameplate").Text.Contains("DEFEATED"),"Defeated visual has no picking body and is labeled");
-                Check(nigel.FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>().Any(g=>g.MaterialOverride is StandardMaterial3D m&&m.AlbedoColor==Colors.DimGray),"Defeated original model has runtime grey material");
+                Check(nigel.AnimationController.State!=CharacterAnimationState.Death,"Lethal reaction waits for animated contact");
+                _combatHud._Process(100);
+                Check(nigel.AnimationController.State==CharacterAnimationState.Death,"Lethal reaction plays at animated contact");
+                nigel.AdvanceDefeat(.1);RefreshMatchHud();var body=nigel.GetNode<Node3D>(nigel.ModelNodePath);
+                Check(body.Visible&&!nigel.Removed,"Defeated unit stays while its death clip plays");
+                nigel.AdvanceDefeat(20);RefreshMatchHud();
+                Check(!body.Visible&&nigel.GetNode<Label3D>("Nameplate").Text==""&&!nigel.GetNode<Node3D>("TeamIndicator").Visible,"Defeated unit leaves the board after its death clip");
                 _resetMatch.EmitSignal(Button.SignalName.Pressed);
                 RunCommand(()=>Session.Select(Session.Characters.Values.First(c=>Session.CanSelect(c.Id)).Id));
                 var route=Session.ReachableDestinations().First().Key;MoveAt(route);
@@ -888,6 +979,7 @@ public partial class MobaBetaBattlefield : Node3D
                 _pendingSelection=new Vector2(1,1);_resetMatch.EmitSignal(Button.SignalName.Pressed);
                 Check(cameraBeforeReset==(_focus,_yaw,_camera.Size),"Reset preserves camera focus/orientation/zoom");
                 Check(!Session.IsPresentationBusy&&_fixtures.All(f=>!f.Moving)&&_pendingSelection is null,"Reset cancels pending movement and old queued clicks");
+                Check(_fixtures.All(f=>!f.Removed&&f.GetNode<Node3D>(f.ModelNodePath).Visible),"Reset brings removed units back");
                 Check(_fixtures.All(f=>f.GetNode<StaticBody3D>("RuntimeSelectionBody").CollisionLayer==2),"Reset restores living picking bodies after defeat");
             }
             // Every fixture, including reused opposing definitions, must drive its own model's playback.
@@ -905,7 +997,9 @@ public partial class MobaBetaBattlefield : Node3D
             VerifyObjectiveSmoke();
             VerifyTimerSmoke();
             VerifyAssassinSmoke();
+            VerifyMatchAbilities();
             await VerifyHudSmoke();
+            VerifyForecastSmoke();
             VerifyHealthBarSmoke();
             VerifyPolishSmoke();
             await VerifyModelPickingSmoke();
@@ -929,7 +1023,7 @@ public partial class MobaBetaBattlefield : Node3D
             Check(_focus==new Vector3((float)Layout.Board.CenterX,0,(float)Layout.Board.CenterZ) && _yaw==0,"Home recenter");
             if(_snapshotPath is not null)System.IO.File.WriteAllText(_snapshotPath,
                 System.Text.Json.JsonSerializer.Serialize(Layout.Source));
-            ResetCamera();GD.Print($"GODOT MOBA BETA SMOKE PASSED: authored round-trip, {_fixtures.Count} original fixtures, movement/combat/castles/VP/victory/timer regressions, Assassin ability UI, smoke preview/cast/teleport/cleanup, observer visibility and occupancy, pre-approach Shadow Strike/Disarm/reveal, ability timeout/reset and preserved camera/grid.");GetTree().Quit();
+            ResetCamera();GD.Print($"GODOT MOBA BETA SMOKE PASSED: authored round-trip, {_fixtures.Count} original fixtures, movement/combat/castles/VP/victory/timer regressions, Assassin ability UI, smoke preview/cast/teleport/cleanup, observer visibility and occupancy, five active kits, ability timeout/reset and preserved camera/grid.");GetTree().Quit();
         }
         catch(Exception error){GD.PushError(error.ToString());GetTree().Quit(1);}
     }

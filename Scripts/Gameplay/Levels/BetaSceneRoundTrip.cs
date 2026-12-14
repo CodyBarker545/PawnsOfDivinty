@@ -19,10 +19,13 @@ public static class BetaSceneRoundTrip
         try
         {
             SaveAndCheck(before.Source);
-            var obstacle=clone.GetNode<BetaLevelElement>("Obstacles/ruin_13_8");
-            obstacle.Position+=new Vector3(0,0,(float)before.Board.CellSize);
+            // The Hollow Court has no free-standing ruins, so move one of its start-area pillars instead.
+            bool ruins=clone.HasNode("Obstacles/ruin_13_8");
+            var obstacle=clone.GetNode<BetaLevelElement>(ruins?"Obstacles/ruin_13_8":"SpawnZones/blue_spawn/blue_spawn_tower_3_7");
+            var (from,to)=ruins?(new Cell(13,8),new Cell(13,9)):(new Cell(3,7),new Cell(3,6));
+            obstacle.Position+=new Vector3(0,0,(to.Y-from.Y)*(float)before.Board.CellSize);
             var edited=BetaSceneReader.Extract(clone);
-            Check(edited.Walkable(new Cell(13,8))&&!edited.Walkable(new Cell(13,9)),"Moved obstacle must change static walkability.");
+            Check(edited.Walkable(from)&&!edited.Walkable(to),"Moved obstacle must change static walkability.");
             SaveAndCheck(edited.Source);
             obstacle.Position+=new Vector3(.1f,0,0);
             bool rejected=false;

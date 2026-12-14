@@ -1,4 +1,5 @@
 using PawnsOfDivinity.Core.Abilities;
+using PawnsOfDivinity.Core.Combat;
 using PawnsOfDivinity.Core.Equipment;
 using PawnsOfDivinity.Core.Statuses;
 using PawnsOfDivinity.Gameplay.Levels;
@@ -17,6 +18,21 @@ public class MobaHudPresentationTests
     }
     [Theory] [InlineData(1279,720)] [InlineData(1280,719)] [InlineData(double.NaN,720)]
     public void UnsupportedLogicalSizesFailExplicitly(double width,double height)=>Assert.Throws<ArgumentOutOfRangeException>(()=>MobaHudMetrics.For(width,height));
+    [Theory] [InlineData(1,2,"BLUE","RED")] [InlineData(2,1,"RED","BLUE")]
+    public void ForecastLinesNameWhoHitsWhomForEitherAttackingTeam(int attackerTeam,int defenderTeam,string own,string other)
+    {
+        var preview=new MobaAttackPreview(PawnsOfDivinity.Gameplay.BattlefieldOutcome.Ready,"","a","d")
+            {Strikes=new CombatExchangeResolver.ForecastStrike[]{new("a","Attack",14,90),new("d","Counter",9,80),new("d","Follow-up",5,80)}};
+        Assert.Equal(new MobaForecastLine[]{new($"{own} attacks {other}","14","90%",true),new($"{other} counters {own}","9","80%",false),
+            new($"{other} hits {own} again","5","80%",false)},MobaForecastLine.Build(preview,attackerTeam,defenderTeam));
+    }
+    [Fact] public void ForecastSaysWhenTheDefenderCannotCounter()
+    {
+        var preview=new MobaAttackPreview(PawnsOfDivinity.Gameplay.BattlefieldOutcome.Ready,"","a","d")
+            {Strikes=new CombatExchangeResolver.ForecastStrike[]{new("a","Attack",14,90),new("a","Follow-up",7,90)}};
+        Assert.Equal(new MobaForecastLine[]{new("RED attacks BLUE","14","90%",true),new("BLUE cannot counter","—","—",false,false),
+            new("RED hits BLUE again","7","90%",true)},MobaForecastLine.Build(preview,2,1));
+    }
     [Fact] public void EmptySelectionHasNeutralPortraitDetailsAndInventoryWithoutSlotsOrLevels()
     {
         var s=Match();var p=MobaHudPresentation.Capture(s);Assert.Equal("No unit selected",p.Name);Assert.Equal(0,p.HealthFraction);Assert.Equal("—",p.Health);

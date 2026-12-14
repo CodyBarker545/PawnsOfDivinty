@@ -9,7 +9,7 @@ namespace PawnsOfDivinity.Core.Abilities;
 
 public enum WinterHunterReason
 {
-    None, NotPassiveOwner, AttackerDefeated, TargetDefeated, TargetNotEnemy, NonPhysicalAttack, TargetNotFrostbitten
+    None, NotPassiveOwner, AttackerDefeated, TargetDefeated, TargetNotEnemy, NonPhysicalAttack, TargetOnOrdinaryGround
 }
 
 /// <summary>The physical modifier available before this strike, not a stored buff or a promise that the strike hits.</summary>
@@ -30,15 +30,19 @@ public sealed record WinterHunterEvaluation
     }
 }
 
-/// <summary>Section 12.6: +3 physical damage against a target already Frostbitten before the strike.</summary>
+/// <summary>
+/// +3 physical damage against a target already Frostbitten before the strike, or standing on any terrain that
+/// modifies anything (designer ruling, 14 December 2026). The two reasons do not add up.
+/// </summary>
 public static class WinterHunter
 {
-    public static WinterHunterEvaluation Evaluate(Character attacker, Character target, AttackType attackType = AttackType.Physical)
+    public static WinterHunterEvaluation Evaluate(Character attacker, Character target, AttackType attackType = AttackType.Physical,
+        bool targetOnModifyingTerrain = false)
     {
         ArgumentNullException.ThrowIfNull(attacker);
         ArgumentNullException.ThrowIfNull(target);
         if (!Enum.IsDefined(attackType)) throw new ArgumentOutOfRangeException(nameof(attackType));
-        bool frostbite = target.Statuses.HasStatus(StatusType.Frostbite);
+        bool frostbite = target.IsFrostbitten;
         if (attacker.Definition?.Id != "beothuk_spirit_guardian" || !attacker.Definition.Abilities.Any(a =>
             a.Id == BeothukSpiritGuardian.WinterHunterId && a.Classification == AbilityClassification.Passive))
             return Result(WinterHunterReason.NotPassiveOwner);
@@ -46,7 +50,7 @@ public static class WinterHunter
         if (target.IsDefeated) return Result(WinterHunterReason.TargetDefeated);
         if (attacker.Id == target.Id || attacker.TeamId == target.TeamId) return Result(WinterHunterReason.TargetNotEnemy);
         if (attackType != AttackType.Physical) return Result(WinterHunterReason.NonPhysicalAttack);
-        if (!frostbite) return Result(WinterHunterReason.TargetNotFrostbitten);
+        if (!frostbite && !targetOnModifyingTerrain) return Result(WinterHunterReason.TargetOnOrdinaryGround);
         // HasActedThisRound is intentionally not checked: a previously activated unit can counter.
         return Result(WinterHunterReason.None);
 

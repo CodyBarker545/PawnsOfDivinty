@@ -98,9 +98,9 @@ Roar, Frostbite Arrow, Rampart, Spirit Frost and Sentinel preparation in additio
 
 1. §12.5's trailing “expiration when caster dies (now CONFIRMED persists)” is not scoped to
    an individual effect. §10 clearly preserves already-created terrain and benefits placed
-   on other living units. `SanctuaryOfTheForgotten.Evaluate` still returns `SourceDeathUnresolved`
-   for a qualifying continuously calculated dead-source aura; Sentinel tracker retires a dead
-   owner. Record the scope ambiguity (R25), not a new ruling. Wall/ice/smoke persistence is settled.
+   on other living units. The designer ruled on 14 December 2026 that the
+   Sanctuary aura ends when its Colossus dies (`SourceDefeated`, no bonus); Sentinel tracker retires a dead
+   owner. Wall/ice/smoke persistence is settled.
 2. §12.6 says “150% bonus” in its equipment sentence, while §4.1 and the approved Stage 5.9A
    instruction specify **150% total**. Use total, not +150%; only rounding/order/classification remain open.
 3. §15's suggested `UnitState` is architectural advice, not permission to duplicate `Character`.

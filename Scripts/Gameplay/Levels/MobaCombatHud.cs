@@ -11,6 +11,7 @@ public partial class MobaCombatHud : CanvasLayer
     private sealed record Popup(MobaCombatEvent Event,double StartsAt,Label Label);
     private readonly Dictionary<string,HealthWidget> _health=new();
     private readonly List<Popup> _popups=new();
+    private readonly Queue<(double Time,Action Play)> _combatPlayback=new();
     private IReadOnlyList<StaticTacticalCharacter> _fixtures=null!;
     private Camera3D _camera=null!;
     private Button _historyToggle=null!;
@@ -20,6 +21,7 @@ public partial class MobaCombatHud : CanvasLayer
     private double _time,_nextPopup;
     private int _recordCount=-1;
     public int FloatingCount=>_popups.Count;
+    public bool CombatPlaying=>_combatPlayback.Count>0;
     public bool HistoryExpanded=>_history.Visible;
     public string HistoryText=>_history.Text;
     public bool HealthVisible(string id)=>_health.TryGetValue(id,out var widget)&&widget.Root.Visible;
@@ -82,33 +84,92 @@ public partial class MobaCombatHud : CanvasLayer
     }
     public void Present(MobaCombatRecord record)
     {
-        // Consume resolved strikes, including counters/follow-ups and misses. Damage reactions
-        // and terminal death are synchronized from actual HP by the fixture's refresh.
-        foreach(var entry in record.Events.Where(e=>e.Kind is MobaFeedbackKind.Opening or MobaFeedbackKind.Counter or MobaFeedbackKind.FollowUp))
-        {
-            var source=_fixtures.FirstOrDefault(f=>f.CharacterId==entry.SourceId);
-            var target=_fixtures.FirstOrDefault(f=>f.CharacterId==entry.TargetId);
-            if(source is not null&&target is not null)source.PresentAttack(target.GlobalPosition);
-        }
+        if(!record.Events.Any(IsStrike))return;
+        var reactions=new HashSet<StaticTacticalCharacter>();
+        double start=_time;
         _nextPopup=Math.Max(_time,_nextPopup);
-        foreach(var entry in record.Events)
+        for(int index=0;index<record.Events.Count;index++)
         {
-            var label=new Label {Text=entry.FloatingText,Visible=false,MouseFilter=Control.MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center};
-            label.AddThemeFontSizeOverride("font_size",18);
-            label.AddThemeColorOverride("font_color",entry.Kind==MobaFeedbackKind.Defeat?new Color(1,.25f,.25f):entry.Kind==MobaFeedbackKind.Shield?new Color(.3f,.85f,1):entry.Hit==false?Colors.LightGray:Colors.Gold);
-            label.AddThemeColorOverride("font_outline_color",Colors.Black);label.AddThemeConstantOverride("outline_size",5);
-            AddChild(label);_popups.Add(new(entry,_nextPopup,label));_nextPopup+=.9;
+            var strike=record.Events[index];
+            if(!IsStrike(strike))continue;
+            var source=FindView(strike.SourceId);
+            var target=FindView(strike.TargetId);
+            var action = strike.Kind switch
+            {
+                MobaFeedbackKind.Counter => CharacterAnimationState.Attack_Counter,
+                MobaFeedbackKind.FollowUp => CharacterAnimationState.Attack_FollowUp,
+                _ => CharacterAnimationState.Attack_Basic
+            };
+            var attackLength=source?.AnimationController.ClipLength(action)??0;
+            var impact=start+(source?.AnimationController.ImpactTime(action)??0);
+            _combatPlayback.Enqueue((start,()=>
+            {
+                if(Usable(source)&&Usable(target))source!.PresentAttack(target!.GlobalPosition, action);
+            }));
+            AddPopup(strike,impact);
+            bool lethal=false;
+            while(index+1<record.Events.Count&&!IsStrike(record.Events[index+1]))
+            {
+                var feedback=record.Events[++index];
+                lethal|=feedback.Kind==MobaFeedbackKind.Defeat&&feedback.TargetId==strike.TargetId;
+                AddPopup(feedback,impact);
+            }
+            double reactionLength=0;
+            if(target is not null&&(strike.HealthLost>0||strike.Hit==false))
+            {
+                target.CombatReactionScheduled=true;
+                reactions.Add(target);
+                var reaction=lethal?CharacterAnimationState.Death:
+                    strike.Hit==false?CharacterAnimationState.Dodge:CharacterAnimationState.HitReaction;
+                reactionLength=target.AnimationController.ClipLength(reaction);
+                _combatPlayback.Enqueue((impact,()=>
+                {
+                    if(Usable(target)&&(reaction!=CharacterAnimationState.Death||target.RuntimeCharacter?.IsDefeated==true))
+                        target.AnimationController.Request(reaction);
+                }));
+            }
+            start=Math.Max(start+attackLength,impact+reactionLength);
+        }
+        _combatPlayback.Enqueue((start,()=>
+        {
+            foreach(var target in reactions)
+                if(Usable(target))target.CombatReactionScheduled=false;
+        }));
+        AdvanceCombatPlayback();
+    }
+    private static bool IsStrike(MobaCombatEvent entry) =>
+        entry.Kind is MobaFeedbackKind.Opening or MobaFeedbackKind.Counter or MobaFeedbackKind.FollowUp;
+    private static bool Usable(StaticTacticalCharacter? view) =>
+        GodotObject.IsInstanceValid(view)&&view!.IsInsideTree()&&!view.IsQueuedForDeletion();
+    private StaticTacticalCharacter? FindView(string id) =>
+        _fixtures.FirstOrDefault(view=>Usable(view)&&view.CharacterId==id);
+    private void AddPopup(MobaCombatEvent entry,double impact)
+    {
+        var label=new Label {Text=entry.FloatingText,Visible=false,MouseFilter=Control.MouseFilterEnum.Ignore,HorizontalAlignment=HorizontalAlignment.Center};
+        label.AddThemeFontSizeOverride("font_size",18);
+        label.AddThemeColorOverride("font_color",entry.Kind==MobaFeedbackKind.Defeat?new Color(1,.25f,.25f):entry.Kind==MobaFeedbackKind.Shield?new Color(.3f,.85f,1):entry.Hit==false?Colors.LightGray:Colors.Gold);
+        label.AddThemeColorOverride("font_outline_color",Colors.Black);label.AddThemeConstantOverride("outline_size",5);
+        _nextPopup=Math.Max(impact,_nextPopup);
+        AddChild(label);_popups.Add(new(entry,_nextPopup,label));_nextPopup+=.9;
+    }
+    private void AdvanceCombatPlayback()
+    {
+        while(_combatPlayback.TryPeek(out var cue)&&cue.Time<=_time)
+        {
+            _combatPlayback.Dequeue();
+            cue.Play();
         }
     }
     public override void _Process(double delta)
     {
         _time+=Math.Max(0,delta);
+        AdvanceCombatPlayback();
         foreach(var popup in _popups.ToArray())
         {
             double age=_time-popup.StartsAt;
             if(age<0)continue;
             if(age>1.5){popup.Label.QueueFree();_popups.Remove(popup);continue;}
-            var view=_fixtures.FirstOrDefault(f=>GodotObject.IsInstanceValid(f)&&f.IsInsideTree()&&!f.IsQueuedForDeletion()&&f.CharacterId==popup.Event.TargetId);
+            var view=FindView(popup.Event.TargetId);
             if(view is null){popup.Label.Visible=false;continue;}
             popup.Label.Visible=!_camera.IsPositionBehind(view.GlobalPosition);
             popup.Label.Position=_camera.UnprojectPosition(view.GlobalPosition+new Vector3(0,3.8f,0))
@@ -120,6 +181,8 @@ public partial class MobaCombatHud : CanvasLayer
     public void Clear()
     {
         foreach(var popup in _popups){RemoveChild(popup.Label);popup.Label.QueueFree();}
+        _combatPlayback.Clear();
+        foreach(var view in _fixtures.Where(Usable))view.CombatReactionScheduled=false;
         _popups.Clear();_nextPopup=_time;_recordCount=-1;_history.Text="";_historyToggle.ButtonPressed=false;
     }
 }

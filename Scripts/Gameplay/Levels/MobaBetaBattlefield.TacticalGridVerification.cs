@@ -25,18 +25,25 @@ public partial class MobaBetaBattlefield
             async Task Capture(string suffix)
             {
                 if(!OS.GetCmdlineUserArgs().Contains("--capture-grid-review"))return;
+                UpdateGridToggleText();
                 await Frame();await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);
                 GetViewport().GetTexture().GetImage().SavePng($"res://artifacts/stage30d1_{Name}_{suffix}.png");
             }
-            bool expected=!SceneFilePath.Contains("CliffsideArena");
+            bool expected=TacticalGridInitiallyVisible;
             Check(_grid.Visible==expected,"scene-level initial visibility");
+            Check(_gridToggle.Text==(expected?"Hide Grid":"Show Grid"),"initial HUD action");
             string logical=JsonSerializer.Serialize(Layout.Source);
             var otherMeshes=FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>().Where(m=>!_grid.IsAncestorOf(m)).ToArray();
             var visibleBefore=otherMeshes.ToDictionary(m=>m.GetInstanceId(),m=>m.IsVisibleInTree());
             _grid.Visible=false;await Capture("off");_grid.Visible=expected;
             await Press(Key.G);Check(_grid.Visible!=expected,"physical G press through viewport input");
             bool first=_grid.Visible;
+            Check(_gridToggle.Text==(expected?"Show Grid":"Hide Grid"),"keyboard updates HUD action");
             await Press(Key.G);Check(_grid.Visible==expected,"second G press");
+            _gridToggle.EmitSignal(BaseButton.SignalName.Pressed);
+            Check(_grid.Visible!=expected,"HUD button toggles the grid");
+            _gridToggle.EmitSignal(BaseButton.SignalName.Pressed);
+            Check(_grid.Visible==expected,"HUD button restores initial visibility");
             await Press(Key.G,true);Check(_grid.Visible==expected,"key-repeat ignored");
             _UnhandledInput(new InputEventKey {PhysicalKeycode=Key.G,Pressed=true,CtrlPressed=true});
             Check(_grid.Visible==expected,"unbound modifier chord ignored");
@@ -57,7 +64,17 @@ public partial class MobaBetaBattlefield
             InputMap.ActionEraseEvents(TacticalGridAction);foreach(var input in binding)InputMap.ActionAddEvent(TacticalGridAction,input);
             _grid.Visible=true;await Capture("on");_grid.Visible=false;
             int gridSurfaces;
-            if(_batchedTacticalGrid is not null)
+            if(_surfaceFittedGrid is not null)
+            {
+                var mesh=_surfaceFittedGrid.Mesh;
+                gridSurfaces=mesh.GetSurfaceCount();
+                Check(gridSurfaces==1,"terrain grid has one mesh surface");
+                var points=mesh.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Vertex].AsVector3Array();
+                Check(points.Length>0&&points.All(p=>Mathf.Abs(p.Y-SampleVisibleSurface(p.X,p.Z,p.Y-TacticalGridLift)-TacticalGridLift)<.0002f),
+                    "grid samples the visible terrain");
+                Check(points.Max(p=>p.Y)-points.Min(p=>p.Y)>.3f,"surface mesh follows visible height variation");
+            }
+            else if(_batchedTacticalGrid is not null)
             {
                 Check(_batchedTacticalGrid.Mesh.GetSurfaceCount()==1,"shared one-surface renderer");
                 Check(_grid.GetChildren().OfType<MeshInstance3D>().Count(m=>m.Visible)==1,"legacy lines hidden independently");

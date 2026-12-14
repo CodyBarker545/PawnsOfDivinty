@@ -1,8 +1,18 @@
 using System;
 using System.Linq;
+using PawnsOfDivinity.Core.Abilities;
+using PawnsOfDivinity.Core.Characters;
 using PawnsOfDivinity.Core.Turns;
 
 namespace PawnsOfDivinity.Gameplay.Levels;
+
+/// <summary>
+/// What the player has lined up but not confirmed. Submitted by the view; the session revalidates every part
+/// through the ordinary commands when the clock runs out. A move already walked on screen needs no replay.
+/// </summary>
+public sealed record MobaTimeoutIntent(string ActorId,MobaMovementPlan? Move=null,bool MoveAlreadyShown=false,string? AttackTargetId=null,
+    GridPosition? AbilityDestination=null,string? AbilityTargetId=null,CastleTransferPlan? Teleport=null);
+
 public sealed partial class MobaHotseatSession
 {
     public TacticalActivationTimer ActivationTimer {get;private set;}=null!;
@@ -12,11 +22,23 @@ public sealed partial class MobaHotseatSession
     private bool _processingTimeout;
     public long TimeoutCount {get;private set;}
     public string LastTimeoutMessage {get;private set;}="";
+    public string? LastTimeoutActorId {get;private set;}
+    /// <summary>Combat record produced by the last timeout, for playback; null when nothing was attacked.</summary>
+    public string? LastTimeoutCombatId {get;private set;}
+    /// <summary>The pending choice to carry out if time runs out. Null simply ends the activation.</summary>
+    public MobaTimeoutIntent? TimeoutIntent {get;set;}
     public CombatClockPresentation? PendingCombatClockPresentation {get;private set;}
     private void InitializeTimer(ActivationTimerConfiguration config,IActivationTimeSource? source)
     {_timeSource=source??new MonotonicActivationTimeSource();ActivationTimer=new(config,_timeSource);PulseClock();}
+    private bool _stagedMovementPresenting;
+    /// <summary>Holds the clock while the view walks an uncommitted move, matching committed movement playback.</summary>
+    public bool StagedMovementPresenting
+    {
+        get=>_stagedMovementPresenting;
+        set{if(_stagedMovementPresenting==value)return;PulseClock();_stagedMovementPresenting=value;PulseClock();}
+    }
     private ActivationTimerPause ClockPause=>_commandDepth>0||_processingTimeout?ActivationTimerPause.Command:RequiresManualRecovery?ActivationTimerPause.Recovery:
-        PendingVisualMovement is not null?ActivationTimerPause.MovementPresentation:PendingCombatClockPresentation is not null?ActivationTimerPause.CombatPresentation:ActivationTimerPause.None;
+        PendingVisualMovement is not null||_stagedMovementPresenting?ActivationTimerPause.MovementPresentation:PendingCombatClockPresentation is not null?ActivationTimerPause.CombatPresentation:ActivationTimerPause.None;
     private void PulseClock()=>ActivationTimer?.Pulse(_activationSerial,Round,
         Lifecycle.CurrentPhase==RoundPhase.AlternatingActivations?CurrentPlayer:null,ClockPause,Victory.IsFinished);
     /// <summary>Synchronous polling: at most one timeout per pulse; no frame/callback can spend a later turn.</summary>
@@ -31,15 +53,39 @@ public sealed partial class MobaHotseatSession
             var actor=Activations.ActiveCharacter??(SelectedCharacter is { } selected&&CanSelect(selected.Id)?selected:null)
                 ??Characters.Values.Where(c=>CanSelect(c.Id)).OrderBy(c=>c.Id,StringComparer.Ordinal).FirstOrDefault();
             if(actor is null)return false;
+            long serial=_activationSerial;int records=CombatHistory.Records.Count;
+            LastTimeoutActorId=actor.Id;
+            string? done=CarryOutTimeoutIntent(actor);
+            LastTimeoutCombatId=CombatHistory.Records.Count>records?CombatHistory.Records[^1].RequestId:null;
+            if(_activationSerial!=serial||RequiresManualRecovery)
+            {SelectedFixtureId=null;TimeoutCount++;LastTimeoutMessage=$"TIME UP: {done}";return true;}
             if(Activations.ActiveCharacter is null)Activations.StartActivation(actor);
             Activations.ForfeitActivationForTimeout();SelectedFixtureId=null;TimeoutCount++;
             var next=AdvanceCompletedRound();
-            LastTimeoutMessage=$"TIMEOUT: Player {actor.TeamId} forfeited {actor.Name} [{actor.Id}]; committed effects retained."+next.Reason;
+            LastTimeoutMessage=$"TIME UP: {actor.Name} [{actor.Id}] ended its activation where it stands."+next.Reason;
             return true;
         }
         catch(InvalidOperationException error)
         {RequiresManualRecovery=true;LastTimeoutMessage=$"Timer could not complete the production activation: {error.Message} Reset/recovery required.";return false;}
         finally{_processingTimeout=false;PulseClock();}
+    }
+    /// <summary>Runs the pending move and action as normal validated commands. Anything no longer legal is skipped.</summary>
+    private string? CarryOutTimeoutIntent(Character actor)
+    {
+        var intent=TimeoutIntent;TimeoutIntent=null;
+        if(intent is null||intent.ActorId!=actor.Id||SelectedFixtureId!=actor.Id)return null;
+        if(intent.Move is { } plan)
+        {
+            if(CommitMovement(plan).Outcome!=MovementOutcome.Completed)return null;
+            if(!intent.MoveAlreadyShown)return null; // The view still has to walk it; a hovered tile carries no action.
+            PendingVisualMovement=null;
+        }
+        string request=$"timeout-{_activationSerial}";
+        if(intent.Teleport is { } teleport)return ExecuteTransfer(request,teleport).Reason;
+        if(intent.AttackTargetId is { } target)return ExecuteBasicAttack(request,target).Reason;
+        if(TargetedAbilityId is not null&&(intent.AbilityDestination is not null||intent.AbilityTargetId is not null||TargetedAbilityId=="provoking_roar"))
+            return ExecuteAbility(request,intent.AbilityDestination,intent.AbilityTargetId).Reason;
+        return null;
     }
     private sealed class TimedCommand : IDisposable
     {

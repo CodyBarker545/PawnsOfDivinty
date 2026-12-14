@@ -6,7 +6,7 @@ using PawnsOfDivinity.Core.Turns;
 
 namespace PawnsOfDivinity.Core.Abilities;
 
-public enum SanctuaryDefenseReason { Resolved, MissingContext, MissingParticipant, MissingPosition, SourceDeathUnresolved, OverlapUnresolved }
+public enum SanctuaryDefenseReason { Resolved, MissingContext, MissingParticipant, MissingPosition, OverlapUnresolved }
 
 public sealed record SanctuaryDefenseResult
 {
@@ -84,7 +84,6 @@ public sealed class SanctuaryDefenseContext
         var sources = Participants.Where(SanctuaryOfTheForgotten.IsPassiveOwner)
             .Select(source => SanctuaryOfTheForgotten.EvaluateAt(source, recipient, attacker, _positions)).ToArray();
         if (sources.Any(s => s.Reason == SanctuaryReason.MissingPosition)) return Result(SanctuaryDefenseReason.MissingPosition, sources);
-        if (sources.Any(s => s.Reason == SanctuaryReason.SourceDeathUnresolved)) return Result(SanctuaryDefenseReason.SourceDeathUnresolved, sources);
         if (sources.Count(s => s.BonusApplies) > 1) return Result(SanctuaryDefenseReason.OverlapUnresolved, sources);
         return new(attacker.Id, recipient.Id, existing, SanctuaryDefenseReason.Resolved, sources,
             sources.Any(s => s.BonusApplies) ? SanctuaryOfTheForgotten.DefenseBonus : 0);

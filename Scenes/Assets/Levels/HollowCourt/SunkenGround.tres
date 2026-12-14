@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+[ext_resource type="Shader" path="res://Assets/Levels/HollowCourt/SunkenGround.gdshader" id="sh"]
+[ext_resource type="Texture2D" path="res://Assets/Levels/Environment/CentralBattlefield/CentralGroundColor.png" id="c"]
+[ext_resource type="Texture2D" path="res://Assets/Levels/Environment/CentralBattlefield/CentralGroundNormal.png" id="n"]
+[resource]
+shader = ExtResource("sh")
+shader_parameter/floor_color = ExtResource("c")
+shader_parameter/floor_normal = ExtResource("n")

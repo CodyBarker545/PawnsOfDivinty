@@ -26,6 +26,10 @@ public class MobaObjectiveTests
     private static MobaHotseatSession CaptureRed(DevelopmentScoringProfile? profile=null)
     {var s=Match(profile);Place(s,"hooded_assassin",19,10);Move(s,"hooded_assassin",20,10);return s;}
 
+    /// <summary>Captured last round; selected again with its movement unused, as teleporting requires.</summary>
+    private static MobaHotseatSession ReadyInRed()
+    {var s=CaptureRed();FinishRound(s);Assert.Equal(BattlefieldOutcome.Completed,s.Select("hooded_assassin").Outcome);return s;}
+
     [Fact] public void InitialCastleOwnersFollowMetadataAndCenterIsNeutralWithNoCampObjectives()
     {
         var s=Match();Assert.Equal(2,s.Control.AllZones().Count(z=>z.Id!=s.Control.ObjectiveId));
@@ -150,9 +154,9 @@ public class MobaObjectiveTests
     [Fact] public void InvalidDevelopmentPointsFailClearly()
     {Assert.Throws<ArgumentOutOfRangeException>(()=>Match(new(-1)));Assert.Throws<ArgumentOutOfRangeException>(()=>Match(new(CentralHoldPoints:1001)));}
 
-    [Fact] public void CapturedCastleImmediatelyAllowsMoveThenTransferAtAnyDistanceAndEndsMainAction()
+    [Fact] public void CapturedCastleAllowsTransferNextTurnAtAnyDistanceAndEndsMainAction()
     {
-        var s=CaptureRed();Assert.True(s.CanBeginTransfer);Assert.Equal(BattlefieldOutcome.Completed,s.BeginTransferTargeting().Outcome);
+        var s=ReadyInRed();Assert.True(s.CanBeginTransfer);Assert.Equal(BattlefieldOutcome.Completed,s.BeginTransferTargeting().Outcome);
         var preview=s.PreviewTransfer("blue_forward",new(7,12));Assert.True(preview.CanExecute);var p=preview.Plan!;
         Assert.Equal(BattlefieldOutcome.Completed,s.ExecuteTransfer("transfer",p).Outcome);Assert.Equal(new GridPosition(7,12),s.Characters[p.ActorId].TacticalPosition);
         Assert.True(s.Characters[p.ActorId].HasActedThisRound);Assert.True(s.Activations.MainActionUsed);Assert.Equal(2,s.CurrentPlayer);
@@ -161,7 +165,7 @@ public class MobaObjectiveTests
     [Theory] [InlineData("red_forward",20,13)] [InlineData("blue_forward",0,0)] [InlineData("unknown",1,12)]
     public void SameCastleInvalidDeploymentAndUnknownCastleRejectWithoutResources(string castle,int x,int y)
     {
-        var s=CaptureRed();s.BeginTransferTargeting();Assert.False(s.PreviewTransfer(castle,new(x,y)).CanExecute);
+        var s=ReadyInRed();s.BeginTransferTargeting();Assert.False(s.PreviewTransfer(castle,new(x,y)).CanExecute);
         Assert.False(s.Activations.MainActionUsed);Assert.False(s.Characters["hooded_assassin"].HasActedThisRound);
     }
     [Fact] public void EnemyCastleRejectsTransferBeforeMainActionIsSpent()
@@ -174,7 +178,7 @@ public class MobaObjectiveTests
     [Theory] [InlineData(true)] [InlineData(false)]
     public void ContestedOriginOrDestinationRejectsStaleTransferBeforeSpending(bool origin)
     {
-        var s=CaptureRed();s.BeginTransferTargeting();var p=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;
+        var s=ReadyInRed();s.BeginTransferTargeting();var p=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;
         Place(s,"nigel",origin?21:8,10);
         if(!origin)Place(s,"gentle_guardian",9,10);
         Assert.False(s.PreviewTransfer("blue_forward",new(7,12)).CanExecute);Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteTransfer("stale",p).Outcome);
@@ -182,9 +186,9 @@ public class MobaObjectiveTests
     }
     [Fact] public void TransferRevalidatesOccupiedTileChangedOriginRoundAndOwnership()
     {
-        var s=CaptureRed();s.BeginTransferTargeting();var p=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;
+        var s=ReadyInRed();s.BeginTransferTargeting();var p=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;
         Place(s,"gentle_guardian",7,12);Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteTransfer("occupied",p).Outcome);
-        Place(s,"gentle_guardian",8,12);Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteTransfer("round",p with {Round=2}).Outcome);
+        Place(s,"gentle_guardian",8,12);Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteTransfer("round",p with {Round=9}).Outcome);
         Place(s,"hooded_assassin",19,10);Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteTransfer("origin",p).Outcome);
         Assert.False(s.Activations.MainActionUsed);
     }
@@ -193,6 +197,9 @@ public class MobaObjectiveTests
         var s=Match();s.Select("hooded_assassin");Assert.Equal(BattlefieldOutcome.Rejected,s.BeginTransferTargeting().Outcome);
         Place(s,"hooded_assassin",19,10);var move=s.MoveTo(new(20,10));Assert.Equal(MovementOutcome.Completed,move.Outcome);
         Assert.Equal(BattlefieldOutcome.Rejected,s.BeginTransferTargeting().Outcome);s.AcknowledgeVisualMovement(move.RequestId,move.FinalPosition!.Value);
+        var moved=s.BeginTransferTargeting();Assert.Equal(BattlefieldOutcome.Rejected,moved.Outcome);Assert.Contains("move and teleport",moved.Reason);
+        Assert.False(s.CanBeginTransfer);Assert.False(s.PreviewTransfer("blue_forward",new(7,12)).CanExecute);Assert.True(s.Activations.CanUseMainAction);
+        FinishRound(s);s.Select("hooded_assassin");
         Assert.Equal(BattlefieldOutcome.Completed,s.BeginTransferTargeting().Outcome);Assert.True(s.PreviewTransfer("blue_forward",new(7,12)).CanExecute);
     }
     [Fact] public void RepeatedResetRestoresOwnershipAndScoreWithoutDuplicatedEvents()
@@ -230,7 +237,7 @@ public class MobaObjectiveTests
     }
     [Fact] public void RejectedTransferMayBeRetriedWithSameIdAfterOccupancyIsCorrectedWithoutResourceLoss()
     {
-        var s=CaptureRed();s.BeginTransferTargeting();var plan=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;
+        var s=ReadyInRed();s.BeginTransferTargeting();var plan=s.PreviewTransfer("blue_forward",new(7,12)).Plan!;
         Place(s,"gentle_guardian",7,12);Assert.Equal(BattlefieldOutcome.Rejected,s.ExecuteTransfer("retry",plan).Outcome);Assert.False(s.Activations.MainActionUsed);
         Place(s,"gentle_guardian",8,12);Assert.Equal(BattlefieldOutcome.Completed,s.ExecuteTransfer("retry",plan).Outcome);
     }

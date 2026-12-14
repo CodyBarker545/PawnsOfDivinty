@@ -33,16 +33,13 @@ public partial class MobaTacticalHud : CanvasLayer
     private PanelContainer _help=null!;
     private Label _identity=null!,_emptyPortrait=null!;
     private ProgressBar _health=null!;
-    private SubViewport _portrait=null!;
-    private Node3D _portraitRoot=null!;
-    private Camera3D _portraitCamera=null!;
-    private Node3D? _portraitModel;
+    private PortraitView _selectedPortrait=null!;
     private readonly Dictionary<string,PackedScene> _portraitScenes=new(StringComparer.Ordinal);
     public int RetainedPortraitCount=>_portraitScenes.Count;
     private string? _portraitId;
     public string? PortraitId=>_portraitId;
     public bool HelpVisible=>_help.Visible;
-    public bool CoversBattlefieldPoint(Vector2 point)=>(DeveloperPanel.Visible&&DeveloperPanel.GetGlobalRect().HasPoint(point))||(_help.Visible&&_help.GetGlobalRect().HasPoint(point));
+    public bool CoversBattlefieldPoint(Vector2 point)=>(DeveloperPanel.Visible&&DeveloperPanel.GetGlobalRect().HasPoint(point))||(_help.Visible&&_help.GetGlobalRect().HasPoint(point))||(_floating is {Visible:true}&&_floatingBody is {Visible:true}&&_floating.GetGlobalRect().HasPoint(point))||(_forecast is {Visible:true}&&_forecast.GetGlobalRect().HasPoint(point));
     public Theme HudTheme {get;private set;}=null!;
     private Vector2 _lastSize;
     public event Action? LayoutChanged;
@@ -64,33 +61,12 @@ public partial class MobaTacticalHud : CanvasLayer
         Bottom=Panel("UnitDeck",Root);Bottom.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.BottomWide);
         var deck=new VBoxContainer();Bottom.AddChild(deck);
         var regions=new HBoxContainer {SizeFlagsVertical=Control.SizeFlags.ExpandFill};regions.AddThemeConstantOverride("separation",8);deck.AddChild(regions);
-        var portraitColumn=Region("SELECTED UNIT",regions,276,out var portraitBody);
-        var portraitRow=new HBoxContainer();portraitBody.AddChild(portraitRow);
-        var portraitFrame=Panel("PortraitFrame",portraitRow);portraitFrame.CustomMinimumSize=new(82,108);
-        var portraitTexture=new SubViewportContainer {Stretch=true,CustomMinimumSize=new(80,104),MouseFilter=Control.MouseFilterEnum.Ignore};portraitFrame.AddChild(portraitTexture);
-        _portrait=new SubViewport {Size=new(160,208),OwnWorld3D=true,TransparentBg=false,RenderTargetUpdateMode=SubViewport.UpdateMode.Disabled};portraitTexture.AddChild(_portrait);
-        _portraitRoot=new Node3D();_portrait.AddChild(_portraitRoot);
-        _portrait.AddChild(new WorldEnvironment {Environment=new Godot.Environment {BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new(.035f,.05f,.065f),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=.5f,TonemapMode=Godot.Environment.ToneMapper.Filmic}});
-        _portraitRoot.AddChild(new DirectionalLight3D {RotationDegrees=new(-25,-35,0),LightEnergy=1.1f});
-        _portraitRoot.AddChild(new DirectionalLight3D {RotationDegrees=new(-15,145,0),LightEnergy=.4f});
-        _portraitCamera=new Camera3D {Projection=Camera3D.ProjectionType.Orthogonal,Current=true};_portraitRoot.AddChild(_portraitCamera);
-        _emptyPortrait=new Label {Text="◇",HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,MouseFilter=Control.MouseFilterEnum.Ignore};_emptyPortrait.AddThemeFontSizeOverride("font_size",34);portraitFrame.AddChild(_emptyPortrait);
-        var identityColumn=new VBoxContainer {SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};portraitRow.AddChild(identityColumn);
-        NameText=Text(identityColumn,"No unit selected",MobaHudStyle.Heading);NameText.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-        _identity=Text(identityColumn,"Select a friendly unit",MobaHudStyle.Caption);HealthText=Text(identityColumn,"—",MobaHudStyle.Caption);
-        _health=new ProgressBar {MinValue=0,MaxValue=1,ShowPercentage=false,CustomMinimumSize=new(0,7)};_health.AddThemeStyleboxOverride("fill",new StyleBoxFlat {BgColor=new(.2f,.67f,.46f)});portraitBody.AddChild(_health);
-        var detailPanel=Region("UNIT DETAILS",regions,0,out var detailBody);detailPanel.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;detailPanel.SizeFlagsStretchRatio=1;
-        ContextHost=new Control {SizeFlagsVertical=Control.SizeFlags.ExpandFill,CustomMinimumSize=new(235,130)};detailBody.AddChild(ContextHost);
-        Details=new VBoxContainer();ContextHost.AddChild(Details);Details.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
-        StatsText=Text(Details,"",MobaHudStyle.Body);EffectsText=Text(Details,"",MobaHudStyle.Caption);EffectsText.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-        Context=Text(Details,"Select a unit to inspect available actions.",MobaHudStyle.Caption);Context.AutowrapMode=TextServer.AutowrapMode.WordSmart;
-        Region("COMMANDS",regions,300,out var actionBody);Commands=new GridContainer {Columns=3,SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};actionBody.AddChild(Commands);
-        Region("EQUIPMENT / ITEMS",regions,180,out var inventoryBody);InventoryText=Text(inventoryBody,"No unit selected",MobaHudStyle.Body);InventoryText.AutowrapMode=TextServer.AutowrapMode.WordSmart;
+        BuildUnitDeck(regions);
         Message=Text(deck,"Select a friendly unit. F1 for controls.",MobaHudStyle.Caption);Message.MaxLinesVisible=2;Message.TextOverrunBehavior=TextServer.OverrunBehavior.TrimEllipsis;
         DeveloperPanel=Panel("Development",Root);DeveloperPanel.Visible=false;DeveloperPanel.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopRight);DeveloperPanel.OffsetLeft=-440;DeveloperPanel.OffsetRight=-8;DeveloperPanel.OffsetTop=62;DeveloperPanel.OffsetBottom=350;
         var devScroll=new ScrollContainer {CustomMinimumSize=new(400,260),HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};DeveloperPanel.AddChild(devScroll);Developer=new VBoxContainer {SizeFlagsHorizontal=Control.SizeFlags.ExpandFill};devScroll.AddChild(Developer);Text(Developer,"DEVELOPMENT CONTROLS",15);
         _help=Panel("ControlsHelp",Root);_help.Visible=false;_help.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopLeft);_help.Position=new(8,62);_help.CustomMinimumSize=new(460,0);
-        Text(_help,"TACTICAL CONTROLS · F1 to close\n\nLeft click: select / choose destination or target\nRight click: cancel targeting and deselect\nWASD: pan · Q/E or middle drag: rotate\nMouse wheel: zoom · Home: fit battlefield\nG — Toggle Grid\n\nMove: show legal routes · Attack: preview then confirm\nAbilities: preview, choose target, confirm or cancel\nTransfer: choose a legal destination, then confirm\nEnd: skip remaining actions and hand over control\n\nJournal: combat history · DEV: timer, pause, reset\nThinking and targeting use the activation clock.",14);
+        Text(_help,"TACTICAL CONTROLS · F1 to close\n\nLeft click: select / choose destination or target\nLeft click a blue tile: move there\nBackspace / right click: back, undo move, or deselect\nWASD: pan · Q/E or middle drag: rotate\nMouse wheel: zoom · Home: fit battlefield\nG — Toggle Grid\n\nSelection: show legal routes · Attack: preview then confirm\nAbility: point at a highlighted target, click it, then Confirm or Enter\nR: turn the Colossus wall before placing it\nTransfer: choose a legal destination, then confirm\nEnd: keep the move and hand over control\n\nJournal: combat history · DEV: timer, pause, reset\nThinking and targeting use the activation clock.",14);
         HistoryButton=Command(TopRight,"Journal");DeveloperButton=Command(TopRight,"DEV");HelpButton=Command(TopRight,"? F1");
         HelpButton.Pressed+=ToggleHelp;DeveloperButton.Pressed+=()=>DeveloperPanel.Visible=!DeveloperPanel.Visible;
         Root.Resized+=ResizeHud;ResizeHud();
@@ -112,7 +88,7 @@ public partial class MobaTacticalHud : CanvasLayer
         // Keep imported resource wrappers alive across repeated selection and native/managed GC.
         // Only the selected visual is instantiated; the source mesh/material resources stay shared.
         foreach(var path in fixtures.Select(f=>f.AuthoredModelPath!).Distinct(StringComparer.Ordinal))
-            _portraitScenes.TryAdd(path,GD.Load<PackedScene>(path));
+            _portraitScenes.TryAdd(path,GD.Load<PackedScene>(CharacterAnimationController.PlaybackPath(path)));
     }
     private void ResizeHud()
     {
@@ -124,32 +100,16 @@ public partial class MobaTacticalHud : CanvasLayer
     }
     public void Refresh(MobaHotseatSession session,StaticTacticalCharacter? selected)
     {
-        var p=MobaHudPresentation.Capture(session);NameText.Text=p.Name;_identity.Text=p.Team+"\n"+p.Readiness;HealthText.Text=p.Health;_health.Value=p.HealthFraction;StatsText.Text=p.Stats;EffectsText.Text=p.Effects;EffectsText.TooltipText=p.Effects;InventoryText.Text=p.Inventory;Message.TooltipText=Message.Text;
-        _identity.Modulate=session.SelectedCharacter?.TeamId==1?new(.4f,.78f,1):session.SelectedCharacter?.TeamId==2?new(1,.45f,.48f):Colors.LightGray;
+        var p=MobaHudPresentation.Capture(session);NameText.Text=p.Name;_identity.Text=p.Team+"\n"+p.Readiness;HealthText.Text=p.Health;_health.Value=p.HealthFraction;StatsText.Text=p.Stats;EffectsText.Text=p.Effects;EffectsText.TooltipText=p.Effects;Message.TooltipText=Message.Text;
+        RefreshInventory(session);
+        _identity.Modulate=TeamColor(session.SelectedCharacter?.TeamId);
         RefreshPortrait(selected);
     }
+    private static Color TeamColor(int? team)=>team==1?new(.4f,.78f,1):team==2?new(1,.45f,.48f):Colors.LightGray;
     private void RefreshPortrait(StaticTacticalCharacter? selected)
     {
-        if(_portraitId==selected?.CharacterId)return;
         _portraitId=selected?.CharacterId;
-        if(_portraitModel is not null){_portraitRoot.RemoveChild(_portraitModel);_portraitModel.QueueFree();_portraitModel=null;}
-        // Render the empty world once on deselection too, so the previous portrait cannot linger.
-        _emptyPortrait.Visible=selected is null;_portrait.RenderTargetUpdateMode=SubViewport.UpdateMode.Once;
-        if(selected is null)return;
-        // One presentation-only instance; mesh/material resources remain shared with the original import.
-        var source=selected.GetNode<Node3D>(selected.ModelNodePath);
-        _portraitModel=_portraitScenes[selected.AuthoredModelPath!].Instantiate<Node3D>();_portraitRoot.AddChild(_portraitModel);_portraitModel.Transform=source.Transform;
-        var points=new List<Vector3>();
-        void Inspect(Node n)
-        {
-            n.ProcessMode=ProcessModeEnum.Disabled;if(n is AnimationPlayer a){a.Stop();a.Active=false;}
-            if(n is CollisionObject3D c){c.CollisionLayer=0;c.CollisionMask=0;}
-            if(n is MeshInstance3D m&&m.Mesh is not null){var box=m.GetAabb();for(int i=0;i<8;i++)points.Add(m.GlobalTransform*box.GetEndpoint(i));}
-            foreach(Node child in n.GetChildren())Inspect(child);
-        }
-        Inspect(_portraitModel);if(points.Count==0)return;
-        float min=points.Min(p=>p.Y),max=points.Max(p=>p.Y),height=max-min;
-        var focus=new Vector3((points.Min(p=>p.X)+points.Max(p=>p.X))/2,min+height*.86f,(points.Min(p=>p.Z)+points.Max(p=>p.Z))/2);
-        _portraitCamera.Size=height*.36f;_portraitCamera.Position=focus+new Vector3(0,.015f,4);_portraitCamera.LookAt(focus);
+        _emptyPortrait.Visible=selected is null;
+        _selectedPortrait.Show(selected);
     }
 }

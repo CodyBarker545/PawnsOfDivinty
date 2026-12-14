@@ -11,7 +11,11 @@ namespace PawnsOfDivinity.Gameplay.Levels;
 public sealed record MobaAbilityInfo(string Id,string Name,bool Passive,int? ReadyRound,string Cost,string Eligibility);
 public sealed record MobaAbilityPreview(BattlefieldOutcome Outcome,string Reason,string AbilityId,IReadOnlyList<GridPosition> Cells,
     GridPosition? Destination=null,string? TargetId=null,int? HitChance=null,int? OpeningDamage=null,bool InvisibleOpening=false)
-{public bool CanExecute=>Outcome==BattlefieldOutcome.Ready;}
+{
+    public bool CanExecute=>Outcome==BattlefieldOutcome.Ready;
+    /// <summary>Units this cast would change right now, apart from the chosen target.</summary>
+    public IReadOnlyList<string> AffectedIds {get;init;}=Array.Empty<string>();
+}
 public sealed record MobaAbilityResult(BattlefieldOutcome Outcome,string Reason,string? ActorId,GridPosition? FinalPosition=null,CombatExchangeResult? Combat=null);
 
 public sealed partial class MobaHotseatSession
@@ -84,7 +88,7 @@ public sealed partial class MobaHotseatSession
     public MobaAbilityPreview PreviewAssassinAbility(GridPosition? destination=null,string? targetId=null)
     {
         MobaAbilityPreview Fail(string reason,BattlefieldOutcome outcome=BattlefieldOutcome.Rejected,IReadOnlyList<GridPosition>? cells=null)=>new(outcome,reason,TargetedAbilityId??"",cells??Array.Empty<GridPosition>(),destination,targetId);
-        if(!CanAttack||TargetedAbilityId is null||Activations.ActiveCharacter!=SelectedCharacter)return Fail("Enter an eligible ability's targeting mode first.");
+        if(!CanAttack||TargetedAbilityId is not (HoodedAssassin.SmokeBombId or HoodedAssassin.ShadowStrikeId)||Activations.ActiveCharacter!=SelectedCharacter)return Fail("Enter an eligible ability's targeting mode first.");
         try
         {
             if(TargetedAbilityId==HoodedAssassin.SmokeBombId)
@@ -97,7 +101,7 @@ public sealed partial class MobaHotseatSession
             if(!p.CanExecute)return Fail($"{p.Eligibility.RejectionReason}; {p.Targeting?.RejectionReason}; {p.CombatEligibility?.RejectionReason}");
             bool invisible=p.CombatEligibility!.InvisibleOpening;
             if(invisible&&AssassinProfile.Unarmed is null)return Fail("Invisible Disarm requires explicit DEV unarmed Power/accuracy.",BattlefieldOutcome.Unresolved);
-            var r=c.Request;var prepared=CombatExchangeResolver.PrepareStrike(c.Attack.Type,SelectedCharacter!,target,c.Attack.Power,c.Attack.Category,r.DefenderWeapon,c.Attack.BaseAccuracy,r.OpeningEvasionModifier,r.Sanctuary);
+            var r=c.Request;var prepared=CombatExchangeResolver.PrepareStrike(c.Attack.Type,SelectedCharacter!,target,c.Attack.Power,c.Attack.Category,r.DefenderWeapon,c.Attack.BaseAccuracy,r.OpeningEvasionModifier,r.DefenderOnModifyingTerrain,r.Sanctuary);
             int bonus=p.CombatEligibility.OpeningDamageBonus;
             return new(BattlefieldOutcome.Ready,$"{(invisible?$"Invisible opening: +{bonus} and Disarm on surviving hit":$"Visible opening: +{bonus}")}; opening only. DEV equipment; spell tags / smoke LOS unresolved.",TargetedAbilityId,Array.Empty<GridPosition>(),TargetId:targetId,HitChance:prepared.HitChance,OpeningDamage:checked(prepared.CandidateDamage+bonus),InvisibleOpening:invisible);
         }

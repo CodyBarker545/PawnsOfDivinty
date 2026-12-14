@@ -31,6 +31,7 @@ public class MobaCommandPresentationTests
     {
         var s=Match();s.Select("hooded_assassin");Assert.True(MobaCommandPresentation.CanEndActivation(s));
         var source=s.Characters["nigel"];
+        source.SetTacticalPosition(new(15,10));s.SelectedCharacter!.SetTacticalPosition(new(14,10));
         Assert.True(s.Activations.ActionRestrictions.Apply(new TauntRestriction("polish-taunt","effect",source.Id,"hooded_assassin",1,1)).Applied);
         if(sourceDefeated)source.TakeDamage(source.CurrentHealth);
         Assert.Equal(sourceDefeated,MobaCommandPresentation.CanEndActivation(s));Assert.Equal(sourceDefeated,MobaCommandPresentation.CanPreviewAssassinAbility(s,"smoke_bomb"));

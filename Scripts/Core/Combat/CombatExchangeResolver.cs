@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using PawnsOfDivinity.Core.Characters;
 using PawnsOfDivinity.Core.Statuses;
 using PawnsOfDivinity.Core.Abilities;
@@ -13,6 +14,38 @@ namespace PawnsOfDivinity.Core.Combat;
 /// </remarks>
 public sealed class CombatExchangeResolver
 {
+    public sealed record ForecastStrike(string ActorId, string Kind, int Damage, int HitChance);
+
+    /// <summary>Potential strikes at the current HP and status snapshot, without rolling.</summary>
+    internal static IReadOnlyList<ForecastStrike> Forecast(CombatExchangeRequest request)
+    {
+        request = WithEffectiveAttacks(request);
+        var a = request.Attacker;
+        var d = request.Defender;
+        var opening = PrepareStrike(request.OpeningAttackType, a, d, request.OpeningPower,
+            request.AttackerWeapon, request.DefenderWeapon, request.OpeningBaseAccuracy,
+            request.OpeningEvasionModifier, request.DefenderOnModifyingTerrain, request.Sanctuary);
+        var strikes = new List<ForecastStrike> { new(a.Id, "Attack", opening.CandidateDamage, opening.HitChance) };
+        bool canCounter = CanCounter(request);
+        (int HitChance, int CandidateDamage, WeaponTriangleOutcome Outcome) counter = default;
+        if (canCounter)
+        {
+            counter = PrepareStrike(request.CounterattackType, d, a, request.CounterattackPower,
+                request.DefenderWeapon, request.AttackerWeapon, request.CounterattackBaseAccuracy,
+                request.CounterattackEvasionModifier, request.AttackerOnModifyingTerrain, request.Sanctuary);
+            strikes.Add(new(d.Id, "Counter", counter.CandidateDamage, counter.HitChance));
+        }
+        if (!request.IncomingAttackPermitsFollowUps) return strikes.AsReadOnly();
+        int attackSpeed = a.EffectiveSpeed, defendSpeed = d.EffectiveSpeed;
+        var followUp = FollowUpEligibility.Evaluate(attackSpeed, defendSpeed);
+        if (followUp == FollowUpParticipant.Attacker)
+            strikes.Add(new(a.Id, "Follow-up", ProvisionalFollowUpDamageCalculator.Calculate(opening.CandidateDamage,
+                attackSpeed, defendSpeed), opening.HitChance));
+        else if (followUp == FollowUpParticipant.Defender && canCounter)
+            strikes.Add(new(d.Id, "Follow-up", ProvisionalFollowUpDamageCalculator.Calculate(counter.CandidateDamage,
+                defendSpeed, attackSpeed), counter.HitChance));
+        return strikes.AsReadOnly();
+    }
     private readonly SingleStrikeResolver _strikeResolver;
 
     public CombatExchangeResolver(SingleStrikeResolver strikeResolver)
@@ -67,9 +100,9 @@ public sealed class CombatExchangeResolver
             _ = request.Defender.EffectiveSpeed;
         }
         var opening = PrepareStrike(request.OpeningAttackType, request.Attacker, request.Defender, request.OpeningPower,
-            request.AttackerWeapon, request.DefenderWeapon, request.OpeningBaseAccuracy, request.OpeningEvasionModifier, request.Sanctuary);
+            request.AttackerWeapon, request.DefenderWeapon, request.OpeningBaseAccuracy, request.OpeningEvasionModifier, request.DefenderOnModifyingTerrain, request.Sanctuary);
         var counter = PrepareStrike(request.CounterattackType, request.Defender, request.Attacker, request.CounterattackPower,
-            request.DefenderWeapon, request.AttackerWeapon, request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier,
+            request.DefenderWeapon, request.AttackerWeapon, request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier, request.AttackerOnModifyingTerrain,
             CanCounter(request) ? request.Sanctuary : null);
         ValidateFutureFury(request, opening.CandidateDamage, counter.CandidateDamage);
     }
@@ -98,11 +131,11 @@ public sealed class CombatExchangeResolver
         int defenderSpeed = request.IncomingAttackPermitsFollowUps ? request.Defender.EffectiveSpeed : 0;
         var opening = PrepareStrike(request.OpeningAttackType,
             request.Attacker, request.Defender, request.OpeningPower,
-            request.AttackerWeapon, request.DefenderWeapon, request.OpeningBaseAccuracy, request.OpeningEvasionModifier,
+            request.AttackerWeapon, request.DefenderWeapon, request.OpeningBaseAccuracy, request.OpeningEvasionModifier, request.DefenderOnModifyingTerrain,
             request.Sanctuary, out var openingWinterHunter);
         var counter = PrepareStrike(request.CounterattackType,
             request.Defender, request.Attacker, request.CounterattackPower,
-            request.DefenderWeapon, request.AttackerWeapon, request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier,
+            request.DefenderWeapon, request.AttackerWeapon, request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier, request.AttackerOnModifyingTerrain,
             CanCounter(request) ? request.Sanctuary : null);
         ValidateFutureFury(request, opening.CandidateDamage, counter.CandidateDamage);
 
@@ -118,12 +151,12 @@ public sealed class CombatExchangeResolver
             disarmedCounter = PrepareStrike(disarmedRequest.CounterattackType,
                 request.Defender, request.Attacker, disarmedRequest.CounterattackPower,
                 disarmedRequest.DefenderWeapon, request.AttackerWeapon,
-                disarmedRequest.CounterattackBaseAccuracy, request.CounterattackEvasionModifier,
+                disarmedRequest.CounterattackBaseAccuracy, request.CounterattackEvasionModifier, request.AttackerOnModifyingTerrain,
                 CanCounter(disarmedRequest) ? request.Sanctuary : null);
             disarmedFollowUp = PrepareStrike(request.OpeningAttackType,
                 request.Attacker, request.Defender, request.OpeningPower,
                 request.AttackerWeapon, disarmedRequest.DefenderWeapon,
-                request.OpeningBaseAccuracy, request.OpeningEvasionModifier, request.Sanctuary);
+                request.OpeningBaseAccuracy, request.OpeningEvasionModifier, request.DefenderOnModifyingTerrain, request.Sanctuary);
             ValidateFutureFury(disarmedRequest, disarmedFollowUp.CandidateDamage, disarmedCounter.CandidateDamage);
         }
         int ordinaryOpeningDamage = opening.CandidateDamage;
@@ -150,7 +183,7 @@ public sealed class CombatExchangeResolver
             // Fury depends on HP now, after the opening strike, not at exchange start.
             counter = PrepareStrike(request.CounterattackType, request.Defender, request.Attacker,
                 request.CounterattackPower, request.DefenderWeapon, request.AttackerWeapon,
-                request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier, request.Sanctuary, out var counterWinterHunter);
+                request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier, request.AttackerOnModifyingTerrain, request.Sanctuary, out var counterWinterHunter);
             counterResult = _strikeResolver.ResolvePreparedStrike(counter, counterWinterHunter);
             attackerHealthLost = StrikeDamageApplicator.Apply(counterResult, request.Attacker);
         }
@@ -165,7 +198,7 @@ public sealed class CombatExchangeResolver
             {
                 opening = PrepareStrike(request.OpeningAttackType, request.Attacker, request.Defender,
                     request.OpeningPower, request.AttackerWeapon, request.DefenderWeapon,
-                    request.OpeningBaseAccuracy, request.OpeningEvasionModifier, request.Sanctuary, out var followUpWinterHunter);
+                    request.OpeningBaseAccuracy, request.OpeningEvasionModifier, request.DefenderOnModifyingTerrain, request.Sanctuary, out var followUpWinterHunter);
                 followUpResult = ResolveFollowUp(opening, attackerSpeed, defenderSpeed, followUpWinterHunter);
                 followUpHealthLost = StrikeDamageApplicator.Apply(followUpResult, request.Defender);
                 defenderHealthLost += followUpHealthLost;
@@ -175,7 +208,7 @@ public sealed class CombatExchangeResolver
             {
                 counter = PrepareStrike(request.CounterattackType, request.Defender, request.Attacker,
                     request.CounterattackPower, request.DefenderWeapon, request.AttackerWeapon,
-                    request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier, request.Sanctuary, out var followUpWinterHunter);
+                    request.CounterattackBaseAccuracy, request.CounterattackEvasionModifier, request.AttackerOnModifyingTerrain, request.Sanctuary, out var followUpWinterHunter);
                 followUpResult = ResolveFollowUp(counter, defenderSpeed, attackerSpeed, followUpWinterHunter);
                 followUpHealthLost = StrikeDamageApplicator.Apply(followUpResult, request.Attacker);
                 attackerHealthLost += followUpHealthLost;
@@ -261,15 +294,16 @@ public sealed class CombatExchangeResolver
     internal static (int HitChance, int CandidateDamage, WeaponTriangleOutcome Outcome) PrepareStrike(
         AttackType attackType, Character attacker, Character defender, int power,
         WeaponCategory attackerWeapon, WeaponCategory defenderWeapon, int baseAccuracy, int evasionModifier,
-        SanctuaryDefenseContext? sanctuary)
-        => PrepareStrike(attackType, attacker, defender, power, attackerWeapon, defenderWeapon, baseAccuracy, evasionModifier, sanctuary, out _);
+        bool defenderOnModifyingTerrain, SanctuaryDefenseContext? sanctuary)
+        => PrepareStrike(attackType, attacker, defender, power, attackerWeapon, defenderWeapon, baseAccuracy, evasionModifier,
+            defenderOnModifyingTerrain, sanctuary, out _);
 
     private static (int HitChance, int CandidateDamage, WeaponTriangleOutcome Outcome) PrepareStrike(
         AttackType attackType, Character attacker, Character defender, int power,
         WeaponCategory attackerWeapon, WeaponCategory defenderWeapon, int baseAccuracy, int evasionModifier,
-        SanctuaryDefenseContext? sanctuary, out WinterHunterEvaluation? winterHunter)
+        bool defenderOnModifyingTerrain, SanctuaryDefenseContext? sanctuary, out WinterHunterEvaluation? winterHunter)
     {
-        winterHunter = attackType == AttackType.Physical ? WinterHunter.Evaluate(attacker, defender) : null;
+        winterHunter = attackType == AttackType.Physical ? WinterHunter.Evaluate(attacker, defender, attackType, defenderOnModifyingTerrain) : null;
         return attackType switch
         {
             AttackType.Physical => SingleStrikeResolver.PreparePhysicalStrike(

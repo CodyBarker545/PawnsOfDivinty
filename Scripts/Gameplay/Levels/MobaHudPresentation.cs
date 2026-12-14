@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace PawnsOfDivinity.Gameplay.Levels;
@@ -14,11 +15,37 @@ public sealed record MobaHudPresentation(string Name,string Team,string Health,f
         var s=session.Capture(c.Id);var b=c.BaseStats;
         var cooldowns=c.Cooldowns.Cooldowns.OrderBy(e=>e.Key,StringComparer.Ordinal).Select(e=>$"{c.Definition!.Abilities.FirstOrDefault(a=>a.Id==e.Key)?.DisplayName??e.Key}: {(e.Value.ReadyRound>session.Round?$"R{e.Value.ReadyRound}":"ready")}");
         var effects=s.Statuses.Concat(cooldowns).ToArray();
-        return new(c.Name,c.TeamId==1?"BLUE TEAM":"RED TEAM",$"{s.HP} / {s.MaxHP} HP · SHD {s.ShieldHP}",
+        return new(c.Name,MobaForecastLine.Team(c.TeamId)+" TEAM",$"{s.HP} / {s.MaxHP} HP · SHD {s.ShieldHP}",
             (float)s.HP/s.MaxHP,s.Defeated?"DEFEATED":s.HasActed?"ACTIVATED":session.Activations.ActiveCharacter==c?"ACTIVE":"READY",
             $"STR {b.Strength}    DEF {c.EffectiveDefense}    INT {b.Intelligence}    RES {c.EffectiveResistance}\nWIS {b.Wisdom}    SPD {b.Speed}    MOV {s.Movement}  ({session.RemainingMovement} available)",
             effects.Length==0?"No active statuses or cooldowns":string.Join(" · ",effects),
             $"Scroll: {c.EquippedScroll?.DisplayName??"none equipped"}\nDEV combat loadout in use.\nItem management unavailable.");
+    }
+}
+
+/// <summary>One line of the battle forecast: who hits whom, in words. Numbers come straight from the preview.</summary>
+public sealed record MobaForecastLine(string Text,string Damage,string HitChance,bool FromAttacker,bool Strikes=true)
+{
+    public static string Team(int teamId)=>teamId==1?"BLUE":"RED";
+    public static IReadOnlyList<MobaForecastLine> Build(MobaAttackPreview preview,int attackerTeam,int defenderTeam)
+    {
+        var lines=new List<MobaForecastLine>();
+        foreach(var strike in preview.Strikes)
+        {
+            bool attacking=strike.ActorId==preview.ActorId;
+            string dealer=Team(attacking?attackerTeam:defenderTeam),receiver=Team(attacking?defenderTeam:attackerTeam);
+            string text=strike.Kind switch
+            {
+                "Attack"=>$"{dealer} attacks {receiver}",
+                "Counter"=>$"{dealer} counters {receiver}",
+                "Follow-up"=>$"{dealer} hits {receiver} again",
+                _=>$"{dealer} → {receiver}: {strike.Kind}"
+            };
+            lines.Add(new(text,strike.Damage.ToString(),strike.HitChance+"%",attacking));
+        }
+        if(lines.Count>0&&preview.Strikes.All(strike=>strike.Kind!="Counter"))
+            lines.Insert(1,new($"{Team(defenderTeam)} cannot counter","—","—",false,false));
+        return lines;
     }
 }
 

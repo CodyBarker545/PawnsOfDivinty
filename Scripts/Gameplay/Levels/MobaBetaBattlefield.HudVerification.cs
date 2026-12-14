@@ -37,7 +37,7 @@ public partial class MobaBetaBattlefield
         _hud.HelpButton.EmitSignal(Button.SignalName.Pressed);Check(!_hud.HelpVisible,"help closes");
         _hud.HistoryButton.EmitSignal(Button.SignalName.Pressed); // Toggle buttons change state through GUI, not EmitSignal.
         _combatHud.ToggleHistory();Check(_combatHud.HistoryExpanded,"journal opens from shared toggle");_combatHud.ToggleHistory();
-        foreach(string id in new[]{"hooded_assassin","gentle_guardian","blue_time_weaver","beothuk_spirit_guardian","blue_gravebound_colossus"})
+        foreach(string id in _fixtures.Where(fixture=>fixture.TeamId==StartingPlayer).Select(fixture=>fixture.CharacterId))
         {
             RunCommand(()=>Session.Select(id));Check(_hud.PortraitId==id&&_hud.NameText.Text==Session.Characters[id].Name,"portrait uses stable selected fixture");
             Check(_hud.StatsText.Text.Contains($"STR {Session.Characters[id].BaseStats.Strength}")&&!_hud.StatsText.Text.Contains("Level"),"runtime stats without levels");
@@ -47,16 +47,21 @@ public partial class MobaBetaBattlefield
         }
         RunCommand(()=>Session.Select("hooded_assassin"));_moveButton.EmitSignal(Button.SignalName.Pressed);
         Check(!_attackMode&&!_transferMode&&!_abilityMode&&!Session.Characters["hooded_assassin"].HasActedThisRound,"Move is existing selection mode, no extra command cost");
-        _attack.EmitSignal(Button.SignalName.Pressed);Check(_attackMode&&_confirmAttack.Visible,"attack/confirmation context");
+        Check(_attack.Disabled&&!_abilitiesButton.Disabled,"no enemy in range greys out Attack; Smoke Bomb keeps Ability available");
+        ToggleAttackMode();Check(_attackMode&&!_confirmAttack.IsVisibleInTree(),"forecast waits for a valid target");
         _moveButton.EmitSignal(Button.SignalName.Pressed);
         var window=GetWindow();var savedSize=window.Size;var scale=window.ContentScaleSize;
         foreach(var size in new[]{new Vector2I(1280,720),new Vector2I(1920,1080)})
         {
+            // Floating unit commands intentionally consume clicks. Test the unobstructed
+            // board first, then reselect to check the resized command panel.
+            RunCommand(()=>Session.Select(null));
             window.ContentScaleSize=Vector2I.Zero;window.Size=size;
             for(int i=0;i<4;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             ResetCamera();CheckHudGeometry();
-            foreach(var cell in Layout.Board.Cells)Check(Pick(WorldToScreen(CellPosition(cell)),out var picked)&&picked==cell,"resized camera-to-grid round trip");
-            _abilitiesButton.EmitSignal(Button.SignalName.Pressed);_previewAbility.EmitSignal(Button.SignalName.Pressed);
+            foreach(var cell in Layout.Board.Cells)Check(Pick(WorldToScreen(CellPosition(cell)),out var picked)&&picked==cell,$"resized camera-to-grid round trip at {cell} in {size}");
+            RunCommand(()=>Session.Select("hooded_assassin"));
+            _abilitiesButton.EmitSignal(Button.SignalName.Pressed);
             for(int i=0;i<2;i++)await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
             CheckHudGeometry();Check(_confirmAbility.Visible&&_hud.ContextHost.GetGlobalRect().Encloses(_abilityPanel.GetGlobalRect()),"ability controls stay docked");
             CancelAbilityUi();RefreshMatchHud();
@@ -73,7 +78,7 @@ public partial class MobaBetaBattlefield
         switch(++_captureStep)
         {
             case 1:RunCommand(()=>Session.Select("hooded_assassin"));break;
-            case 2:_abilitiesButton.EmitSignal(Button.SignalName.Pressed);_previewAbility.EmitSignal(Button.SignalName.Pressed);break;
+            case 2:_abilitiesButton.EmitSignal(Button.SignalName.Pressed);break;
             case 3:CancelAbilityUi();RefreshMatchHud();_hud.DeveloperButton.EmitSignal(Button.SignalName.Pressed);break;
             case 4:_hud.DeveloperButton.EmitSignal(Button.SignalName.Pressed);_hud.ToggleHelp();break;
             case 5:_hud.ToggleHelp();GetWindow().ContentScaleSize=Vector2I.Zero;GetWindow().Size=new(1920,1080);ResetCamera();break;

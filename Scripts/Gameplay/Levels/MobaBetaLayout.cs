@@ -41,11 +41,14 @@ public sealed class MobaBetaLayout
     public IReadOnlySet<GridPosition> Objective { get; }
     public IReadOnlySet<GridPosition> MainLane { get; }
     public IReadOnlySet<GridPosition> SouthernFlank { get; }
+    public IReadOnlySet<GridPosition> RoughGround { get; }
     public IReadOnlySet<GridPosition> Jungle { get; }
     public IReadOnlySet<GridPosition> NatureObstacles { get; }
     public IReadOnlySet<GridPosition> Obstacles { get; }
     public IReadOnlyDictionary<string, IReadOnlySet<GridPosition>> Connections { get; }
     public IReadOnlyDictionary<GridPosition, string> Terrain { get; }
+    /// <summary>Authored tiles whose tree makes a standing unit harder to hit. Grid data, never read from meshes.</summary>
+    public IReadOnlySet<GridPosition> TreeCover { get; }
     public const float ElevationStep = 0.6f;
     public IReadOnlyDictionary<GridPosition,int> Elevations { get; }
     public IReadOnlyList<int> PickingLevels { get; }
@@ -133,6 +136,10 @@ public sealed class MobaBetaLayout
         Objective=rows.Single(r=>r.Data.Kind=="Objective").Cells;
         MainLane=rows.Single(r=>r.Data.Kind=="Route"&&r.Data.Role=="main_lane").Cells;
         SouthernFlank=rows.Single(r=>r.Data.Kind=="Route"&&r.Data.Role=="southern_flank").Cells;
+        RoughGround = rows.Where(r => r.Data.Kind == "Route" && r.Data.Role == "rough_ground")
+            .SelectMany(r => r.Cells).ToHashSet();
+        TreeCover = rows.Where(r => r.Data.Kind == "Route" && r.Data.Role == "tree_cover")
+            .SelectMany(r => r.Cells).ToHashSet();
         Jungle=rows.Single(r=>r.Data.Kind=="Route"&&r.Data.Role=="jungle").Cells;
         NatureObstacles=rows.Where(r=>r.Data.Kind=="Obstacle"&&r.Data.CastleId==""&&r.Data.BlocksMovement).SelectMany(r=>r.Cells).ToHashSet();
         Obstacles=rows.Where(r=>(r.Data.Kind is "Obstacle" or "Terrain") && r.Data.BlocksMovement).SelectMany(r=>r.Cells).ToHashSet();
@@ -187,14 +194,19 @@ public sealed class MobaBetaLayout
             Check(c.CaptureCells.Count>0&&c.DeploymentCells.Count>0,$"{c.Id}: capture and deployment regions must be nonempty.");
             Check(c.InitialTeamId is 1 or 2||(!c.IsHome&&c.InitialTeamId==0),$"{c.Id}: InitialTeamId must be 1 or 2 (or 0 for a neutral forward castle).");
             Check(c.CaptureCells.Concat(c.DeploymentCells).All(p=>c.Footprint.Contains(p) && Walkable(p) && reachable.Contains(p)), $"Blocked zone: {c.Id}");
-            Check(!c.CaptureCells.Overlaps(c.DeploymentCells),$"Overlapping zones: {c.Id}");
+            // Arrival tiles may sit inside their own capture zone, but never straddle its edge.
+            Check(!c.CaptureCells.Overlaps(c.DeploymentCells)||c.CaptureCells.IsSupersetOf(c.DeploymentCells),$"Overlapping zones: {c.Id}");
             foreach(string direction in new[]{"west","east","north","south"})
                 Check(c.Entrances.TryGetValue(direction,out var opening)&&opening.Count>=2&&opening.All(p=>Walkable(p)&&reachable.Contains(p))&&
                     opening.All(Reachable(opening.First(),opening).Contains),$"{c.Id}/{direction}: entrance must have at least two connected, open and accessible cells.");
         }
         Check(SpawnZones.Values.SelectMany(s => s).All(p => Walkable(p) && reachable.Contains(p)), "Blocked spawn zone.");
-        var zones = Castles.SelectMany(c=>c.CaptureCells.Concat(c.DeploymentCells)).Concat(SpawnZones.Values.SelectMany(s => s)).Concat(Objective).Concat(Camps.SelectMany(c=>c.Cells)).ToArray();
-        Check(zones.Distinct().Count()==zones.Length,"Overlapping special regions.");
+        var zones = Castles.SelectMany(c=>c.CaptureCells.Union(c.DeploymentCells)).Concat(Objective).Concat(Camps.SelectMany(c=>c.Cells)).ToArray();
+        // A team starts inside its own home zone, but never on arrival, forward castle, objective or camp tiles.
+        var startBlockers = Castles.SelectMany(c=>c.IsHome?c.DeploymentCells:c.CaptureCells.Union(c.DeploymentCells)).Concat(Objective).Concat(Camps.SelectMany(c=>c.Cells)).ToHashSet();
+        var startCells = SpawnZones.Values.SelectMany(s => s).ToArray();
+        Check(zones.Distinct().Count()==zones.Length&&startCells.Distinct().Count()==startCells.Length&&!startBlockers.Overlaps(startCells)
+            &&SpawnZones.All(s => !Castles.Any(c => c.IsHome&&c.InitialTeamId!=s.Key&&c.CaptureCells.Overlaps(s.Value))),"Overlapping special regions.");
         Check(Camps.All(c=>c.Cells.All(p=>Walkable(p) && reachable.Contains(p))),"Unreachable camp.");
         Check(Objective.All(p=>Walkable(p) && reachable.Contains(p)),"Unreachable objective.");
         Check(Connections.Values.All(c=>c.All(p=>Walkable(p) && reachable.Contains(p))),"Blocked connection point.");

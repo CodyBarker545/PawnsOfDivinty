@@ -1,0 +1,13 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Levels/GoldMine/ground.res" id="1_h51xd"]
+[ext_resource type="Texture2D" path="res://Assets/Levels/GoldMine/normal.res" id="2_rn8ai"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_r0vh6"]
+name = "Crushed slate and mine tailings"
+albedo_texture = ExtResource("1_h51xd")
+normal_texture = ExtResource("2_rn8ai")
+uv_scale = 0.72
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_r0vh6")])

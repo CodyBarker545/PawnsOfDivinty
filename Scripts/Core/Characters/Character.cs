@@ -60,7 +60,10 @@ public class Character
     public int EffectiveResistance => checked(BaseStats.Resistance + TemporaryModifiers.GetBonus(TemporaryStat.Resistance));
 
     /// <summary>Movement allowance after Frostbite's -2 MOV penalty, with a prototype floor of zero.</summary>
-    public int EffectiveMovement => Math.Max(0, BaseStats.Movement - (Statuses.HasStatus(StatusType.Frostbite) ? 2 : 0));
+    internal PawnsOfDivinity.Core.Abilities.SpiritFrostService? TerrainIce { get; set; }
+    public bool IsFrostbitten => Statuses.HasStatus(StatusType.Frostbite)
+        || TacticalPosition is { } cell && TerrainIce?.Slows(this, cell) == true;
+    public int EffectiveMovement => Math.Max(0, BaseStats.Movement - (IsFrostbitten ? 2 : 0));
 
     private int? _paralysisSpeedReduction;
 

@@ -45,8 +45,10 @@ public sealed partial class MobaHotseatSession
 
     public MobaHotseatSession(MobaBetaLayout layout, int startingPlayer = 1,
         IRandomRollProvider? random = null,bool developmentOpenTargeting = true,DevelopmentScoringProfile? scoringProfile=null,
-        ActivationTimerConfiguration? timerConfiguration=null,IActivationTimeSource? timeSource=null,AssassinDevelopmentProfile? assassinProfile=null,bool freeTesting=false)
+        ActivationTimerConfiguration? timerConfiguration=null,IActivationTimeSource? timeSource=null,AssassinDevelopmentProfile? assassinProfile=null,bool freeTesting=false,int treeEvasion=DefaultTreeEvasion)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(treeEvasion);
+        TreeEvasion=treeEvasion;
         ArgumentNullException.ThrowIfNull(layout);
         _layout=layout;
         FreeTesting=freeTesting;
@@ -71,7 +73,10 @@ public sealed partial class MobaHotseatSession
         InitializeObjectives(scoringProfile??DevelopmentScoringProfile.Default);
         StartingPlayer=startingPlayer;
         Activations=new(roster.Values.Where(c=>c.TeamId==1),roster.Values.Where(c=>c.TeamId==2),startingPlayer,Lifecycle);
-        var walls=new WailingRampartService();var ice=new SpiritFrostService();var sentinel=new ImpalingSentinelTracker(Activations,Lifecycle);
+        var walls=Walls;
+        var ice=Ice;
+        foreach(var unit in roster.Values)unit.TerrainIce=ice;
+        var sentinel=new ImpalingSentinelTracker(Activations,Lifecycle);
         MovementMap=new(layout,Characters,walls,ice);
         _cleanup=new(Lifecycle,Activations,walls,ice,Smoke,sentinel);
         // Movement has no prepared reaction inputs; ordinary attacks share the existing combat resolver.
@@ -109,7 +114,13 @@ public sealed partial class MobaHotseatSession
         var actor=Characters[id];
         if(Activations.ActiveCharacter is null)Activations.StartActivation(actor);
         bool moved=Activations.MovementUsed;
-        Activations.CompleteActivation();
+        var restriction=Activations.ActionRestrictions.GetActive(actor.Id);
+        if(restriction is not null&&!Activations.ActionRestrictions.SourceDefinitelyInvalid(restriction))
+        {
+            var end=Activations.EndActivationForTaunt(actor,new(restriction.SourceCharacterId,true,true,HasAttackTarget));
+            if(!end.ActivationEnded)return new(BattlefieldOutcome.Rejected,"Taunted · attack Nigel if in range.");
+        }
+        else Activations.CompleteActivation();
         SelectedFixtureId=null;
         string message=$"{actor.Name} ended its activation{(moved ? " after moving" : " without moving")}.";
         var next=AdvanceCompletedRound();
@@ -165,14 +176,41 @@ public sealed partial class MobaHotseatSession
     {
         if(SelectedCharacter is not {TacticalPosition:{ } origin} actor||!CanSelect(actor.Id)
             ||(Activations.IsActivationActive&&!Activations.CanMove))return new Dictionary<GridPosition,TacticalRoute>();
-        return GridPathfinder.Reachable(origin,_layout.Board.Width,_layout.Board.Height,RemainingMovement,
-            p=>MovementMap.IsValidPosition(p)==true&&(p==origin||!MovementMap.IsOccupied(p)),
+        Dictionary<GridPosition,TacticalRoute> Routes(int budget,bool avoidIce) =>
+            GridPathfinder.Reachable(origin,_layout.Board.Width,_layout.Board.Height,budget,
+            p=>(!avoidIce||!Ice.Slows(actor,p))&&MovementMap.IsValidPosition(p)==true&&(p==origin||!MovementMap.IsOccupied(p)),
             (from,to)=>MovementMap.GetStepCost(actor,from,to)).Where(e=>e.Value.Cost>0).ToDictionary(e=>e.Key,e=>e.Value);
+        if(actor.IsFrostbitten || Ice.ActiveAreas.Count==0)return Routes(RemainingMovement,false);
+        // An ice-free detour can reach farther than the shortest path across ice.
+        var routes=Routes(RemainingMovement,true);
+        foreach(var (cell,route) in Routes(Math.Max(0,RemainingMovement-2),false))
+            if(!routes.TryGetValue(cell,out var dry)||route.Cost<dry.Cost)routes[cell]=route;
+        return routes;
     }
     public MobaMovementPlan? PreviewMovement(GridPosition destination)
     {
         if(SelectedCharacter is not {TacticalPosition:{ } origin} actor||!ReachableDestinations().TryGetValue(destination,out var route))return null;
         return new(actor.Id,Round,origin,destination,route.Cells,route.Cost);
+    }
+
+    // The targeting services read the actor's current position. Scope the projected
+    // position to their read-only queries and always restore the authoritative cell.
+    public T PreviewFromPlan<T>(MobaMovementPlan? plan, Func<T> preview)
+    {
+        if(plan is null || SelectedCharacter is not { } actor || actor.Id!=plan.ActorId
+            || Round!=plan.Round || actor.TacticalPosition!=plan.Origin)
+            return preview();
+        var hadApproach=_approaches.TryGetValue(actor.Id,out var previousApproach);
+        if(actor.Definition?.Id=="hooded_assassin")
+            _approaches[actor.Id]=(_activationSerial,Round,Visibility(actor.Id));
+        actor.SetTacticalPosition(plan.Destination);
+        try { return preview(); }
+        finally
+        {
+            actor.SetTacticalPosition(plan.Origin);
+            if(hadApproach)_approaches[actor.Id]=previousApproach;
+            else _approaches.Remove(actor.Id);
+        }
     }
     public MovementActionResult MoveTo(GridPosition destination)
     {
@@ -232,7 +270,11 @@ public sealed partial class MobaHotseatSession
     {
         var c=Characters[fixtureId];
         var statuses=c.Statuses.TimedStatuses.Select(s=>$"{s.Key} ({s.Value})").ToList();
+        if(Characters.Values.Any(c.HasShieldFrom))statuses.Add($"Gentle Blessing · {c.ShieldHP} shield HP");
+        if(c.IsFrostbitten&&!c.Statuses.HasStatus(StatusType.Frostbite))statuses.Add("Spirit Frost −2 MOV");
+        if(Activations.ActionRestrictions.GetActive(c.Id) is { } taunt)statuses.Add($"Taunted by {Characters[taunt.SourceCharacterId].Name}");
         if(c.Statuses.IsPoisoned)statuses.Add("Poison");
+        if(DodgeLabel(c) is { } dodge)statuses.Add(dodge);
         return new(c.Id,c.Definition!.Id,c.Name,c.TeamId,c.TacticalPosition,c.CurrentHealth,c.BaseStats.MaxHealth,
             c.ShieldHP,c.EffectiveMovement,c.IsDefeated,c.HasActedThisRound,CanSelect(fixtureId),statuses.AsReadOnly());
     }

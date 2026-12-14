@@ -8,6 +8,29 @@ namespace PawnsOfDivinity.Tests.Turns;
 
 public class ActivationManagerTests
 {
+    [Fact]
+    public void ReleaseUnusedActivation_OnlyUndoesAnUntouchedSelection()
+    {
+        var first = CharacterFactory.Create("nigel", 1)!;
+        var second = CharacterFactory.Create("hooded_assassin", 2)!;
+        var manager = new ActivationManager(new[] { first }, new[] { second }, 1);
+        Assert.False(manager.ReleaseUnusedActivation());
+        manager.StartActivation(first);
+        Assert.True(manager.ReleaseUnusedActivation());
+        Assert.Null(manager.ActiveCharacter);
+        Assert.Equal(1, manager.NextTeamId);
+        Assert.True(first.CanAct);
+
+        manager.StartActivation(first);
+        manager.RecordMovement();
+        Assert.False(manager.ReleaseUnusedActivation());
+        Assert.Same(first, manager.ActiveCharacter);
+        manager.CompleteActivation();
+        manager.StartActivation(second);
+        manager.RecordUtilityAction();
+        Assert.False(manager.ReleaseUnusedActivation());
+    }
+
     [Theory]
     [InlineData(10)]
     [InlineData(20)]

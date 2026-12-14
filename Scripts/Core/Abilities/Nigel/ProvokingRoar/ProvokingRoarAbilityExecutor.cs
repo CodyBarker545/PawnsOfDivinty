@@ -34,7 +34,7 @@ public sealed record ProvokingRoarUseResult
     public AbilityActionType RequiredAction => AbilityActionType.MainAction;
     public int? ExpiresAtEndOfRound => Effect?.RoundNumber;
     public bool CanExecute => !Succeeded && Eligibility.IsAllowed && Effect?.IsAreaResolved == true
-        && Restrictions?.IsValid == true && ProspectiveRecipientIds.Count > 0 && RejectionReason == ProvokingRoarUseRejectionReason.None;
+        && Restrictions?.IsValid == true && RejectionReason == ProvokingRoarUseRejectionReason.None;
     public bool Succeeded => Finalization?.Succeeded == true;
 
     internal ProvokingRoarUseResult(AbilityUse use, AbilityEligibilityResult eligibility,
@@ -62,7 +62,7 @@ public sealed record ProvokingRoarUseResult
 }
 
 /// <summary>Applies a fully validated Roar batch before finalizing its one Main Action.</summary>
-public sealed class ProvokingRoarAbilityExecutor
+public sealed class ProvokingRoarAbilityExecutor(bool allowEmpty = false)
 {
     public ProvokingRoarUseResult Preview(AbilityUse use, AbilityTargetingConstraints targetingRules,
         IReadOnlyDictionary<string, bool>? mapTargetLegality = null, string? effectId = null)
@@ -83,7 +83,7 @@ public sealed class ProvokingRoarAbilityExecutor
             $"{effectId.Length}:{effectId}:{id.Length}:{id}", effectId, use.CharacterId, id, use.RoundNumber, use.RoundNumber));
         var batch = use.Activations.ActionRestrictions.PreviewBatch(proposed);
         var reason = !batch.IsValid ? ProvokingRoarUseRejectionReason.RestrictionStorageRejected
-            : !batch.Results.Any(r => r.Applied) ? ProvokingRoarUseRejectionReason.NoRecipientsUseRuleUnresolved
+            : !allowEmpty && !batch.Results.Any(r => r.Applied) ? ProvokingRoarUseRejectionReason.NoRecipientsUseRuleUnresolved
                 : ProvokingRoarUseRejectionReason.None;
         return new(use, approval.Eligibility, effect, reason, batch, readyRound: approval.ReadyRound, effectId: effectId);
     }
@@ -92,8 +92,7 @@ public sealed class ProvokingRoarAbilityExecutor
     /// <remarks>
     /// Preview and Execute both inspect current state. After batch and deadline validation,
     /// no callback or player input occurs between storage and finalization. Match state must
-    /// remain synchronous; this is not a general rollback system. A zero-new-recipient cast
-    /// remains unresolved and never applies a batch or consumes a cost.
+    /// remain synchronous; this is not a general rollback system. The match kit allows empty casts to spend the action and cooldown.
     /// </remarks>
     public ProvokingRoarUseResult Execute(AbilityUse use, AbilityTargetingConstraints targetingRules,
         IReadOnlyDictionary<string, bool>? mapTargetLegality = null, string? effectId = null)
@@ -103,9 +102,12 @@ public sealed class ProvokingRoarAbilityExecutor
         var approval = AbilityUseFinalizer.ValidateSuccessfulUse(use, preparingExecution: true);
         if (!approval.Succeeded) return new(use, approval.Eligibility, preview.Effect, effectId: preview.EffectId);
         var current = use.Activations.ActionRestrictions.PreviewBatch(preview.Restrictions!.Results.Select(r => r.Restriction));
-        if (!current.IsValid || !current.Results.Any(r => r.Applied))
+        if (!current.IsValid || !allowEmpty && !current.Results.Any(r => r.Applied))
             return new(use, approval.Eligibility, preview.Effect, current.IsValid ? ProvokingRoarUseRejectionReason.NoRecipientsUseRuleUnresolved
                 : ProvokingRoarUseRejectionReason.RestrictionStorageRejected, current, effectId: preview.EffectId);
+        if (!current.Results.Any(r => r.Applied))
+            return new(use, preview.Eligibility, preview.Effect, restrictions: current,
+                finalization: AbilityUseFinalizer.FinalizeSuccessfulUse(use), readyRound: approval.ReadyRound, effectId: preview.EffectId);
         var applied = use.Activations.ActionRestrictions.ApplyBatch(current.Results.Select(r => r.Restriction));
         if (!applied.WasApplied) return new(use, approval.Eligibility, preview.Effect,
             ProvokingRoarUseRejectionReason.RestrictionStorageRejected, applied, effectId: preview.EffectId);

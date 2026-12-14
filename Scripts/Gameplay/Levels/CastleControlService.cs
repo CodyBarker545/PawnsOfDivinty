@@ -54,7 +54,7 @@ public sealed class CastleControlService
         foreach(var zone in AllZones())
         {
             var old=_previous[zone.Id];
-            if(old.Contested!=zone.Contested)changes.Add(new(zone.Id,old.OwnerTeamId,zone.OwnerTeamId,zone.Contested,false,$"{zone.Id}: {(zone.Contested?"CONTESTED — transfers blocked":"uncontested")} ."));
+            if(old.Contested!=zone.Contested)changes.Add(new(zone.Id,old.OwnerTeamId,zone.OwnerTeamId,zone.Contested,false,$"{zone.Id}: {(zone.Contested?"CONTESTED — teleports blocked":"uncontested")} ."));
             if(zone.Id==ObjectiveId&&old.OwnerTeamId!=zone.OwnerTeamId)
                 changes.Add(new(zone.Id,old.OwnerTeamId,zone.OwnerTeamId,zone.Contested,false,$"{zone.Id}: {(zone.OwnerTeamId is { } p?$"Player {p} controls":"neutral / no sole controller")} (DEV occupation)."));
             _previous[zone.Id]=zone;

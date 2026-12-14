@@ -1,0 +1,24 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://Assets/Levels/GoldMine/GoldMineLane.tscn" id="lane"]
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.075,0.10,0.12,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.74,0.81,0.9,1)
+ambient_light_energy = 0.46
+tonemap_mode = 2
+[node name="MineDemo" type="Node3D"]
+[node name="GoldMineLane" parent="." instance=ExtResource("lane")]
+[node name="Overcast" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46,-32,0)
+light_color = Color(1,0.88,0.72,1)
+light_energy = 0.85
+shadow_enabled = true
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(16,8.6,40)
+rotation_degrees = Vector3(-31,0,0)
+projection = 1
+size = 22.2
+current = true

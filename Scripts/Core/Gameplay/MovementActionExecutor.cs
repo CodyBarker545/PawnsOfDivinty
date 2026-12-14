@@ -86,6 +86,9 @@ public sealed class MovementActionExecutor
 
             var steps = new List<(int Cost, string? Owner)>();
             long total = 0;
+            int allowance = actor.EffectiveMovement;
+            if (request.Path.Any(cell => _ice.Slows(actor, cell)))
+                allowance = Math.Min(allowance, Math.Max(0, actor.BaseStats.Movement - 2));
             for (int i = 1; i < request.Path.Count; i++)
             {
                 if (_sentinel.MovementEvents.Any(e => e.Id == Event(i).Id))
@@ -93,7 +96,7 @@ public sealed class MovementActionExecutor
                 var failure = ValidateStep(actor, request.Path[i - 1], request.Path[i], i == request.Path.Count - 1, out int cost);
                 if (failure is not null) return Result(failure.Value.Outcome, failure.Value.Reason);
                 total = checked(total + cost);
-                if (total > actor.EffectiveMovement) return Result(MovementOutcome.Rejected, "MovementAllowanceExceeded");
+                if (total > allowance) return Result(MovementOutcome.Rejected, "MovementAllowanceExceeded");
                 var reaction = PlanReaction(actor, Event(i), request.Path[i]);
                 if (reaction.Error is not null) return Result(MovementOutcome.UnresolvedRule, reaction.Error);
                 if (reaction.Owner is not null)
