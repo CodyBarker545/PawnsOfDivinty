@@ -83,7 +83,7 @@ public partial class MobaTacticalHud
         Place(_floating,_floatingBody,new(0,0,1,1));
         _floatingArt=Artwork(_floatingBody,"command-bar");
         _threeSlots=_floatingArt.Texture;
-        _fourSlots=GD.Load<Texture2D>("res://Resources/UI/OathSeal/command-bar-wide.png");
+        _fourSlots=GD.Load<Texture2D>("res://Assets/UI/HUD/OathSeal/command-bar-wide.png");
         _floatingCommands=commands;
         foreach(var command in commands)
         {
@@ -181,7 +181,7 @@ public partial class MobaTacticalHud
             _role=role;
             // The plate reuses the plain button frame painted into the forecast artwork.
             var corners=new Vector2[]{new(111,405),new(537,405),new(560,428),new(560,477),new(537,500),new(111,500),new(88,477),new(88,428)};
-            _plate=new Polygon2D {Texture=GD.Load<Texture2D>("res://Resources/UI/OathSeal/battle-forecast.png"),UV=corners,
+            _plate=new Polygon2D {Texture=GD.Load<Texture2D>("res://Assets/UI/HUD/OathSeal/battle-forecast.png"),UV=corners,
                 Polygon=corners.Select(p=>(p-new Vector2(88,405))/new Vector2(472,95)*rect.Size).ToArray()};
             var plate=new Control {Position=rect.Position,Size=rect.Size,MouseFilter=Control.MouseFilterEnum.Ignore};
             plate.AddChild(_plate);
@@ -240,7 +240,7 @@ public partial class MobaTacticalHud
     {
         var texture=new TextureRect
         {
-            Texture=GD.Load<Texture2D>($"res://Resources/UI/OathSeal/{file}.png"),
+            Texture=GD.Load<Texture2D>($"res://Assets/UI/HUD/OathSeal/{file}.png"),
             ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize, MouseFilter=Control.MouseFilterEnum.Ignore
         };
         Place(parent,texture,new(0,0,1,1));

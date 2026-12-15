@@ -21,10 +21,10 @@ public partial class ForestUnitReadability : Node3D
         for (Node? n = GetParent(); n is not null; n = n.GetParent())
             if (n is MobaBetaBattlefield arena) { _arena = arena; break; }
         if (_arena is null) { SetProcess(false); return; }
-        using (var footprint = JsonDocument.Parse(FileAccess.GetFileAsString("res://Assets/Levels/Environment/StrategicForest/ForestFootprint.json")))
+        using (var footprint = JsonDocument.Parse(FileAccess.GetFileAsString("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/StrategicForest/ForestFootprint.json")))
             foreach (var cell in footprint.RootElement.GetProperty("visual_cells").EnumerateArray())
                 _visualForestCells.Add(new Vector2I(cell.GetProperty("x").GetInt32(), cell.GetProperty("y").GetInt32()));
-        var shader = GD.Load<Shader>("res://Assets/Levels/Environment/StrategicForest/ForestSilhouette.gdshader");
+        var shader = GD.Load<Shader>("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/StrategicForest/ForestSilhouette.gdshader");
         foreach (var actor in _arena.GetNode("CharacterFixtures").GetChildren().OfType<StaticTacticalCharacter>())
         {
             var parts = new List<(GeometryInstance3D, Material?)>();

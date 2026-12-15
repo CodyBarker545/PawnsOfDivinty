@@ -99,10 +99,10 @@ The match exposes one active ability per Hollow Court pawn. Shadow Strike, Bruta
 |---|---|
 | Rules definitions | `Scripts/Core/Characters/Definitions/<Name>.cs` |
 | Ability executors | `Scripts/Core/Abilities/<Character>/<Ability>/` |
-| Hollow Court models + textures | `Assets/Characters/Generated/N64*.glb`, `*_Image_0.png` |
-| Older textured models (all six) | `Assets/Characters/MobaBeta/*.glb` |
-| Animation libraries | `Assets/Animations/Mixamo/*.tres`, overrides in `Assets/Animations/Court/` |
-| Weapon props | `Assets/CourtEquipment/` (runtime), `SourceAssets/CourtEquipment/` (Blender, Meshy sources) |
+| Hollow Court models + textures | `Assets/Characters/<Character>/Models/N64*.glb`, `*_Image_0.png` |
+| Older textured models (all six) | `Assets/Characters/<Character>/Models/Legacy/*.glb` |
+| Animation libraries | `Assets/Characters/<Character>/Animations/Mixamo/` (`Legacy/` for the older rigs), overrides in `Animations/Court/`, packed scenes in `Animations/Cinematic/` |
+| Weapon props | `Assets/Weapons/` (runtime), `SourceAssets/CourtEquipment/` (Blender, Meshy sources) |
 | Grip offsets | `Scripts/Gameplay/Levels/CourtGrips.cs` |
-| Shading masks | `Assets/Shaders/Court/Characters/` |
+| Shading masks | `Assets/Characters/<Character>/Textures/` |
 | Per-character shading profile | `Assets/Shaders/Court/CourtStyle.tres` → Characters |

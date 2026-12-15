@@ -2,7 +2,7 @@ extends SceneTree
 ## Rebuild after repainting the upper Terrain3D lane or changing the exterior seed.
 ## godot --headless --path . --script res://Scripts/World/BakeForestBank.gd
 
-const OUTPUT = "res://Assets/Levels/Environment/OuterKingdom/ForestBank.res"
+const OUTPUT = "res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/ForestBank.res"
 const STEP := 0.25
 const MARGIN := 16
 const OVERLAP := 3
@@ -12,7 +12,7 @@ func _initialize() -> void:
 	bake.call_deferred()
 
 func bake() -> void:
-	var lane := preload("res://Assets/Levels/Environment/UpperForestLane/UpperForestLane.tscn").instantiate()
+	var lane := preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/UpperForestLane/UpperForestLane.tscn").instantiate()
 	var camera := Camera3D.new()
 	root.add_child(camera)
 	root.add_child(lane)

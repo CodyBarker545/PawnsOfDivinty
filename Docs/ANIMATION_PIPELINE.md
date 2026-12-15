@@ -24,7 +24,7 @@ Every character must support these states. Names are what `CharacterAnimationSta
 | Run | Optional | Yes | Walk |
 | Dodge, Block, Ability_Cast, Victory | Needed for polish | No | **None — clip must be authored** |
 
-Hollow Court uses the five packed scenes in `Assets/Animations/Cinematic/`. Each scene contains 16 clips, including Attack_Basic and Hit_Reaction in place of the older names. Time Weaver and rigs without a cinematic scene retain the legacy path.
+Hollow Court uses the five packed scenes `Assets/Characters/<Character>/Animations/Cinematic/N64<Character>.scn`. Each scene contains 16 clips, including Attack_Basic and Hit_Reaction in place of the older names. Time Weaver and rigs without a cinematic scene retain the legacy path.
 
 ## Cinematic pipeline
 
@@ -36,7 +36,7 @@ Run from the project root with Blender 5.2 and the Godot 4.7.2 Mono console exec
 & $godot --path . res://Scenes/Tests/CharacterAnimationVerification.tscn
 ```
 
-The bake reads the Assassin portrait master, Gentle Guardian master, revised Nigel and Spirit Guardian masters and the Colossus ChainAttack master under `Assets/gptanimation`. It evaluates poses, equipment and morphs at 30 fps. Review geometry and the extra test Idle.035 are omitted. Intermediate GLBs and marker data live in `artifacts/CourtBake`. The packed scenes include materials and animations, so ship the scenes with the build. These local assets and tools are ignored by Git.
+The bake reads the Assassin portrait master, Gentle Guardian master, revised Nigel and Spirit Guardian masters and the Colossus ChainAttack master under `SourceAssets/Animations/Court`. It evaluates poses, equipment and morphs at 30 fps. Review geometry and the extra test Idle.035 are omitted. Intermediate GLBs and marker data live in `artifacts/CourtBake`. The packed scenes include materials and animations, so ship the scenes with the build. These local assets and tools are ignored by Git.
 
 The battlefield keeps the original fixture paths and selection bounds. Its visual child uses the matching packed scene at runtime. Each portrait uses a separate animation player. Walk transitions are compressed to match the existing movement presentation and can be interrupted. Attack_Impact, Magic_Release or Arrow_Release supplies the Impact cue. Markers sharing a timestamp are separated by 0.1 ms. Hollow Court requests the five signature clips after successful casts. AbilityCueTime reads Smoke_VFX_Start, Healing_Resolve, Wall_Form, Arrow_Release and Taunt_Effect for visual timing. Missing markers fall back to Impact timing.
 
@@ -45,8 +45,8 @@ The battlefield keeps the original fixture paths and selection bounds. Its visua
 | Source | Location | Notes |
 |---|---|---|
 | Mixamo base set (5 FBX, 99-bone rig) | `SourceAssets/characters/_base/animations/` | Breathing Idle (9.93 s), Walking (1.03 s), Standing Melee Attack Downward (2.27 s), Standing React Small From Headshot (0.97 s), Standing Death Backward 01 (2.57 s). No run clip. |
-| Court clips (Blender-keyed) | `SourceAssets/CourtEquipment/` → `Assets/Animations/Court/` | Override Attack/Hit on three rigs: Gentle Guardian (raised-scroll cast), Gravebound Colossus (thrust behind shield), Spirit Guardian (bow) |
-| Character models | `Assets/Characters/Generated/N64*.glb` (Hollow Court), `Assets/Characters/MobaBeta/*.glb` (older six) | Static rigs, no embedded clips |
+| Court clips (Blender-keyed) | `SourceAssets/CourtEquipment/` → `Assets/Characters/<Character>/Animations/Court/` | Override Attack/Hit on three rigs: Gentle Guardian (raised-scroll cast), Gravebound Colossus (thrust behind shield), Spirit Guardian (bow) |
+| Character models | `Assets/Characters/<Character>/Models/N64*.glb` (Hollow Court), `Assets/Characters/<Character>/Models/Legacy/*.glb` (older six) | Static rigs, no embedded clips |
 
 ## Bake: Mixamo → each rig
 
@@ -57,7 +57,7 @@ The battlefield keeps the original fixture paths and selection bounds. Its visua
 3. Scales hip height by the target/source proportion ratio. Walk has all horizontal hip motion removed (in place).
 4. Applies per-rig **arm bind-direction calibration** (fixes inward-folded idle arms).
 5. Corrects Death hip height from the exact skinned vertex heights, with 0.01 clearance, so bodies don't sink into the floor.
-6. Writes a Godot `AnimationLibrary` per rig to `Assets/Animations/Mixamo/<Rig>.tres`, review GLBs to `artifacts/animations/`, and `manifest.json` with source hashes, frame counts and state mapping.
+6. Writes a Godot `AnimationLibrary` per rig to `Assets/Characters/<Character>/Animations/Mixamo/Legacy/<Rig>.tres` (paths from `Pipeline/asset_paths.py`; existing libraries are only replaced with `--allow-overwrite`), review GLBs to `artifacts/animations/`, and `Assets/Characters/Shared/Animations/MixamoBakeManifest.json` with source hashes, frame counts and state mapping.
 
 ```powershell
 & $blender --background --factory-startup --python Tools/BakeMixamoAnimations.py -- --character Assassin
@@ -83,7 +83,7 @@ An optional per-rig `AnimationTree` with a matching state graph is supported, bu
 
 ## Shading masks (affects how clips look)
 
-Each playable model has Body and Detail 1024² UV0 masks in `Assets/Shaders/Court/Characters/` (see `ART_DIRECTION.md`). Regenerate after any geometry or UV change:
+Each playable model has Body and Detail 1024² UV0 masks in `Assets/Characters/<Character>/Textures/` (see `ART_DIRECTION.md`). Regenerate after any geometry or UV change:
 
 ```powershell
 & $blender -b --factory-startup --python-exit-code 1 -P Tools/CharacterUV.py

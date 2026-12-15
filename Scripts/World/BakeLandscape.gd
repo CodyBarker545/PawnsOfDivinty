@@ -9,7 +9,7 @@ func bake() -> void:
 		push_error("Bake with a rendering driver so Godot can serialize MultiMesh transforms.")
 		quit(ERR_UNAVAILABLE)
 		return
-	var meadow := preload("res://Assets/Levels/Environment/LowerMeadow/LowerMeadow.tscn").instantiate()
+	var meadow := preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/LowerMeadow/LowerMeadow.tscn").instantiate()
 	var terrain := meadow.get_node("MeadowTerrain")
 	terrain.set("collision_mode", 0)
 	root.add_child(meadow)

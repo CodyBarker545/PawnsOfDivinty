@@ -1,0 +1,317 @@
+{
+ "schema_version": "1.0",
+ "project": "Pawns of Divinity",
+ "comment": "Asset pipeline policy read by Pipeline/*.py. Editing this file changes what the validator enforces; treat changes as reviewed configuration.",
+ "scan_skip_dirs": [
+  "github-publish-work",
+  "Tools/Kimodo",
+  "VoidFoundry",
+  "artifacts",
+  ".nuget-local",
+  ".dotnet-home",
+  ".vs",
+  "Tests/PawnsOfDivinity.Tests/bin",
+  "Tests/PawnsOfDivinity.Tests/obj",
+  "Tests/PawnsOfDivinity.Tests/TestResults",
+  ".hud-transfer",
+  "export_templates"
+ ],
+ "not_imported_dirs": [],
+ "max_scan_bytes": 67108864,
+ "write_only_prefixes": [
+  "artifacts/"
+ ],
+ "runtime_roots": [
+  "project.godot",
+  "Scenes/CliffsideArenaHollowCourt.tscn",
+  "Assets/Shaders/Retro/RetroWorld.tscn"
+ ],
+ "runtime_root_globs": [
+  {
+   "prefix": "Scripts/Gameplay/Levels/",
+   "ext": [
+    ".cs"
+   ]
+  }
+ ],
+ "dev_root_globs": [
+  {
+   "prefix": "Scenes/Tests/",
+   "ext": [
+    ".tscn"
+   ]
+  },
+  {
+   "prefix": "Scripts/",
+   "ext": [
+    ".cs",
+    ".gd"
+   ]
+  }
+ ],
+ "dynamic_loads": [
+  {
+   "from": "Scripts/World/OuterKingdom.gd",
+   "prefixes": [
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Pine_2.gltf",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Rock_Medium_2.gltf",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Grass_Wispy_Tall.gltf",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Bush_Common.gltf",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Flower_3_Group.gltf"
+   ],
+   "comment": "preload(NATURE + name): the five default vegetation scenes"
+  },
+  {
+   "from": "Scripts/Gameplay/Levels/CharacterAssetPaths.cs",
+   "prefixes": [
+    "Assets/Characters/"
+   ],
+   "suffixes": [
+    ".scn",
+    ".tres",
+    ".glb"
+   ],
+   "comment": "Cinematic/Mixamo/Court clips and models by name"
+  },
+  {
+   "from": "Scripts/Gameplay/Levels/StaticTacticalCharacter.cs",
+   "prefixes": [
+    "Assets/Weapons/"
+   ]
+  },
+  {
+   "from": "Assets/Shaders/Retro/RetroMaterials.gd",
+   "prefixes": [
+    "Assets/Characters/"
+   ],
+   "suffixes": [
+    "Body.png",
+    "Detail.png"
+   ],
+   "comment": "region masks by atlas name"
+  },
+  {
+   "from": "Scripts/Gameplay/Levels/MobaTacticalHud.OathSeal.cs",
+   "prefixes": [
+    "Assets/UI/HUD/OathSeal/"
+   ]
+  }
+ ],
+ "runtime_location": {
+  "assets_prefix": "Assets/",
+  "allowed_non_asset_prefixes": [
+   "Scripts/",
+   "addons/",
+   "project.godot"
+  ],
+  "allowed_scene_prefixes": [
+   "Scenes/"
+  ],
+  "allowed_scene_ext": [
+   ".tscn"
+  ],
+  "pending_migration": []
+ },
+ "source_root": "SourceAssets/",
+ "retired_locations": [
+  "Assets/gptanimation/",
+  "Resources/UI/",
+  "Scenes/Battlefields/HollowCourtLandscape.scn",
+  "Assets/Characters/Generated/",
+  "Assets/Characters/MobaBeta/",
+  "Assets/Characters/NPC/",
+  "Assets/Animations/",
+  "Assets/CourtEquipment/",
+  "Assets/Shaders/Court/Characters/",
+  "Assets/Levels/HollowCourt/",
+  "Assets/Levels/Environment/",
+  "Assets/Levels/BattlefieldPieces/",
+  "Assets/Levels/Props/",
+  "Assets/Meshy/",
+  "Assets/Development/",
+  "Scenes/Battlefields/CliffsideArena/FortCornerTower.tscn"
+ ],
+ "owners": {
+  "HoodedAssassin": [
+   "HoodedAssassin",
+   "Hooded_Assassin",
+   "AssassinTextured",
+   "Vesper",
+   "Assassin"
+  ],
+  "GentleGuardian": [
+   "GentleGuardian",
+   "Gentle_Guardian",
+   "Sunleaf"
+  ],
+  "Nigel": [
+   "Nigel",
+   "Sunder"
+  ],
+  "GraveboundColossus": [
+   "GraveboundColossus",
+   "Colossus",
+   "Spire",
+   "Chancel"
+  ],
+  "BeothukSpiritGuardian": [
+   "BeothukSpiritGuardian",
+   "SpiritGuardian",
+   "Rime"
+  ],
+  "TimeWeaver": [
+   "TimeWeaver",
+   "Ember"
+  ],
+  "Goblin": [
+   "Goblin"
+  ]
+ },
+ "owner_roots": [
+  "Assets/Characters/",
+  "SourceAssets/Characters/"
+ ],
+ "naming": {
+  "applies_to": [
+   "Assets/"
+  ],
+  "segment_pattern": "^[A-Za-z0-9_.\\-]+$"
+ },
+ "duplicate_min_bytes": 65536,
+ "source_mapping_required_ext": [
+  ".glb",
+  ".gltf",
+  ".fbx",
+  ".scn"
+ ],
+ "source_mapping_required_prefixes": [
+  "Assets/Characters/",
+  "Assets/Weapons/",
+  "Assets/Environment/",
+  "Assets/Levels/"
+ ],
+ "registry_import_params": [
+  "gltf/embedded_image_handling",
+  "nodes/root_type",
+  "meshes/generate_lods",
+  "animation/import",
+  "animation/fps",
+  "compress/mode",
+  "mipmaps/generate",
+  "process/fix_alpha_border",
+  "detect_3d/compress_to",
+  "skins/use_named_skins"
+ ],
+ "legacy_prefixes": [
+  "Assets/Levels/OathstoneCrossing",
+  "Scenes/Battlefields/MobaBeta/",
+  "Scenes/Battlefields/CliffsideArena/",
+  "Scenes/Battlefields/prototype/",
+  "Assets/Levels/GoldMine/",
+  "Scenes/Assets/",
+  "Scripts/Gameplay/Battlefield/Battlefield.cs",
+  "Scripts/Gameplay/Battlefield/TacticalMap.cs",
+  "Scripts/Gameplay/Units/",
+  "Assets/Characters/*/Models/Legacy/",
+  "Assets/Characters/*/Animations/Mixamo/Legacy/"
+ ],
+ "future_development": [
+  {
+   "owner": "TimeWeaver",
+   "reason": "Deferred by designer; no Hollow Court model yet (CHARACTER_ROSTER.md)"
+  },
+  {
+   "owner": "GoldMine",
+   "reason": "Planned additional map (ROADMAP.md: Gold Mine assets exist in Scenes/Assets/Levels/GoldMine)"
+  }
+ ],
+ "quarantine_manifests": [],
+ "levels": {
+  "CliffsideArenaHollowCourt": [
+   "Assets/Levels/CliffsideArenaHollowCourt/",
+   "Scenes/Battlefields/HollowCourt/",
+   "Scenes/CliffsideArenaHollowCourt.tscn"
+  ]
+ },
+ "binary_path_dependencies": {
+  "comment": "Binary resources whose ext_resources Godot stores by path only. Moving one of their dependencies outside the editor breaks them: re-save through text (Pipeline/resave_resource.gd) as in B5. The dependency lists come from Pipeline/godot_deps.gd; the graph uses them as edges.",
+  "files": {
+   "Assets/Levels/CliffsideArenaHollowCourt/Court/CourtPaving.res": [
+    "Assets/Levels/CliffsideArenaHollowCourt/Court/Masonry.gdshader",
+    "Assets/Levels/CliffsideArenaHollowCourt/Court/AshlarGrain.res"
+   ],
+   "Assets/Levels/CliffsideArenaHollowCourt/Court/CourtPillar.res": [
+    "Assets/Levels/CliffsideArenaHollowCourt/Court/Masonry.gdshader",
+    "Assets/Levels/CliffsideArenaHollowCourt/Court/AshlarGrain.res"
+   ],
+   "Assets/Levels/CliffsideArenaHollowCourt/Court/CrownCrystal.res": [
+    "Assets/Levels/CliffsideArenaHollowCourt/Court/WardCrystal.gdshader"
+   ],
+   "Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn": [
+    "Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/KingdomSurface.tres",
+    "Assets/Levels/CliffsideArenaHollowCourt/Zones/UpperForestLane/WoodlandFoliage.gdshader",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Bark_NormalTree.png",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Leaf_Pine_C.png",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Rocks_Diffuse.png",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Grass.png",
+    "Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/MarchStone.gdshader",
+    "Assets/Levels/CliffsideArenaHollowCourt/Zones/RetroTerrain/SlateAlbedoHeight.png",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Leaves_TwistedTree_C.png",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Leaves.png",
+    "Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/Flowers.png"
+   ],
+   "Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/ForestBank.res": [
+    "Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/KingdomSurface.tres"
+   ]
+  }
+ },
+ "legacy_tools": {
+  "comment": "Historical one-off tools (Stage30, portal, character texturing, arm refinement) kept unchanged after the asset migration. They name retired folders and will not run as-is; their outputs are already in the game. Update one before reusing it: use Pipeline/asset_paths.py for paths and guard_output for writes.",
+  "files": [
+   "Tools/AuditCharacterTexturing.py",
+   "Tools/BuildStage30D2CEnvironment.py",
+   "Tools/BuildStage30D3Materials.py",
+   "Tools/CaptureArmRefinement.gd",
+   "Tools/CaptureCharacterTextureComparison.gd",
+   "Tools/CharacterRetextureJobs.py",
+   "Tools/DeployArmAnimationRefinement.py",
+   "Tools/DeployCharacterTextures.py",
+   "Tools/InstallStage30D5ATerrain3D.py",
+   "Tools/IntegrateCharacterTextures.py",
+   "Tools/MirrorRedEnvironment.py",
+   "Tools/PackageCharacterTexturing.py",
+   "Tools/PlanStage30D2C.py",
+   "Tools/PrepareBluePortal.py",
+   "Tools/PrepareCharacterTexturingReview.py",
+   "Tools/PrepareStage30D5.py",
+   "Tools/PrepareStage30D5B.py",
+   "Tools/RefineCharacterArmAnimations.py",
+   "Tools/Stage30ADiscover.py",
+   "Tools/VerifyCharacterArmRefinement.py"
+  ]
+ },
+ "active_tools": {
+  "comment": "Pipeline tools updated in B7 to the per-owner folders; Python ones use Pipeline/asset_paths.py, Godot ones Pipeline/output_guard.gd.",
+  "files": [
+   "Tools/BakeCourtActions.py",
+   "Tools/PackCourtActions.gd",
+   "Tools/BakeMixamoAnimations.py",
+   "Tools/VerifyMixamoExports.py",
+   "Tools/CharacterUV.py",
+   "Tools/CharacterMasks.py",
+   "Tools/BakeCourtPigments.py",
+   "Tools/BuildCourtMarches.py",
+   "Tools/ExportTexturedAssassin.py",
+   "Tools/BakeGoblin.py",
+   "Scripts/World/AuthorTerrainTiles.py",
+   "Scripts/World/BakeLandscape.gd",
+   "Scripts/World/BakeForestBank.gd"
+  ]
+ },
+ "keep": {
+  "comment": "Never quarantine: files read only by Python/Blender pipeline tools (invisible to the Godot reference graph).",
+  "files": [
+   "Assets/Characters/Shared/Animations/MixamoBakeManifest.json"
+  ]
+ }
+}

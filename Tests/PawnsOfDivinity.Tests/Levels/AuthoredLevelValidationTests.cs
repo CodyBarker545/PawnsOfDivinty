@@ -27,7 +27,7 @@ public class AuthoredLevelValidationTests
         var map=new MobaBetaLayout(Data);
         Assert.Equal(600,map.Terrain.Count);Assert.Equal(62,map.Obstacles.Count);
         Assert.Equal(538,map.Board.Cells.Count(map.Walkable));Assert.Equal(10,map.Fixtures.Count);
-        Assert.All(map.Fixtures,f=>Assert.StartsWith("res://Assets/Characters/MobaBeta/",f.ModelPath));
+        Assert.All(map.Fixtures,f=>Assert.Matches(@"^res://Assets/Characters/[A-Za-z]+/Models/Legacy/[A-Za-z]+\.glb$",f.ModelPath));
         Assert.Equal(6,map.Fixtures.Select(f=>f.ModelPath).Distinct().Count());
     }
     [Fact] public void ExtractedDataSafelyRoundTripsWithoutAnyHardcodedDefaultMap()

@@ -286,7 +286,7 @@ public partial class CharacterGallery : Node3D
         Toggle(stand, grid, "Targeted ring", "Ring shown while an enemy is targeting the unit.", on => stand.TargetRing.Visible = on);
         var outline = new ShaderMaterial
         {
-            Shader = GD.Load<Shader>("res://Assets/Levels/Environment/StrategicForest/ForestSilhouette.gdshader"), RenderPriority = 12
+            Shader = GD.Load<Shader>("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/StrategicForest/ForestSilhouette.gdshader"), RenderPriority = 12
         };
         outline.SetShaderParameter("team_tint", stand.View.TeamId == 1 ? new Color(.12f, .76f, 1) : new Color(1, .22f, .29f));
         Toggle(stand, grid, "Forest outline", "Team-coloured outline shown while the unit stands in forest.", on =>

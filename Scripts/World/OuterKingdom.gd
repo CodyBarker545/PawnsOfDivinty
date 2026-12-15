@@ -2,10 +2,10 @@
 extends Node3D
 ## The bake is a separate PackedScene. Manual children of this node are independent.
 
-const BAKE_PATH = "res://Scenes/Battlefields/HollowCourtLandscape.scn"
-const SURFACE = preload("res://Assets/Levels/Environment/OuterKingdom/KingdomSurface.tres")
-const VEGETATION = preload("res://Assets/Levels/Environment/UpperForestLane/WoodlandFoliage.gdshader")
-const NATURE = "res://Assets/Levels/Downloaded/Quaternius/StylizedNatureMegaKit/glTF/"
+const BAKE_PATH = "res://Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn"
+const SURFACE = preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/KingdomSurface.tres")
+const VEGETATION = preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/UpperForestLane/WoodlandFoliage.gdshader")
+const NATURE = "res://Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/"
 const CENTER = Vector2(16, 16)
 const CHUNK = 30
 const STEP = 2
@@ -69,12 +69,12 @@ const SITES = {
 	"Aqueduct": [Vector3(47,5,-0.68), Vector3(30,45,-0.34)],
 	"Wayshrine": [Vector3(0,43,0.53)],
 }
-const MARCH_STONE = preload("res://Assets/Levels/Environment/OuterKingdom/MarchStone.gdshader")
-const BANK = preload("res://Assets/Levels/Environment/OuterKingdom/SouthBank.glb")
+const MARCH_STONE = preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/MarchStone.gdshader")
+const BANK = preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/SouthBank.glb")
 const RUINS = {
-	"Beacon": preload("res://Assets/Levels/Environment/OuterKingdom/Beacon.glb"),
-	"Aqueduct": preload("res://Assets/Levels/Environment/OuterKingdom/Aqueduct.glb"),
-	"Wayshrine": preload("res://Assets/Levels/Environment/OuterKingdom/Wayshrine.glb"),
+	"Beacon": preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/Beacon.glb"),
+	"Aqueduct": preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/Aqueduct.glb"),
+	"Wayshrine": preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/Wayshrine.glb"),
 }
 
 func generate() -> Error:

@@ -1,0 +1,405 @@
+{
+ "schema_version": "1.0",
+ "comment": "Hand-maintained source-to-runtime links. verified=true only when proven (hash record or reproducible generator). Edit when exporting or moving assets.",
+ "assets": [
+  {
+   "runtime_path": "Assets/Characters/MobaBeta/Assassin.glb",
+   "source_path": "SourceAssets/characters/hooded_assassin/assassin.blend",
+   "editable_source_path": "SourceAssets/characters/hooded_assassin/assassin.blend",
+   "generation": "Tools/ExportMobaBetaOriginalModels.py (Blender GLB export)",
+   "verified": false,
+   "licence": null,
+   "notes": "Docs/MOBA_BETA_MODEL_SOURCES.json; runtime hash DOES NOT match the record"
+  },
+  {
+   "runtime_path": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb",
+   "source_path": "SourceAssets/characters/gental_guardian/guardian.blend",
+   "editable_source_path": "SourceAssets/characters/gental_guardian/guardian.blend",
+   "generation": "Tools/ExportMobaBetaOriginalModels.py (Blender GLB export)",
+   "verified": false,
+   "licence": null,
+   "notes": "Docs/MOBA_BETA_MODEL_SOURCES.json; runtime hash DOES NOT match the record"
+  },
+  {
+   "runtime_path": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb",
+   "source_path": "SourceAssets/characters/ash_scholar/mage.blend",
+   "editable_source_path": "SourceAssets/characters/ash_scholar/mage.blend",
+   "generation": "Tools/ExportMobaBetaOriginalModels.py (Blender GLB export)",
+   "verified": false,
+   "licence": null,
+   "notes": "Docs/MOBA_BETA_MODEL_SOURCES.json; runtime hash DOES NOT match the record"
+  },
+  {
+   "runtime_path": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb",
+   "source_path": "SourceAssets/characters/broken_oath_knight/knight.blend",
+   "editable_source_path": "SourceAssets/characters/broken_oath_knight/knight.blend",
+   "generation": "Tools/ExportMobaBetaOriginalModels.py (Blender GLB export)",
+   "verified": false,
+   "licence": null,
+   "notes": "Docs/MOBA_BETA_MODEL_SOURCES.json; runtime hash DOES NOT match the record"
+  },
+  {
+   "runtime_path": "Assets/Characters/Nigel/Models/Legacy/Nigel.glb",
+   "source_path": "SourceAssets/characters/axe_warrior/nigel.blend",
+   "editable_source_path": "SourceAssets/characters/axe_warrior/nigel.blend",
+   "generation": "Tools/ExportMobaBetaOriginalModels.py (Blender GLB export)",
+   "verified": false,
+   "licence": null,
+   "notes": "Docs/MOBA_BETA_MODEL_SOURCES.json; runtime hash DOES NOT match the record"
+  },
+  {
+   "runtime_path": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb",
+   "source_path": "SourceAssets/characters/native/native.blend",
+   "editable_source_path": "SourceAssets/characters/native/native.blend",
+   "generation": "Tools/ExportMobaBetaOriginalModels.py (Blender GLB export)",
+   "verified": false,
+   "licence": null,
+   "notes": "Docs/MOBA_BETA_MODEL_SOURCES.json; runtime hash DOES NOT match the record"
+  },
+  {
+   "runtime_path": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb",
+   "source_path": "SourceAssets/characters/hooded_assassin/working_textured_model_assassin/Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running/Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.fbx",
+   "editable_source_path": null,
+   "generation": "Tools/ExportTexturedAssassin.py",
+   "verified": false,
+   "licence": "Meshy AI output (check Meshy account terms)",
+   "notes": "Docs/TEXTURED_ASSASSIN_SOURCE.json; runtime hash DOES NOT match"
+  },
+  {
+   "runtime_path": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+   "source_path": null,
+   "editable_source_path": "SourceAssets/CourtEquipment/HoodedAssassin.blend",
+   "verified": false,
+   "licence": null,
+   "generation": "unknown (N64-style Meshy model; fitting and equipment in SourceAssets/CourtEquipment)",
+   "source_globs": [
+    "SourceAssets/CourtEquipment/HoodedAssassin.blend"
+   ],
+   "notes": "Original source not recorded. Candidates: SourceAssets/characters/*/Model/Meshy_AI_n64_* and SourceAssets/CourtEquipment/HoodedAssassin.blend. Preserve; do not regenerate."
+  },
+  {
+   "runtime_path": "Assets/Characters/HoodedAssassin/Animations/Cinematic/N64HoodedAssassin.scn",
+   "source_path": "SourceAssets/Animations/Court/Hooded_Assassin_All_Animations.blend",
+   "editable_source_path": "SourceAssets/Animations/Court/Hooded_Assassin_All_Animations.blend",
+   "generation": "Tools/BakeCourtActions.py (Blender 5.2) then Tools/PackCourtActions.gd",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/Animations/Court/Hooded_Assassin_All_Animations.blend"
+   ],
+   "notes": "Pipeline per Docs/ANIMATION_PIPELINE.md 'Cinematic pipeline'; bake intermediates in artifacts/CourtBake"
+  },
+  {
+   "runtime_path": "Assets/Characters/HoodedAssassin/Animations/Mixamo/N64HoodedAssassin.tres",
+   "source_path": "SourceAssets/characters/_base/animations/",
+   "editable_source_path": null,
+   "generation": "Tools/BakeMixamoAnimations.py",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/characters/_base/animations/*"
+   ],
+   "notes": "Docs/ANIMATION_PIPELINE.md 'Bake: Mixamo -> each rig'; licence: Mixamo (Adobe) terms"
+  },
+  {
+   "runtime_path": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinBody.png",
+   "source_path": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinDetail.png",
+   "source_path": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+   "source_path": null,
+   "editable_source_path": "SourceAssets/CourtEquipment/GentleGuardian.blend",
+   "verified": false,
+   "licence": null,
+   "generation": "unknown (N64-style Meshy model; fitting and equipment in SourceAssets/CourtEquipment)",
+   "source_globs": [
+    "SourceAssets/CourtEquipment/GentleGuardian.blend"
+   ],
+   "notes": "Original source not recorded. Candidates: SourceAssets/characters/*/Model/Meshy_AI_n64_* and SourceAssets/CourtEquipment/GentleGuardian.blend. Preserve; do not regenerate."
+  },
+  {
+   "runtime_path": "Assets/Characters/GentleGuardian/Animations/Cinematic/N64GentleGuardian.scn",
+   "source_path": "SourceAssets/Animations/Court/GentleGuardian/",
+   "editable_source_path": "SourceAssets/Animations/Court/GentleGuardian/",
+   "generation": "Tools/BakeCourtActions.py (Blender 5.2) then Tools/PackCourtActions.gd",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/Animations/Court/GentleGuardian/*"
+   ],
+   "notes": "Pipeline per Docs/ANIMATION_PIPELINE.md 'Cinematic pipeline'; bake intermediates in artifacts/CourtBake"
+  },
+  {
+   "runtime_path": "Assets/Characters/GentleGuardian/Animations/Mixamo/N64GentleGuardian.tres",
+   "source_path": "SourceAssets/characters/_base/animations/",
+   "editable_source_path": null,
+   "generation": "Tools/BakeMixamoAnimations.py",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/characters/_base/animations/*"
+   ],
+   "notes": "Docs/ANIMATION_PIPELINE.md 'Bake: Mixamo -> each rig'; licence: Mixamo (Adobe) terms"
+  },
+  {
+   "runtime_path": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianBody.png",
+   "source_path": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianDetail.png",
+   "source_path": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/Nigel/Models/N64Nigel.glb",
+   "source_path": null,
+   "editable_source_path": "SourceAssets/CourtEquipment/Nigel.blend",
+   "verified": false,
+   "licence": null,
+   "generation": "unknown (N64-style Meshy model; fitting and equipment in SourceAssets/CourtEquipment)",
+   "source_globs": [
+    "SourceAssets/CourtEquipment/Nigel.blend"
+   ],
+   "notes": "Original source not recorded. Candidates: SourceAssets/characters/*/Model/Meshy_AI_n64_* and SourceAssets/CourtEquipment/Nigel.blend. Preserve; do not regenerate."
+  },
+  {
+   "runtime_path": "Assets/Characters/Nigel/Animations/Cinematic/N64Nigel.scn",
+   "source_path": "SourceAssets/Animations/Court/Nigel/",
+   "editable_source_path": "SourceAssets/Animations/Court/Nigel/",
+   "generation": "Tools/BakeCourtActions.py (Blender 5.2) then Tools/PackCourtActions.gd",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/Animations/Court/Nigel/*"
+   ],
+   "notes": "Pipeline per Docs/ANIMATION_PIPELINE.md 'Cinematic pipeline'; bake intermediates in artifacts/CourtBake"
+  },
+  {
+   "runtime_path": "Assets/Characters/Nigel/Animations/Mixamo/N64Nigel.tres",
+   "source_path": "SourceAssets/characters/_base/animations/",
+   "editable_source_path": null,
+   "generation": "Tools/BakeMixamoAnimations.py",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/characters/_base/animations/*"
+   ],
+   "notes": "Docs/ANIMATION_PIPELINE.md 'Bake: Mixamo -> each rig'; licence: Mixamo (Adobe) terms"
+  },
+  {
+   "runtime_path": "Assets/Characters/Nigel/Textures/N64NigelBody.png",
+   "source_path": "Assets/Characters/Nigel/Models/N64Nigel.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/Nigel/Textures/N64NigelDetail.png",
+   "source_path": "Assets/Characters/Nigel/Models/N64Nigel.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+   "source_path": null,
+   "editable_source_path": "SourceAssets/CourtEquipment/GraveboundColossus.blend",
+   "verified": false,
+   "licence": null,
+   "generation": "unknown (N64-style Meshy model; fitting and equipment in SourceAssets/CourtEquipment)",
+   "source_globs": [
+    "SourceAssets/CourtEquipment/GraveboundColossus.blend"
+   ],
+   "notes": "Original source not recorded. Candidates: SourceAssets/characters/*/Model/Meshy_AI_n64_* and SourceAssets/CourtEquipment/GraveboundColossus.blend. Preserve; do not regenerate."
+  },
+  {
+   "runtime_path": "Assets/Characters/GraveboundColossus/Animations/Cinematic/N64GraveboundColossus.scn",
+   "source_path": "SourceAssets/Animations/Court/GraveboundColossus/",
+   "editable_source_path": "SourceAssets/Animations/Court/GraveboundColossus/",
+   "generation": "Tools/BakeCourtActions.py (Blender 5.2) then Tools/PackCourtActions.gd",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/Animations/Court/GraveboundColossus/*"
+   ],
+   "notes": "Pipeline per Docs/ANIMATION_PIPELINE.md 'Cinematic pipeline'; bake intermediates in artifacts/CourtBake"
+  },
+  {
+   "runtime_path": "Assets/Characters/GraveboundColossus/Animations/Mixamo/N64GraveboundColossus.tres",
+   "source_path": "SourceAssets/characters/_base/animations/",
+   "editable_source_path": null,
+   "generation": "Tools/BakeMixamoAnimations.py",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/characters/_base/animations/*"
+   ],
+   "notes": "Docs/ANIMATION_PIPELINE.md 'Bake: Mixamo -> each rig'; licence: Mixamo (Adobe) terms"
+  },
+  {
+   "runtime_path": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusBody.png",
+   "source_path": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusDetail.png",
+   "source_path": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+   "source_path": null,
+   "editable_source_path": "SourceAssets/CourtEquipment/BeothukSpiritGuardian.blend",
+   "verified": false,
+   "licence": null,
+   "generation": "unknown (N64-style Meshy model; fitting and equipment in SourceAssets/CourtEquipment)",
+   "source_globs": [
+    "SourceAssets/CourtEquipment/BeothukSpiritGuardian.blend"
+   ],
+   "notes": "Original source not recorded. Candidates: SourceAssets/characters/*/Model/Meshy_AI_n64_* and SourceAssets/CourtEquipment/BeothukSpiritGuardian.blend. Preserve; do not regenerate."
+  },
+  {
+   "runtime_path": "Assets/Characters/BeothukSpiritGuardian/Animations/Cinematic/N64BeothukSpiritGuardian.scn",
+   "source_path": "SourceAssets/Animations/Court/BeothukSpiritGuardian/",
+   "editable_source_path": "SourceAssets/Animations/Court/BeothukSpiritGuardian/",
+   "generation": "Tools/BakeCourtActions.py (Blender 5.2) then Tools/PackCourtActions.gd",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/Animations/Court/BeothukSpiritGuardian/*"
+   ],
+   "notes": "Pipeline per Docs/ANIMATION_PIPELINE.md 'Cinematic pipeline'; bake intermediates in artifacts/CourtBake"
+  },
+  {
+   "runtime_path": "Assets/Characters/BeothukSpiritGuardian/Animations/Mixamo/N64BeothukSpiritGuardian.tres",
+   "source_path": "SourceAssets/characters/_base/animations/",
+   "editable_source_path": null,
+   "generation": "Tools/BakeMixamoAnimations.py",
+   "verified": false,
+   "source_globs": [
+    "SourceAssets/characters/_base/animations/*"
+   ],
+   "notes": "Docs/ANIMATION_PIPELINE.md 'Bake: Mixamo -> each rig'; licence: Mixamo (Adobe) terms"
+  },
+  {
+   "runtime_path": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianBody.png",
+   "source_path": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianDetail.png",
+   "source_path": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+   "editable_source_path": null,
+   "generation": "Tools/CharacterMasks.py (+ Tools/CharacterUV.py)",
+   "verified": false,
+   "notes": "Shading mask; loaded by name in RetroMaterials.gd"
+  },
+  {
+   "runtime_path": "Assets/Weapons/Vesper.glb",
+   "source_path": "SourceAssets/CourtEquipment/Vesper.glb",
+   "editable_source_path": "SourceAssets/CourtEquipment/HoodedAssassin.blend",
+   "generation": "Processed from the Meshy download (about 3000 triangles); exact script not recorded (see SourceAssets/CourtEquipment/*.py)",
+   "verified": false,
+   "licence": "Meshy AI output; task id in SourceAssets/CourtEquipment/Vesper.task",
+   "notes": "Owner HoodedAssassin"
+  },
+  {
+   "runtime_path": "Assets/Weapons/Sunleaf.glb",
+   "source_path": "SourceAssets/CourtEquipment/Sunleaf.glb",
+   "editable_source_path": "SourceAssets/CourtEquipment/GentleGuardian.blend",
+   "generation": "Processed from the Meshy download (about 3000 triangles); exact script not recorded (see SourceAssets/CourtEquipment/*.py)",
+   "verified": false,
+   "licence": "Meshy AI output; task id in SourceAssets/CourtEquipment/Sunleaf.task",
+   "notes": "Owner GentleGuardian"
+  },
+  {
+   "runtime_path": "Assets/Weapons/Sunder.glb",
+   "source_path": "SourceAssets/CourtEquipment/Sunder.glb",
+   "editable_source_path": "SourceAssets/CourtEquipment/Nigel.blend",
+   "generation": "Processed from the Meshy download (about 3000 triangles); exact script not recorded (see SourceAssets/CourtEquipment/*.py)",
+   "verified": false,
+   "licence": "Meshy AI output; task id in SourceAssets/CourtEquipment/Sunder.task",
+   "notes": "Owner Nigel"
+  },
+  {
+   "runtime_path": "Assets/Weapons/Spire.glb",
+   "source_path": "SourceAssets/CourtEquipment/Spire.glb",
+   "editable_source_path": "SourceAssets/CourtEquipment/GraveboundColossus.blend",
+   "generation": "Processed from the Meshy download (about 3000 triangles); exact script not recorded (see SourceAssets/CourtEquipment/*.py)",
+   "verified": false,
+   "licence": "Meshy AI output; task id in SourceAssets/CourtEquipment/Spire.task",
+   "notes": "Owner GraveboundColossus"
+  },
+  {
+   "runtime_path": "Assets/Weapons/Chancel.glb",
+   "source_path": "SourceAssets/CourtEquipment/Chancel.glb",
+   "editable_source_path": "SourceAssets/CourtEquipment/GraveboundColossus.blend",
+   "generation": "Processed from the Meshy download (about 3000 triangles); exact script not recorded (see SourceAssets/CourtEquipment/*.py)",
+   "verified": false,
+   "licence": "Meshy AI output; task id in SourceAssets/CourtEquipment/Chancel.task",
+   "notes": "Owner GraveboundColossus"
+  },
+  {
+   "runtime_path": "Assets/Weapons/Rime.glb",
+   "source_path": "SourceAssets/CourtEquipment/Rime.glb",
+   "editable_source_path": "SourceAssets/CourtEquipment/BeothukSpiritGuardian.blend",
+   "generation": "Processed from the Meshy download (about 3000 triangles); exact script not recorded (see SourceAssets/CourtEquipment/*.py)",
+   "verified": false,
+   "licence": "Meshy AI output; task id in SourceAssets/CourtEquipment/Rime.task",
+   "notes": "Owner BeothukSpiritGuardian"
+  },
+  {
+   "runtime_path": "Assets/Weapons/Ember.glb",
+   "source_path": null,
+   "editable_source_path": "SourceAssets/CourtEquipment/LegacyTimeWeaver.blend",
+   "generation": "unknown",
+   "verified": false,
+   "notes": "Time Weaver weapon (deferred character)"
+  },
+  {
+   "runtime_path": "Assets/Characters/Goblin/Models/Goblin.glb",
+   "source_path": "SourceAssets/characters/goblin/Goblin.blend",
+   "editable_source_path": "SourceAssets/characters/goblin/GoblinRig.blend",
+   "generation": "Blender export (Docs/PROJECT_STATUS.md 'Goblin NPC art')",
+   "verified": false,
+   "licence": "Meshy AI output",
+   "notes": "Original Meshy source and editable rig per PROJECT_STATUS.md"
+  },
+  {
+   "runtime_path": "Assets/Characters/Goblin/Animations/Cinematic/Goblin.scn",
+   "source_path": "SourceAssets/characters/goblin/GoblinRig.blend",
+   "editable_source_path": "SourceAssets/characters/goblin/GoblinRig.blend",
+   "generation": "Tools/BakeGoblin.py then packing (exact pack step not recorded)",
+   "verified": false
+  },
+  {
+   "runtime_path": "Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn",
+   "source_path": null,
+   "editable_source_path": null,
+   "generation": "Generated by Scripts/World/OuterKingdom.gd (ProceduralWorld 'Generate Surrounding World', seed 18475)",
+   "verified": true,
+   "notes": "Generated bake; back up before regenerating"
+  }
+ ]
+}

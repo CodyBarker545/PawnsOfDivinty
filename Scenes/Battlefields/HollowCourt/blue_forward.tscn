@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Gameplay/Levels/BetaLevelElement.cs" id="1_yo0i4"]
-[ext_resource type="PackedScene" path="res://Scenes/Battlefields/CliffsideArena/FortCornerTower.tscn" id="Tower"]
+[ext_resource type="PackedScene" path="res://Scenes/Battlefields/HollowCourt/FortCornerTower.tscn" id="Tower"]
 
 [sub_resource type="BoxMesh" id="SillBlock"]
 size = Vector3(1,1,1)

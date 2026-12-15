@@ -1,7 +1,7 @@
 extends Node3D
 
-const IMPACT = preload("res://Assets/Levels/Environment/OuterKingdom/ImpactCrystal.gdshader")
-const SIGIL = preload("res://Assets/Levels/Environment/OuterKingdom/CourtSigil.gdshader")
+const IMPACT = preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/ImpactCrystal.gdshader")
+const SIGIL = preload("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/CourtSigil.gdshader")
 
 @export var crystal_model: NodePath
 @export var forward_wards: Array[NodePath]

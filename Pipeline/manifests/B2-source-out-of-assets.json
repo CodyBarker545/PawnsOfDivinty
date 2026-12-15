@@ -1,0 +1,1346 @@
+{
+ "batch": "B2-source-out-of-assets",
+ "created": "2026-12-15T15:19:10",
+ "plan": {
+  "batch": "B2-source-out-of-assets",
+  "description": "Blender animation masters, review renders and videos are source material; move the whole tree intact (keeps Blender relative library paths) out of the imported Assets tree.",
+  "moves": [
+   {
+    "from": "Assets/gptanimation/",
+    "to": "SourceAssets/Animations/Court/"
+   }
+  ],
+  "rewrite_plain_paths_in": [
+   "Tools/BakeCourtActions.py",
+   "Docs/ANIMATION_PIPELINE.md"
+  ]
+ },
+ "moves": [
+  {
+   "from": "Assets/gptanimation/.gdignore",
+   "to": "SourceAssets/Animations/Court/.gdignore",
+   "size": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "from": "Assets/gptanimation/Hooded_Assassin_All_Animations.blend",
+   "to": "SourceAssets/Animations/Court/Hooded_Assassin_All_Animations.blend",
+   "size": 167943904,
+   "sha256": "5de264fcb14b757dc85c18dc878a2aa2f81af8af7efd253afb8f1a50e3f64c19"
+  },
+  {
+   "from": "Assets/gptanimation/Hooded_Assassin_All_Animations.blend1",
+   "to": "SourceAssets/Animations/Court/Hooded_Assassin_All_Animations.blend1",
+   "size": 61721707,
+   "sha256": "c803d9be3a602cdb9a38ddc10eea0cc8ce0a03a2ebd850d314ba3df6b77bb6af"
+  },
+  {
+   "from": "Assets/gptanimation/README.md",
+   "to": "SourceAssets/Animations/Court/README.md",
+   "size": 1206,
+   "sha256": "aaee8e355744131950f15858b61bfa5893e6b93e8c3eb44956b1232db123e2d3"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Ability_SmokeBomb.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Ability_SmokeBomb.blend",
+   "size": 343798,
+   "sha256": "e0aceb97cdd14e64ff00d3ba1b6127b50a791eee76ef9fd98599bf3def16a9e6"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Attack_Basic.blend",
+   "size": 247198,
+   "sha256": "8e7ca291783a266ce276911771116d09dbba8a59a0d40b718be6a2a44e4fa396"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Death.blend",
+   "size": 248504,
+   "sha256": "18eea4c5a073b82928d9710947a2d37b1c99b8dbed91620ddfe266b9f91f84c7"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Dodge.blend",
+   "size": 257970,
+   "sha256": "d909355fe4adbae60129d52139f272cc5d99209f0fc7e4dc9c6aa92fb44b2540"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Hit_Reaction.blend",
+   "size": 185720,
+   "sha256": "12b7351a8a253de2a440a4fcb4e8501371bb451faa444a8af624ac7bd5ddfa7b"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Idle.035.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Idle.035.blend",
+   "size": 1166152,
+   "sha256": "521293515568f78462cc043099dc8a3ea5bfb1b5d9bdb711110d0dedf89c1de1"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Idle.blend",
+   "size": 275734,
+   "sha256": "54e5a83e78e0d55083936e93cb3699e7588b4f8b1b443fe94d8e2a4ae19a7ae2"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Idle_Flourish.blend",
+   "size": 320843,
+   "sha256": "5ed7f2463e6238a26b69e653e230af47a141b0f1a439b3492e7cc43acb9558c9"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Portrait_Flourish.blend",
+   "size": 326301,
+   "sha256": "2546d12d715d763d559e3f430f019f85867516085ee64c3c1a7f531afeb0d63e"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Portrait_Idle.blend",
+   "size": 371894,
+   "sha256": "a01af6617a092c110cb920f371882ca6a0462f0b546dafe0e3c48f4dd9d7ea46"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Respawn.blend",
+   "size": 354662,
+   "sha256": "be212930ee4bd98d6bbf91ebecc8dfa8ef6c886112a8184eb58ae38d029e6863"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Victory.blend",
+   "size": 351199,
+   "sha256": "f559fc054a3dafa3dc5ea3f2a5c09265cc1169aa2bca1987b3c37a9d1963b14e"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Victory_End.blend",
+   "size": 161704,
+   "sha256": "41f05c14db54940a3ab8fa12e3371b949c06dc22d98bc32a86e6a3c4f8c9a617"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Victory_Idle.blend",
+   "size": 309172,
+   "sha256": "2ea33d9ff68027ce5c7562e9d908af49ab26c9bfd40ca9e049bd6fdeccd60b60"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Walk.blend",
+   "size": 166603,
+   "sha256": "08c26f517d17631b638f5eabb19728d68a279769d8b4b7f08a43135f4f0deec7"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Walk_Start.blend",
+   "size": 197152,
+   "sha256": "5f961056734d2a51cc67d2451f6176485477f2ad3f37fadb8f388b8a64c2ea07"
+  },
+  {
+   "from": "Assets/gptanimation/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/Actions/Walk_Stop.blend",
+   "size": 196874,
+   "sha256": "f19c7bb5ee09f85c93bf0503c04ee4d50793550d155cd6026bbd614badc57e7c"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/BeothukSpiritGuardian.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/BeothukSpiritGuardian.blend",
+   "size": 28244597,
+   "sha256": "807010f4ad87a53dbda28dc84b9516b8639ceeca3611f0ac4ac6dec77cd477b6"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/BeothukSpiritGuardian.mp4",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/BeothukSpiritGuardian.mp4",
+   "size": 5320900,
+   "sha256": "c84db85f1a380907088b546d9ad9e6bb18611321e53f66f5453613a3b19bd82c"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Pose_Index.png",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Pose_Index.png",
+   "size": 1199072,
+   "sha256": "da7e288afd5d471de42b7d400ddd12c8fb9ef2ed0cb8976b27a35c4a1db25f1c"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/README.md",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/README.md",
+   "size": 4645,
+   "sha256": "75fc73d4202798fdc5f6eec11a23b5a42298bd30b009680a46fe7c5d56f0f1c3"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Review.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Review.blend",
+   "size": 28599453,
+   "sha256": "71b371322ffe44476aedbb95e5b2e6e6296af8adeab0a922c37321376b65a66d"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Study.png",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Study.png",
+   "size": 369392,
+   "sha256": "997c5c702fb868aae5ed4febebf7e257ba25ba4a71ef9dd69d1701fc55c0d55a"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Timing.json",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Timing.json",
+   "size": 5951,
+   "sha256": "5ea7bf071af04aec1a4df46ab91424a3363631513ea5e1ec9c228082508c4c6b"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Ability_IceField.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Ability_IceField.blend",
+   "size": 228870,
+   "sha256": "31ad9aa091b5ac5e31a2c89cbed2dec1afe2cb77fe1dc751b39b7d612dbe9ef5"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Attack_Basic.blend",
+   "size": 176276,
+   "sha256": "caf7ba3a10910a9211e971cb316d4cbd6a5b7bba8d7e51b7601abd88d70d655c"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Death.blend",
+   "size": 230523,
+   "sha256": "854ea4ed98a188d1f88531c2cba7b8aede0b5ca1d52ef6b359ce81dd47e4019f"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Dodge.blend",
+   "size": 148846,
+   "sha256": "f77c8e65e0c1ed335fe6b89da6d4f94b12952266cd4408dfc9213bb8ea8e0930"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Hit_Reaction.blend",
+   "size": 136929,
+   "sha256": "21420163c2edc725d0e7638416cadde2c443b3e1e95e09a5d58da56eaef9b139"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Idle.blend",
+   "size": 288774,
+   "sha256": "47c39799d1c5e53564b00395f6de8bdfb2bdd17eab4400a703cd3a688065e26f"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Idle_Flourish.blend",
+   "size": 212068,
+   "sha256": "be11c95d82cd33c37e596e5c1fdb18bf49dd15c84759f75d9f6616cfec688fc3"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Portrait_Flourish.blend",
+   "size": 174261,
+   "sha256": "1a930644b95f2d798cba2a2d7c26c773ea7d21dfef6a18809178eb75d549c64e"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Portrait_Idle.blend",
+   "size": 278113,
+   "sha256": "2cb660126ee598b38672a888a695f6287d2ee44a4a933e3fad4fcfb52b3d0fa2"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Respawn.blend",
+   "size": 206834,
+   "sha256": "3b0f811ae81a31aaaa11ca6a7beb0d1f0ec030c6cb1df8873c7316cfac5423f7"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Victory.blend",
+   "size": 166639,
+   "sha256": "d303d9756577fb1bf64e5b916c3275796c13e2b9a64eb48d00a09e2ce400c4b2"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Victory_End.blend",
+   "size": 114960,
+   "sha256": "b69bb1aa69b8c76ba4faf8a4cd4fc1297a715ec71674fcad88e1b47dbdb4f2d6"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Victory_Idle.blend",
+   "size": 282066,
+   "sha256": "e6056ec9825dea855331dba5da03e16db1453dc369cd4cc1b0e30ee6fca0409b"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Walk.blend",
+   "size": 117347,
+   "sha256": "2335f821c4b283715f7e78c6eb28526d7987fc0cd44f2852522e8099b3635071"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Walk_Start.blend",
+   "size": 104684,
+   "sha256": "6ec2ea370573c920c38eae1d46caed2838aeaa9a2521bf0a8fb8d3b4d8a76d08"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Actions/Walk_Stop.blend",
+   "size": 108395,
+   "sha256": "6c668bacaf000b5b16db9e1a649f52a52410f8e89714e7b57cd48241978c4970"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Source/WinterCase.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Source/WinterCase.blend",
+   "size": 142463878,
+   "sha256": "b799575a3ae0a9d03f73cf2fa569f81250106191d41be1a3df4f786afc53b7d0"
+  },
+  {
+   "from": "Assets/gptanimation/BeothukSpiritGuardian/Source/WinterLight.blend",
+   "to": "SourceAssets/Animations/Court/BeothukSpiritGuardian/Source/WinterLight.blend",
+   "size": 27518118,
+   "sha256": "0bf16803be1547c7541263edd911ff03f433580a1e03e7a2644999b1b2d20472"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Gentle_Guardian.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Gentle_Guardian.blend",
+   "size": 43149590,
+   "sha256": "8c4b31f0e367014c236258a0f3273b75d68d62b6c393f2d03a4840e53ae0bef4"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Gentle_Guardian.mp4",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Gentle_Guardian.mp4",
+   "size": 4252562,
+   "sha256": "be735355b9361a3560f9f31b234daa4108ff37798c3d7757b7e4b063c8dbebbf"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Guardian_Review.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Guardian_Review.blend",
+   "size": 43528367,
+   "sha256": "4b7a99b001b89c4ec32597215b2ec4fda930020ce79c83dd95c32fe2ee789e63"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Guardian_Staff.png",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Guardian_Staff.png",
+   "size": 587818,
+   "sha256": "4cd9bdced85f5708605f55b9e09ce2f763e732098e0462b9a06bf567c39e51bd"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/README.md",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/README.md",
+   "size": 5262,
+   "sha256": "26daac1c91f22a9c59aeb6b0ec753f1a648c8aa538a3a13bd5a4c4912d19aa4a"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Timing.json",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Timing.json",
+   "size": 6749,
+   "sha256": "f2a86a1aad512b77e2c45b985d9ecb2958066de17cd57bce999c8b491f51e6be"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Ability_Healing.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Ability_Healing.blend",
+   "size": 344291,
+   "sha256": "3c47778f50e9a1678341c1587c128c21fd3d3569d391311c6041bc67b3f48655"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Attack_Basic.blend",
+   "size": 255875,
+   "sha256": "416cb48c470921b47fe928a10f56756ca7827865298f3baf3ab3d2c61877bdcd"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Death.blend",
+   "size": 358157,
+   "sha256": "143eb194457728ce7e345f096e7af19e148e833607926f58473a7613f967f623"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Dodge.blend",
+   "size": 210202,
+   "sha256": "8f1ddef03ea7323422f469ca5063f7b0058b85c64697c0a82033fc1af28b10b6"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Hit_Reaction.blend",
+   "size": 191566,
+   "sha256": "42f3c67f0f674cbd3f8ee1c37012a5fb78ff20627b78ad95e49b765688022c4e"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Idle.blend",
+   "size": 369220,
+   "sha256": "6cc51ff58b5dbdc8a3208335d5589c94221a21e42748a6d845076b6976c3ad1b"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Idle_Flourish.blend",
+   "size": 390237,
+   "sha256": "ac8b37d0e0999186c1fd31717019371d624549a623fdc3892842c6d17bdcdcfc"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Portrait_Flourish.blend",
+   "size": 291149,
+   "sha256": "486959a4a6b89f6ee75014d1ed49923be87901759b404aaaaac2b7b6f33abce5"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Portrait_Idle.blend",
+   "size": 363839,
+   "sha256": "275b3b1ae1bedc8d8e3e36b0e9f1b9ab55b5e0c577f87f881fb036f9d35d5c10"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Respawn.blend",
+   "size": 329567,
+   "sha256": "d52a6350a9c4bfb3292ba96ded5e478764d6dc0329013a25f518fbdd4d58627b"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Victory.blend",
+   "size": 335917,
+   "sha256": "823f752b5c0afefbddee21ff717c4bb531b80614f61a4d5e79cc3aa24ea1cf94"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Victory_End.blend",
+   "size": 156165,
+   "sha256": "757b09e81299a60d79746e549277a2cf89c035df126230d9b9da8a0cdb551a35"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Victory_Idle.blend",
+   "size": 304667,
+   "sha256": "686ea6a827161fce4d88dd48166a5eef0eb9b813a1a8a842ca00174a7b698c36"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Walk.blend",
+   "size": 155100,
+   "sha256": "2ab7d4ef192b5a56c1eb774ff2467b13fd421837ea33ae3a6987bbeb62e70600"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Walk_Start.blend",
+   "size": 134653,
+   "sha256": "dadd90fcc1b5452b7dc8242376e93f48945b1c12b01cc06626213567526dd22a"
+  },
+  {
+   "from": "Assets/gptanimation/GentleGuardian/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/GentleGuardian/Actions/Walk_Stop.blend",
+   "size": 147711,
+   "sha256": "87c8889a2849ebdeb70a123ef530c41905d8a91ad4c0bb190effeee6f763e13c"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/GraveboundColossus.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/GraveboundColossus.blend",
+   "size": 33167438,
+   "sha256": "55bb93a99fba3afe48780037b700679ef241bcfd449e1658070f735651b4a0d6"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/GraveboundColossus.mp4",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/GraveboundColossus.mp4",
+   "size": 9390040,
+   "sha256": "2cf9306206758be9f01b82ffc856a7498f7b891c975c20878b000f17af04485e"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Pose_Index.png",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Pose_Index.png",
+   "size": 1210691,
+   "sha256": "b1d719cfffc9a2c870aa0d136c29dafc779809f989cfab89f0399b5b992dbcfb"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/README.md",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/README.md",
+   "size": 5243,
+   "sha256": "661768946e8dab81f1e3af939699c960182848fe727a51af9d434aa7d39e153c"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Review.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Review.blend",
+   "size": 33781584,
+   "sha256": "a4a0e3d0511ae8723308389cf481f394a89b6693f4ae72be2122e680c5bfba90"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Study.png",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Study.png",
+   "size": 373729,
+   "sha256": "aae34d73383104e9ecb484aa5d7cc84f36bec17a53a8805c7861177dc9eeb747"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Timing.json",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Timing.json",
+   "size": 6955,
+   "sha256": "9687f0d00f2d77d197c2bc2a4ed5ad7cecc17c493a85ff7a2b0207855933cc7e"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Ability_SpectralWall.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Ability_SpectralWall.blend",
+   "size": 328759,
+   "sha256": "63069755e62e9522d3a55ea48f42b4d1eea204538e4fbcbc03374600fb3471dd"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Attack_Basic.blend",
+   "size": 362741,
+   "sha256": "b49ef5fb6b4980051969c81629458af10afd8a132c7e9a8f0f8809e484bd17f6"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Death.blend",
+   "size": 343697,
+   "sha256": "5dbcbe40e9a2dae369f6f22ffab1ac9ec2603343ada99a3b6422bbe33cf84e34"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Dodge.blend",
+   "size": 217008,
+   "sha256": "3f4d2e2482904aa83de8f0ad290fa65b5f1051222d95fc11b81026bd8e53e93a"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Hit_Reaction.blend",
+   "size": 171206,
+   "sha256": "8923b035415151755e479f8d61e37b01af461ba792f2770de9349491012280df"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Idle.blend",
+   "size": 427305,
+   "sha256": "4571202f6d297404b548bd0d409fbd84beb36836c8ccd0c9c123f030e92b9a34"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Idle_Flourish.blend",
+   "size": 363056,
+   "sha256": "f27e674c6e8698fa76b19aea71aff77f7447f337184a2634fc092cd04fcfcfe2"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Portrait_Flourish.blend",
+   "size": 273605,
+   "sha256": "4940bbd685a944fff32505e4219a22ef732bba4d0aad47e0ccfb94907ca21710"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Portrait_Idle.blend",
+   "size": 393991,
+   "sha256": "d70e640187f966bcebd6cb272541e45565c41bbbcaa62b9dbf074a62844191d4"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Respawn.blend",
+   "size": 348110,
+   "sha256": "261935613d45b8290a027f6d59b715e20e0e8fc13efc8d14aedeb01fb424d5ae"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Victory.blend",
+   "size": 318963,
+   "sha256": "c51492ef9282b9782b06b84ea167e502d2a26ebbd4a8d4e30964977fcbe689a4"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Victory_End.blend",
+   "size": 177975,
+   "sha256": "cbfa4089390faf494baf1399291a572ce33df73eb1ee200b77ddaa14264f689a"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Victory_Idle.blend",
+   "size": 409156,
+   "sha256": "36ff3b271624257ab2231577af7a204a1adc51ec5c92dfdfa826b4ff9562daf3"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Walk.blend",
+   "size": 191493,
+   "sha256": "58a1a5a9b88892071a272a706c7289bf7187e8a49ed64616d92a7f6d8b62eebe"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Walk_Start.blend",
+   "size": 164603,
+   "sha256": "6d3e4b1e925d899cd2aa4829cd6a8b5f369a733be2be179756e040c528061376"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Actions/Walk_Stop.blend",
+   "size": 175255,
+   "sha256": "bad5c12b126992112c1de76cc5e34e1e9a640ba0a066b40be1b7c876232c26a7"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Backup/Original_Equipment.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Backup/Original_Equipment.blend",
+   "size": 6394721,
+   "sha256": "e4227120e22d6a25d1b792980a825d1e8051506dfb1d6fc15470416c7ec0267b"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Source/Reliquary.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Source/Reliquary.blend",
+   "size": 75559046,
+   "sha256": "d848cdf42ca763d73b1e76bfd90ac879180564dc76284e0d8b486450ba325285"
+  },
+  {
+   "from": "Assets/gptanimation/GraveboundColossus/Source/Sepulchre.blend",
+   "to": "SourceAssets/Animations/Court/GraveboundColossus/Source/Sepulchre.blend",
+   "size": 34069693,
+   "sha256": "029aaa385ca1f52cfa9b210537bc5beed257e51764d745a6468f9466ef7a5a4b"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Nigel.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Nigel.blend",
+   "size": 19221421,
+   "sha256": "66f08b43c409aabffd1dfad19581fd1986ba4109c3a163ea4b70fba682f31e84"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Nigel.mp4",
+   "to": "SourceAssets/Animations/Court/Nigel/Nigel.mp4",
+   "size": 4453903,
+   "sha256": "fdd25cef17ecccee0bd7cae1f690fc40ac7d3debadc519b755dd04087ab08173"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Pose_Index.png",
+   "to": "SourceAssets/Animations/Court/Nigel/Pose_Index.png",
+   "size": 1088062,
+   "sha256": "ec5386648c109023ee503bd60aceae273c2736f5b222e43e4b4f49acff9bbb17"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/README.md",
+   "to": "SourceAssets/Animations/Court/Nigel/README.md",
+   "size": 4174,
+   "sha256": "3c3dc1495be0bdb3592664e9405509a7ed31288ce448a56c8aebde9d3960ffdd"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Review.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Review.blend",
+   "size": 19613118,
+   "sha256": "b429213ccd806ad129272c685108d63dacb7238cd54e94213a0868847f553931"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Study.png",
+   "to": "SourceAssets/Animations/Court/Nigel/Study.png",
+   "size": 345121,
+   "sha256": "d20b9e9553fad4b29789f72ce0ca885650536d99917ddc76e94a922f888b2da9"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Timing.json",
+   "to": "SourceAssets/Animations/Court/Nigel/Timing.json",
+   "size": 5467,
+   "sha256": "cea25afd2f18a398d189434f2d41e93d480c7193b1c9947849182ab2f68d65c2"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Ability_Taunt.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Ability_Taunt.blend",
+   "size": 182195,
+   "sha256": "bf130b66dd90a8884ff09f8b6ec177ba601a37a03274ad05d819e3ff08a3f0f7"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Attack_Basic.blend",
+   "size": 191756,
+   "sha256": "5f084f8384680f845dff13fe3dcb1b77e7b377fa6dea0433dad9386325b1abfa"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Death.blend",
+   "size": 218447,
+   "sha256": "73109b073c1a91bc4eb142729fd7169db3ffad4f30ea7be46af8413cc3b4c8ef"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Dodge.blend",
+   "size": 146322,
+   "sha256": "fcbd6b96102d2168c5f766ed1dc8439e46747779813e698b1649d3de4e7f92b5"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Hit_Reaction.blend",
+   "size": 135962,
+   "sha256": "3391c9940f150b42269babef2a631fe600679dbbe466c568dc5086589db1ad70"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Idle.blend",
+   "size": 249350,
+   "sha256": "e6d9b6119638c17e5354a3b74c4221cdd4fedb0f89ce1e8f38957913a07d35c9"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Idle_Flourish.blend",
+   "size": 224833,
+   "sha256": "7f15c29593a814c3ec7bc5e134ba9dd399921980011282dc9b2046923de9ea7d"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Portrait_Flourish.blend",
+   "size": 176796,
+   "sha256": "42af9ea15d5c4e02ba5f3596b9ea86fb6b1191c1ad8459c285fb64129afcb851"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Portrait_Idle.blend",
+   "size": 218052,
+   "sha256": "56158b7fb2f914bd662cf07abdb9af08575235119af83c2a666e9c7198e7f9eb"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Respawn.blend",
+   "size": 203263,
+   "sha256": "ed2e5f95aacb4c8a75fe0529e2812eb89caec433434164a37c45ad875a109e23"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Victory.blend",
+   "size": 191573,
+   "sha256": "55de36135659159eec8b9defc9c6d0297f2e97ce2b4753144781c7ce507c982e"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Victory_End.blend",
+   "size": 125664,
+   "sha256": "489501f77636f7995c4083d51087b8aece61c0b14671472a215ed61a839d0889"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Victory_Idle.blend",
+   "size": 210027,
+   "sha256": "714e406cd5cc40c4811591c113dbdb58111606a7916ede0bdede8a96c78e43f6"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Walk.blend",
+   "size": 123769,
+   "sha256": "38c3c5065c288aaca5eff84494b0ae336590f5cc9e7986cf60fd30104bd5f5a6"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Walk_Start.blend",
+   "size": 103618,
+   "sha256": "750b7fccb14e88b11e6c9b956c1bab6d2ba987c6f104761b2e3af88926deac68"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Actions/Walk_Stop.blend",
+   "size": 113811,
+   "sha256": "5dcdcff2ef1ffb61640e8ecec87b7c1e3f3ef330a09badc0e4bec2f4a42a3bcb"
+  },
+  {
+   "from": "Assets/gptanimation/Nigel/Source/Grudge.blend",
+   "to": "SourceAssets/Animations/Court/Nigel/Source/Grudge.blend",
+   "size": 57504846,
+   "sha256": "182c4622836f57ff2b70f126ab9a692361854307abac36de4a52e3b8c999a491"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/Assassin_Portrait.blend",
+   "to": "SourceAssets/Animations/Court/Portrait/Assassin_Portrait.blend",
+   "size": 66964491,
+   "sha256": "bfd0438b78b6191da8a32a74a0d313d4cdb5d198e6a158d707509c036db774e8"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/Camera.json",
+   "to": "SourceAssets/Animations/Court/Portrait/Camera.json",
+   "size": 816,
+   "sha256": "2cc6011577bb61b5be60d4a86e7461146516192981395a2c8604ef5028c7170c"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/Portrait_128.mp4",
+   "to": "SourceAssets/Animations/Court/Portrait/Portrait_128.mp4",
+   "size": 178588,
+   "sha256": "cb04410fbdaeca0e8c21b5cf8050ad06820c485fafb0981a6156085334d6f51e"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/Portrait_256.mp4",
+   "to": "SourceAssets/Animations/Court/Portrait/Portrait_256.mp4",
+   "size": 559994,
+   "sha256": "169ba00fb4597108c4d7cdde3ff5991eef6d42ecb536a1ede41653ef4fb5d31d"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/Portrait_512.mp4",
+   "to": "SourceAssets/Animations/Court/Portrait/Portrait_512.mp4",
+   "size": 1482604,
+   "sha256": "636e6ef6624427e35e0c0963d6b8ec21edc4748b9e4c5d5b47a153784aa28def"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/README.md",
+   "to": "SourceAssets/Animations/Court/Portrait/README.md",
+   "size": 1632,
+   "sha256": "0f51a88dd34ba5a02eded6b9063acce462765959efbf89e165b3b15d28c8beca"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/UI_128_197.png",
+   "to": "SourceAssets/Animations/Court/Portrait/UI_128_197.png",
+   "size": 29487,
+   "sha256": "f0230141140cae6aee00d7f30655afc21f16a0eb544c4c188623ee2d4967cb31"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/UI_128_199.png",
+   "to": "SourceAssets/Animations/Court/Portrait/UI_128_199.png",
+   "size": 29717,
+   "sha256": "a3d51416a88d3383da9450171fa884a6a175fa2cee3f92047254700033ed107d"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/UI_128_204.png",
+   "to": "SourceAssets/Animations/Court/Portrait/UI_128_204.png",
+   "size": 29504,
+   "sha256": "7aeab545c633d935ba0b3d47fd0998a3535c665b7f74801386d8f94c665a1e24"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/UI_256_1.png",
+   "to": "SourceAssets/Animations/Court/Portrait/UI_256_1.png",
+   "size": 103277,
+   "sha256": "e69b1e40865f2c31efa4ff62920baa49d4fa3b602138060caa216b07a1706003"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/UI_256_198.png",
+   "to": "SourceAssets/Animations/Court/Portrait/UI_256_198.png",
+   "size": 103709,
+   "sha256": "a867e9bbdb6aae68409dcd70540c4e3d868ebb8bf69d6b32e0cd8cd87938d06c"
+  },
+  {
+   "from": "Assets/gptanimation/Portrait/UI_400_198.png",
+   "to": "SourceAssets/Animations/Court/Portrait/UI_400_198.png",
+   "size": 284482,
+   "sha256": "40decc6805d993d0342bcefd7a981c99c27d47c89f1e4ccd56404d563552289e"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Preview.png",
+   "to": "SourceAssets/Animations/Court/Revision/Preview.png",
+   "size": 301545,
+   "sha256": "1d51faced484213d65807baa0122104393396ec42b7aa9be7864d8697189dabc"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/README.md",
+   "to": "SourceAssets/Animations/Court/Revision/README.md",
+   "size": 1684,
+   "sha256": "11bf32e6747f6f52cd434893015c8143986378ffbb39c35a9d45335edbc50802"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/BeothukSpiritGuardian.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/BeothukSpiritGuardian.blend",
+   "size": 28243785,
+   "sha256": "f469740b3b3c5daaf40b7f4225b2a84e79210c51d82848fb028b4cde476e624a"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/BeothukSpiritGuardian.mp4",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/BeothukSpiritGuardian.mp4",
+   "size": 225796,
+   "sha256": "eb226573d7b13be57990cb02e2ec8787d3a6f57aa73c8cf042caa7705c8354b0"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Pose_Index.png",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Pose_Index.png",
+   "size": 1198661,
+   "sha256": "37855f45c3e12a41a95569e8e6142bcda25274113bc6fe8d94515a79d1534207"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Review.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Review.blend",
+   "size": 28598692,
+   "sha256": "392d1381d52417f0679d4ee23faef6464d886a5fad885eb40509606cf944dfb1"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Study.png",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Study.png",
+   "size": 369401,
+   "sha256": "e4eb02f2f9e7ca14a66ed21619323d25caeb6707efc7ffcbb9230876b41b8578"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Timing.json",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Timing.json",
+   "size": 5951,
+   "sha256": "5ea7bf071af04aec1a4df46ab91424a3363631513ea5e1ec9c228082508c4c6b"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Ability_IceField.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Ability_IceField.blend",
+   "size": 228464,
+   "sha256": "9d4349347b8124dfd90f54c8ca27ad51ea234f09d8322dea8ea92dba487b61e6"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Attack_Basic.blend",
+   "size": 176277,
+   "sha256": "5bbc71fcbc05b25da97603834810b4c5a9666f30aa4ddd49ce6514dd3b9f13df"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Death.blend",
+   "size": 230525,
+   "sha256": "627d6067cd5a528ca2803e4dde4f0c6e3a37f3600dc68c2c86180b97ee5b8a47"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Dodge.blend",
+   "size": 148847,
+   "sha256": "a697789887e84afc477e29d5fcded5cc3d1441701885064cb01f4b15b00fdec4"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Hit_Reaction.blend",
+   "size": 136929,
+   "sha256": "1393732fd4ff42cc3abf0c9318f0c695810b44603c8d7537117f099e694db3aa"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Idle.blend",
+   "size": 288774,
+   "sha256": "d666b3645d3e0f37c3d6f8a930af51c8fb366e947cfdf310df704d06d942b727"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Idle_Flourish.blend",
+   "size": 212069,
+   "sha256": "d7793b25d348bf0029f14ee967ef5e1fab6900412ddece5534f7983ad58a14af"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Portrait_Flourish.blend",
+   "size": 174261,
+   "sha256": "3359770123f4e633448226103173694c9c23961fb3c6700f93aace7afe2c052f"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Portrait_Idle.blend",
+   "size": 278115,
+   "sha256": "f1e1683938f73a5164685780626c60bcc89bc874ca6b501e3810c6ae3aaf6811"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Respawn.blend",
+   "size": 206836,
+   "sha256": "00522984ad4095941f7c0deb8d8b5fc7bc6e291dadecf13aae1397b00856bf9e"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Victory.blend",
+   "size": 166638,
+   "sha256": "259590d02d0eceb14a186d3ae08d0c64d46961ab7ca059714a7e22a3898111af"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Victory_End.blend",
+   "size": 114961,
+   "sha256": "448f07ce8cea3dcc48453cab45f4ce130edd97e8e07dfe02497f7539e6b3524c"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Victory_Idle.blend",
+   "size": 282067,
+   "sha256": "a1a0be1042bfe04abc091370ab1866bc95d518ba3005b74b2e89ff210e137604"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Walk.blend",
+   "size": 117348,
+   "sha256": "5c7eab5709b05659369334509a31dc553a4c7effe0913a479b65c8f9dcbe257a"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Walk_Start.blend",
+   "size": 104684,
+   "sha256": "8215414a41d1ede04d85e6f766bc3967bccee3a808b959d5be6c993e2f3444dc"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/Revision/BeothukSpiritGuardian/Actions/Walk_Stop.blend",
+   "size": 108395,
+   "sha256": "b7ee82e68373d30545396c03365b9d5260625618652106938addb9256d427512"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/GraveboundColossus.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/GraveboundColossus.blend",
+   "size": 33166043,
+   "sha256": "31d1ca1f14a6333f9a44d4ecd2f573bd5980a8d23ef547bce51a3d04500d4063"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/GraveboundColossus.mp4",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/GraveboundColossus.mp4",
+   "size": 407266,
+   "sha256": "71f2baf5b0c13bedcf308b43fd02df04465276a73ccb7e152c740c5e7388ff4c"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Pose_Index.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Pose_Index.png",
+   "size": 1212423,
+   "sha256": "63e852f0320d7818a94ef5fb29ff4cb9e64af519ab429c0ad07bac70de249ad4"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Review.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Review.blend",
+   "size": 33779331,
+   "sha256": "d1a41fc6572e56b84cfaef68eb831442a763ccb45ede3c0103d3246d1a79521d"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Study.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Study.png",
+   "size": 373738,
+   "sha256": "d57b21fabf9155bf010e64c059297478ab4743eeab56b89e0829eef2a25f377d"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Timing.json",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Timing.json",
+   "size": 6955,
+   "sha256": "9687f0d00f2d77d197c2bc2a4ed5ad7cecc17c493a85ff7a2b0207855933cc7e"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Ability_SpectralWall.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Ability_SpectralWall.blend",
+   "size": 328759,
+   "sha256": "96fff4fb9f1b52e8cab60fecff3e03fbaf129beef91c8ca823d5f54e2728c0e8"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Attack_Basic.blend",
+   "size": 363105,
+   "sha256": "c05529b246801d81bd149d74cca23c56f6e8bf72daaa19316768f321b48bc354"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Death.blend",
+   "size": 343697,
+   "sha256": "08f3360b7cff5eee75c1090604cd3632f327477a99f33797f5fba87f815435c5"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Dodge.blend",
+   "size": 217008,
+   "sha256": "243eb7c81a0ff3da24d941161ae7a640d1c56af8b9621c54f6d4a882982f3bbc"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Hit_Reaction.blend",
+   "size": 171207,
+   "sha256": "cfce00a6cf5bd52f709440a1ee07318e9fc01748d9739f1fef8a824073af6d52"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Idle.blend",
+   "size": 425842,
+   "sha256": "46607e3d78e7e30e42ab801f43e8e52f49baf430ee58fd788e58a847e97dded6"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Idle_Flourish.blend",
+   "size": 363056,
+   "sha256": "57cff3f385784ebd59e440fa664ed64f6b6d15e70754593105bb2cb88dfc8c50"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Portrait_Flourish.blend",
+   "size": 273605,
+   "sha256": "bfd5bf72a3ff7d7735983e802b8cb9c81dcdcf42176475898c819901b9a9b34c"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Portrait_Idle.blend",
+   "size": 393990,
+   "sha256": "5836b7978178208d75cb8c9771701598d62281a774516fa8de470c626525edd9"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Respawn.blend",
+   "size": 348108,
+   "sha256": "1949c2fea7b1be4b01cfa3b891b8262705a8756b75ffd3c7c506f6330d2d81f9"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Victory.blend",
+   "size": 318963,
+   "sha256": "90df23df76cf18f81fd6587b72169835dfc4902d179232fc6be4325677516227"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Victory_End.blend",
+   "size": 177975,
+   "sha256": "d4068449e9132f285bbbe985700d888301cbd2016e516810c605e0df919e530f"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Victory_Idle.blend",
+   "size": 409155,
+   "sha256": "d90584c437137a19acc3d294ee2d2c34b1aa0800ec5a4a0c53437618d19832d8"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Walk.blend",
+   "size": 191493,
+   "sha256": "60ab45e79724a38fe25d4309928237d8348146140c6c3c73bd02099a448261e8"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Walk_Start.blend",
+   "size": 164603,
+   "sha256": "b7e0c8ffb2cb5d318d47dd9caaa751198fc663362359cf53cffbfdfe991ed35d"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/Actions/Walk_Stop.blend",
+   "size": 175255,
+   "sha256": "9e6acc586edff34e03816559feee2fcf84fe94665d46caad0dbcf6304cf2d955"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/1.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/1.png",
+   "size": 103916,
+   "sha256": "532ecd3e174994c0bc1bda5eb2d3558d386b91aa7a59d9f1f10d8d4e668b1031"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/31.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/31.png",
+   "size": 106032,
+   "sha256": "69fbea9928bea78144b2eca2520ebd2a5e7377f723b42d40807e606ff50a4673"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/42.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/42.png",
+   "size": 103425,
+   "sha256": "f3081089c588c4b411bf0f8dbbc2ae86e80fb4cfd2d7d7eadc1c804f169245dc"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/49.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/49.png",
+   "size": 105180,
+   "sha256": "d91347888f6e9bdb369e60320ee42fc533e592c11f4184413e4cf58179207789"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/58.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/58.png",
+   "size": 104714,
+   "sha256": "a547f021ea3b1ccd41bc63351d8fdf0f5c37dc6d6f3d0101668ddf9f94c6e744"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/67.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/67.png",
+   "size": 103804,
+   "sha256": "dd7282c19d40a490b4d471439f9dfc8ed0461cf41e82a5d6a0b1192534ca3af8"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/90.png",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/90.png",
+   "size": 104234,
+   "sha256": "c6747395ea32384134a30c9e6c6a864f4ab8e8893bb765861e352cf8556ba854"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/Attack_Basic.blend",
+   "size": 1606751,
+   "sha256": "449a02505db37c3daf7fbe4895c81d053dbbd2561ba303940b2af510a371ae07"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/Attack_Basic.mp4",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/Attack_Basic.mp4",
+   "size": 530565,
+   "sha256": "a884922e09b9136b8e1ea3063178cce211e13e0a130f6610059df6a4cc0da0e6"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack/GraveboundColossus.blend",
+   "to": "SourceAssets/Animations/Court/Revision/GraveboundColossus/ChainAttack/GraveboundColossus.blend",
+   "size": 33095826,
+   "sha256": "e1604f8dbb3e14670bb737bebefbefaf0b2bc89044c00bfb879df619cd5805ca"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Grip.png",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Grip.png",
+   "size": 207044,
+   "sha256": "e1f35bf307c463b0d2a1a8032734d4aee13baf2c8caf364918da4b40874ddd5e"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Nigel.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Nigel.blend",
+   "size": 19274236,
+   "sha256": "5e3bf9bd3cd058a189ceddcb634e796b6614acddae44adc0832177415726be79"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Nigel.mp4",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Nigel.mp4",
+   "size": 4421563,
+   "sha256": "e6119d5a7f767d48664cc2b2dff24ff821a361b73e77d6bcebc3cb2048015842"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Pose_Index.png",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Pose_Index.png",
+   "size": 1084125,
+   "sha256": "8fc524f1330a64e50d9e81422c83186bac0a6eee25754f85d1748f509a3dd2b0"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Review.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Review.blend",
+   "size": 19695834,
+   "sha256": "2d04256f7b84d55e00b35e163bff1122e151e8c4f44c5c07222c5927de9334c2"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Study.png",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Study.png",
+   "size": 345785,
+   "sha256": "803fbcab4c32a3bf5a5f1bc355f006f66688821f03303d1ce346662fc7252fde"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Timing.json",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Timing.json",
+   "size": 5467,
+   "sha256": "cea25afd2f18a398d189434f2d41e93d480c7193b1c9947849182ab2f68d65c2"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Ability_Taunt.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Ability_Taunt.blend",
+   "size": 182406,
+   "sha256": "6f9b34873a9367e047c74f0ca8f924f5951f11fe5ec3fbedd7242f9bd39d976d"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Attack_Basic.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Attack_Basic.blend",
+   "size": 191506,
+   "sha256": "54454481f932b0fa102cf363fe7ee4e94889109f135ca986209940813c48498b"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Death.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Death.blend",
+   "size": 219332,
+   "sha256": "6351a7249595e8db3ce18a24210204e0cacc2c12500eb8f10296756863bfc823"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Dodge.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Dodge.blend",
+   "size": 146651,
+   "sha256": "7409a0734099f54c49489de175b08d70d45a764a0c6689a7076575320f174c08"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Hit_Reaction.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Hit_Reaction.blend",
+   "size": 136147,
+   "sha256": "5aa10ad73360f2a2aa4fb88ec11fe959770a0914e97f72ce25c8cfdcbb73f484"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Idle.blend",
+   "size": 249654,
+   "sha256": "b4e86f9d85a497600bebb4f3418e892f3502a9f032ae27539a6517da0b9b4681"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Idle_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Idle_Flourish.blend",
+   "size": 224843,
+   "sha256": "e33aa8a151d6b8b6a1a4c2b96e771d3a3e7b0a7e9fe5f8762a0d11d5a7d7d5f0"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Portrait_Flourish.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Portrait_Flourish.blend",
+   "size": 176410,
+   "sha256": "86a395db0c154bed79804cf8ac7964aa4b928abd860f29135b0532818b811ff7"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Portrait_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Portrait_Idle.blend",
+   "size": 219243,
+   "sha256": "25479c67fd444ed3aa9ca144fdd74d67fd1e5298e2df92b6670a98395adb7e6c"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Respawn.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Respawn.blend",
+   "size": 203287,
+   "sha256": "e18afe44276ede39749f999d5e378852da709a73e38d3e9b32899cc34dc13ad3"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Victory.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Victory.blend",
+   "size": 192085,
+   "sha256": "2a66331b6ea85366e954af300b69e3be9a36fc744753b39ef26141e10952244a"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Victory_End.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Victory_End.blend",
+   "size": 125820,
+   "sha256": "3d7fd4e0c617085938f1961393c238c3e5e99cea7351043cbd83d38af2f91b0b"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Victory_Idle.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Victory_Idle.blend",
+   "size": 210120,
+   "sha256": "12af9ae6fdd752dcaeb5628f250c0bc98bbd8fc199f128c91962feb2e2fc9282"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Walk.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Walk.blend",
+   "size": 123661,
+   "sha256": "57e0c9942a9466bb3023dfae2a235b32893b8f46ea85f2b9143138b745a4a8c2"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Walk_Start.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Walk_Start.blend",
+   "size": 104450,
+   "sha256": "9d812353c7ce3f56c6ad6cea849a0612745db20c831070a2dce0543c4a7b1df3"
+  },
+  {
+   "from": "Assets/gptanimation/Revision/Nigel/Actions/Walk_Stop.blend",
+   "to": "SourceAssets/Animations/Court/Revision/Nigel/Actions/Walk_Stop.blend",
+   "size": 113424,
+   "sha256": "7ef0837737ac36daf3a1addd9a143755987dddbb88445ea7e0f72bb154d856dc"
+  }
+ ],
+ "removed_empty_dirs": [
+  "Assets/gptanimation/Revision/GraveboundColossus/ChainAttack",
+  "Assets/gptanimation/Revision/BeothukSpiritGuardian/Actions",
+  "Assets/gptanimation/Revision/GraveboundColossus/Actions",
+  "Assets/gptanimation/Revision/BeothukSpiritGuardian",
+  "Assets/gptanimation/BeothukSpiritGuardian/Actions",
+  "Assets/gptanimation/BeothukSpiritGuardian/Source",
+  "Assets/gptanimation/Revision/GraveboundColossus",
+  "Assets/gptanimation/GraveboundColossus/Actions",
+  "Assets/gptanimation/GraveboundColossus/Backup",
+  "Assets/gptanimation/GraveboundColossus/Source",
+  "Assets/gptanimation/GentleGuardian/Actions",
+  "Assets/gptanimation/Revision/Nigel/Actions",
+  "Assets/gptanimation/BeothukSpiritGuardian",
+  "Assets/gptanimation/GraveboundColossus",
+  "Assets/gptanimation/GentleGuardian",
+  "Assets/gptanimation/Revision/Nigel",
+  "Assets/gptanimation/Nigel/Actions",
+  "Assets/gptanimation/Nigel/Source",
+  "Assets/gptanimation/Portrait",
+  "Assets/gptanimation/Revision",
+  "Assets/gptanimation/Actions",
+  "Assets/gptanimation/Nigel",
+  "Assets/gptanimation"
+ ],
+ "rewrites": [
+  {
+   "file": "Tools/BakeCourtActions.py",
+   "changes": [
+    [
+     "Assets/gptanimation",
+     "SourceAssets/Animations/Court",
+     1
+    ]
+   ],
+   "sha256_before": "9f173bbcc5083985633e432314add420b4a4fa47b327c7b89e9885976c14035d",
+   "written_to": "Tools/BakeCourtActions.py",
+   "sha256_after": "283da95a4c3756cb49037fc70e961678b91153119f3bca890425422c8a9fb0bf"
+  },
+  {
+   "file": "Docs/ANIMATION_PIPELINE.md",
+   "changes": [
+    [
+     "Assets/gptanimation",
+     "SourceAssets/Animations/Court",
+     1
+    ]
+   ],
+   "sha256_before": "13fd1f41008691e758fc3688941a5e409d9273f613a84f00e288cf0fd93be697",
+   "written_to": "Docs/ANIMATION_PIPELINE.md",
+   "sha256_after": "408e226b3da458ee0b8615c00acec03cb6533a0379d4469e632ca321693dc020"
+  }
+ ],
+ "originals_dir": "artifacts/asset-migration/B2-source-out-of-assets/originals",
+ "manual_edits": [
+  {
+   "file": "Tools/BakeCourtActions.py",
+   "line": 11,
+   "change": "stage path now uses the repository root (parents[1] of the script) because the source folder moved one level deeper",
+   "original_in": "artifacts/asset-migration/B2-source-out-of-assets/originals"
+  }
+ ],
+ "deferred": [
+  {
+   "path": "Assets/Meshy/Meshy_AI_GrandAetherSpire_*",
+   "reason": "still opened by root scene pawns_battle_field_terrain.tscn; handle with B9 unused analysis"
+  },
+  {
+   "path": "Assets/Levels/Authored/AetherPortalSanctuary/Meshy/Raw*",
+   "reason": "written and read by Tools/*AetherPortalCandidate.py; move with those tools in B5"
+  }
+ ]
+}

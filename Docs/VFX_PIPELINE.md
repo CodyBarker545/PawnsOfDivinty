@@ -14,7 +14,7 @@ What effects exist, the rules every effect must follow, and the plan for gamepla
 
 | Effect | Where | Driven by |
 |---|---|---|
-| Central crystal emission, pulse, charge light, motes, dust | `Scripts/World/WorldEffects.gd`, `Assets/Levels/Environment/OuterKingdom/ImpactCrystal.gdshader` | Central control state (neutral / Blue / Red / disputed) |
+| Central crystal emission, pulse, charge light, motes, dust | `Scripts/World/WorldEffects.gd`, `Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/ImpactCrystal.gdshader` | Central control state (neutral / Blue / Red / disputed) |
 | Forward-court sigils and ward lights | `WorldEffects.gd`, `CourtSigil.gdshader` | Castle ownership; amber pulse when contested |
 | Wind on foliage | Global shader param `world_wind` | `WorldEffects.wind_strength` |
 | Cast rings and motes | `MobaBetaBattlefield.AbilityEffects.cs` | Committed cast and signature clip marker time. Smoke effects use the cloud centre. |

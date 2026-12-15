@@ -109,7 +109,7 @@ Other scenes and scripts:
 
 | Node | Buttons / settings |
 |---|---|
-| `ProceduralWorld` | Seed 18475 (release), cluster 0.78, forest 0.69, rock 0.39, mountain 20.5. **Generate Surrounding World** → writes `Scenes/Battlefields/HollowCourtLandscape.scn`; **Regenerate Selected Region**; **Rebuild Decorative Instances**; **Preview Biome Masks**; **Clear Generated Scenery Only**; Verge Cover Density. Back up the bake first; reload the scene after. |
+| `ProceduralWorld` | Seed 18475 (release), cluster 0.78, forest 0.69, rock 0.39, mountain 20.5. **Generate Surrounding World** → writes `Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn`; **Regenerate Selected Region**; **Rebuild Decorative Instances**; **Preview Biome Masks**; **Clear Generated Scenery Only**; Verge Cover Density. Back up the bake first; reload the scene after. |
 | `WorldLighting` | Key/fill/fog, quality profile; **Reapply Visual Environment Settings**, **Restore Default Visual Settings** |
 | `WorldEffects` | Crystal emission/pulse, particle density, wind, colours |
 
@@ -128,16 +128,36 @@ Run Blender scripts as `& $blender -b --factory-startup --python-exit-code 1 -P 
 | `Scripts/World/AuthorTerrainTiles.py` | Regenerates packed terrain tile PNGs (Pillow, NumPy) |
 | `Build*/Integrate*/Verify*/Audit*Stage30*`, `*Portal*`, `*Forest*`, `*Cliff*`, `*StoneWall*` | One-off environment stage builders and checks for the earlier Cliffside art pass. Historical; rerunning can overwrite later hand refinements. |
 | `Capture*.gd`, `Probe*.gd` | Historical capture/probe scripts |
+| `PackCourtActions.gd`, `BakeCourtActions.py` | Cinematic clips: Blender bake, then pack to `Assets/Characters/<Character>/Animations/Cinematic/` |
 | `Kimodo/repo` | Third-party NVIDIA Kimodo motion-generation research code (Apache 2.0). Not integrated. |
 
+Active tools take character paths from `Pipeline/asset_paths.py` and refuse to write into `SourceAssets/`, outside `Assets/`/`artifacts/`, or over an existing runtime file unless run with `--allow-overwrite`. The 20 historical tools listed under `legacy_tools` in `Pipeline/asset_policy.json` still name pre-migration folders; update one before rerunning it.
+
 The README's `tools/assets/Sync-GodotAssets.ps1` and `tools/validation/validate_repository.py` are **not present** in `Tools/`.
+
+## Asset pipeline (`Pipeline/`)
+
+The asset layout and rules are in `AGENTS.md` (**Asset rules**); commands are in `Pipeline/README.md`. In short:
+
+```powershell
+python Pipeline/validate_assets.py                 # 0 errors required after any asset change
+python Pipeline/build_registry.py                  # refresh Pipeline/asset_registry.json
+python Pipeline/move_assets.py PLAN.json --dry-run # relocate with reference rewrites and a revertible manifest
+python Pipeline/find_unused.py --json out.json     # quarantine candidates with evidence
+powershell -File Pipeline/capture_regression.ps1 -Label <name>; python Pipeline/compare_captures.py <before> <after>
+```
+
+`export_presets.cfg` (Windows Desktop) excludes `SourceAssets/`, `Tools/`, `Pipeline/`, `artifacts/`, tests, source file types and developer config. A full `.exe` export needs the Godot 4.7.2 mono export templates (not installed).
+
+Unused assets removed in the 2026-12-15 migration are in `D:\Quarantine\PawnsOfDivinity\20261215\`; restore with `python Pipeline/quarantine.py --restore D:\Quarantine\PawnsOfDivinity\20261215\RESTORE.json`.
 
 ## Assets and version control
 
 - `.gitignore` excludes `/Assets/**` (keeps small `.tres/.tscn/.gdshader` and RetroTerrain PNGs), `/SourceAssets/`, `/Tools/`, `/artifacts/`, all `*.glb/*.fbx/*.blend`, and `Assets/Levels/**/TerrainData/`.
 - A fresh clone needs the local asset library, Tools and Terrain3D native binaries restored by hand. Keep an external backup of the whole folder.
-- `SourceAssets/`: `characters/`, `CourtEquipment/`, `Animations/`, `Environment/`, `levels/`, `props/`, `Music/` (empty).
-- `Assets/FBX (Unity)/` holds the Quaternius nature kit used by the procedural valley.
+- `SourceAssets/` (Godot-ignored): `characters/`, `CourtEquipment/`, `Animations/`, `Environment/` (including `ThirdParty/` downloads), `levels/`, `props/`, `Music/`.
+- `Assets/`: `Characters/<Character>/{Models,Animations,Textures}`, `Characters/Shared/`, `Weapons/`, `Levels/<Level>/`, `Environment/{Architecture,Props,Rocks,Surfaces,Vegetation}/`, `Shaders/`, `UI/`.
+- The procedural valley uses the Quaternius nature kit glTF files in `Assets/Environment/Vegetation/Quaternius/StylizedNatureMegaKit/glTF/`.
 - Review legacy texture-path casing before any case-sensitive export.
 
 ## Level editing

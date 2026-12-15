@@ -1,0 +1,2230 @@
+{
+ "batch": "B4-characters",
+ "created": "2026-12-15T15:30:09",
+ "plan": {
+  "batch": "B4-characters",
+  "description": "Per-character Models/Animations/Textures folders; legacy MobaBeta models under Models/Legacy; equipment under Assets/Weapons. Files keep names, .import and UIDs.",
+  "moves": [
+   {
+    "from": "Assets/Characters/Generated/N64HoodedAssassin.glb",
+    "to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64HoodedAssassin_Image_0.png",
+    "to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin_Image_0.png"
+   },
+   {
+    "from": "Assets/Animations/Cinematic/N64HoodedAssassin.scn",
+    "to": "Assets/Characters/HoodedAssassin/Animations/Cinematic/N64HoodedAssassin.scn"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/N64HoodedAssassin.tres",
+    "to": "Assets/Characters/HoodedAssassin/Animations/Mixamo/N64HoodedAssassin.tres"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64HoodedAssassinBody.png",
+    "to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinBody.png"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64HoodedAssassinDetail.png",
+    "to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinDetail.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/AssassinTextured.glb",
+    "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png",
+    "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png",
+    "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png",
+    "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/AssassinTextured.tres",
+    "to": "Assets/Characters/HoodedAssassin/Animations/Mixamo/Legacy/AssassinTextured.tres"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/Assassin.tres",
+    "to": "Assets/Characters/HoodedAssassin/Animations/Mixamo/Legacy/Assassin.tres"
+   },
+   {
+    "from": "Assets/CourtEquipment/Vesper.glb",
+    "to": "Assets/Weapons/Vesper.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64GentleGuardian.glb",
+    "to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64GentleGuardian_Image_0.png",
+    "to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian_Image_0.png"
+   },
+   {
+    "from": "Assets/Animations/Cinematic/N64GentleGuardian.scn",
+    "to": "Assets/Characters/GentleGuardian/Animations/Cinematic/N64GentleGuardian.scn"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/N64GentleGuardian.tres",
+    "to": "Assets/Characters/GentleGuardian/Animations/Mixamo/N64GentleGuardian.tres"
+   },
+   {
+    "from": "Assets/Animations/Court/N64GentleGuardian.tres",
+    "to": "Assets/Characters/GentleGuardian/Animations/Court/N64GentleGuardian.tres"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64GentleGuardianBody.png",
+    "to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianBody.png"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64GentleGuardianDetail.png",
+    "to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianDetail.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/GentleGuardian.glb",
+    "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_base_color.png",
+    "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_base_color.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_metallic_roughness.png",
+    "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_metallic_roughness.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_normal.png",
+    "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_normal.png"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/GentleGuardian.tres",
+    "to": "Assets/Characters/GentleGuardian/Animations/Mixamo/Legacy/GentleGuardian.tres"
+   },
+   {
+    "from": "Assets/CourtEquipment/Sunleaf.glb",
+    "to": "Assets/Weapons/Sunleaf.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64Nigel.glb",
+    "to": "Assets/Characters/Nigel/Models/N64Nigel.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64Nigel_Image_0.png",
+    "to": "Assets/Characters/Nigel/Models/N64Nigel_Image_0.png"
+   },
+   {
+    "from": "Assets/Animations/Cinematic/N64Nigel.scn",
+    "to": "Assets/Characters/Nigel/Animations/Cinematic/N64Nigel.scn"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/N64Nigel.tres",
+    "to": "Assets/Characters/Nigel/Animations/Mixamo/N64Nigel.tres"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64NigelBody.png",
+    "to": "Assets/Characters/Nigel/Textures/N64NigelBody.png"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64NigelDetail.png",
+    "to": "Assets/Characters/Nigel/Textures/N64NigelDetail.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Nigel.glb",
+    "to": "Assets/Characters/Nigel/Models/Legacy/Nigel.glb"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Nigel_Nigel_base_color.png",
+    "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_base_color.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Nigel_Nigel_metallic_roughness.png",
+    "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_metallic_roughness.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Nigel_Nigel_normal.png",
+    "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_normal.png"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/Nigel.tres",
+    "to": "Assets/Characters/Nigel/Animations/Mixamo/Legacy/Nigel.tres"
+   },
+   {
+    "from": "Assets/CourtEquipment/Sunder.glb",
+    "to": "Assets/Weapons/Sunder.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64GraveboundColossus.glb",
+    "to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64GraveboundColossus_Image_0.png",
+    "to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus_Image_0.png"
+   },
+   {
+    "from": "Assets/Animations/Cinematic/N64GraveboundColossus.scn",
+    "to": "Assets/Characters/GraveboundColossus/Animations/Cinematic/N64GraveboundColossus.scn"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/N64GraveboundColossus.tres",
+    "to": "Assets/Characters/GraveboundColossus/Animations/Mixamo/N64GraveboundColossus.tres"
+   },
+   {
+    "from": "Assets/Animations/Court/N64GraveboundColossus.tres",
+    "to": "Assets/Characters/GraveboundColossus/Animations/Court/N64GraveboundColossus.tres"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64GraveboundColossusBody.png",
+    "to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusBody.png"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64GraveboundColossusDetail.png",
+    "to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusDetail.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Colossus.glb",
+    "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Colossus_Colossus_base_color.png",
+    "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_base_color.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Colossus_Colossus_metallic_roughness.png",
+    "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_metallic_roughness.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/Colossus_Colossus_normal.png",
+    "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_normal.png"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/Colossus.tres",
+    "to": "Assets/Characters/GraveboundColossus/Animations/Mixamo/Legacy/Colossus.tres"
+   },
+   {
+    "from": "Assets/CourtEquipment/Spire.glb",
+    "to": "Assets/Weapons/Spire.glb"
+   },
+   {
+    "from": "Assets/CourtEquipment/Chancel.glb",
+    "to": "Assets/Weapons/Chancel.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64BeothukSpiritGuardian.glb",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb"
+   },
+   {
+    "from": "Assets/Characters/Generated/N64BeothukSpiritGuardian_Image_0.png",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian_Image_0.png"
+   },
+   {
+    "from": "Assets/Animations/Cinematic/N64BeothukSpiritGuardian.scn",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Cinematic/N64BeothukSpiritGuardian.scn"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/N64BeothukSpiritGuardian.tres",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Mixamo/N64BeothukSpiritGuardian.tres"
+   },
+   {
+    "from": "Assets/Animations/Court/N64BeothukSpiritGuardian.tres",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Court/N64BeothukSpiritGuardian.tres"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianBody.png",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianBody.png"
+   },
+   {
+    "from": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianDetail.png",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianDetail.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/SpiritGuardian.glb",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_base_color.png",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_base_color.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_metallic_roughness.png",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_metallic_roughness.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_normal.png",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_normal.png"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/SpiritGuardian.tres",
+    "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Mixamo/Legacy/SpiritGuardian.tres"
+   },
+   {
+    "from": "Assets/CourtEquipment/Rime.glb",
+    "to": "Assets/Weapons/Rime.glb"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/TimeWeaver.glb",
+    "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_base_color.png",
+    "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_base_color.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_metallic_roughness.png",
+    "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_metallic_roughness.png"
+   },
+   {
+    "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_normal.png",
+    "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_normal.png"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/TimeWeaver.tres",
+    "to": "Assets/Characters/TimeWeaver/Animations/Mixamo/Legacy/TimeWeaver.tres"
+   },
+   {
+    "from": "Assets/CourtEquipment/Ember.glb",
+    "to": "Assets/Weapons/Ember.glb"
+   },
+   {
+    "from": "Assets/Characters/NPC/Goblin.glb",
+    "to": "Assets/Characters/Goblin/Models/Goblin.glb"
+   },
+   {
+    "from": "Assets/Characters/NPC/Goblin_GoblinOchre.png",
+    "to": "Assets/Characters/Goblin/Models/Goblin_GoblinOchre.png"
+   },
+   {
+    "from": "Assets/Animations/Cinematic/Goblin.scn",
+    "to": "Assets/Characters/Goblin/Animations/Cinematic/Goblin.scn"
+   },
+   {
+    "from": "Assets/Animations/Mixamo/manifest.json",
+    "to": "Assets/Characters/Shared/Animations/MixamoBakeManifest.json"
+   }
+  ],
+  "rewrite_plain_paths_in": [
+   "Docs/ANIMATION_PIPELINE.md",
+   "Docs/CHARACTER_ROSTER.md",
+   "Docs/ART_DIRECTION.md",
+   "Docs/PROJECT_STATUS.md"
+  ]
+ },
+ "moves": [
+  {
+   "from": "Assets/Characters/Generated/N64HoodedAssassin.glb",
+   "to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+   "size": 4960372,
+   "sha256": "ace16f075fa86fd42f13b2e010f8eaed0414eecc979455afd6c3ed5dfc6af2ee"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64HoodedAssassin.glb.import",
+   "to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb.import",
+   "size": 1194,
+   "sha256": "b9cd4ecece6db026af24dc9556afe98311a675533beccdf000715573874b137c"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64HoodedAssassin_Image_0.png",
+   "to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin_Image_0.png",
+   "size": 3861736,
+   "sha256": "9fee34aa033164e8ca5cda920d57f9a5c3dffc2d4187bc4d33c3ec6f7906e994"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64HoodedAssassin_Image_0.png.import",
+   "to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin_Image_0.png.import",
+   "size": 1121,
+   "sha256": "08d8d4223d1046bd3759e88e39148f4a50b0fb7a8ec6e2a38d69f2c17cc58aa8"
+  },
+  {
+   "from": "Assets/Animations/Cinematic/N64HoodedAssassin.scn",
+   "to": "Assets/Characters/HoodedAssassin/Animations/Cinematic/N64HoodedAssassin.scn",
+   "size": 12576047,
+   "sha256": "5237cbc6a08aad360fbd151ae448d3a8ef9877bad7c0a6cb2e9ae414eae9a021"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/N64HoodedAssassin.tres",
+   "to": "Assets/Characters/HoodedAssassin/Animations/Mixamo/N64HoodedAssassin.tres",
+   "size": 2017888,
+   "sha256": "455438279c5365aeaf33c2fd4037371a98210f8b52bd4602470e081e1a1862ef"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64HoodedAssassinBody.png",
+   "to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinBody.png",
+   "size": 377705,
+   "sha256": "eb317a584e928a0f52afd47d18fdf748cc57a5491b120c3b0b724a91a550ed1d"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64HoodedAssassinBody.png.import",
+   "to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinBody.png.import",
+   "size": 999,
+   "sha256": "03a2c170f0db11471be8fcfba0568a7c0604bf73a8b025187497a19184089d48"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64HoodedAssassinDetail.png",
+   "to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinDetail.png",
+   "size": 437989,
+   "sha256": "383b26623a0a8a4434c593a0b139d60c4189daa610e3255705ca2d06ec3eb52f"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64HoodedAssassinDetail.png.import",
+   "to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinDetail.png.import",
+   "size": 1005,
+   "sha256": "3f2c8d76114a8263571438b9df3f6191b8ebdf7387803b7f610c91c384b8b4e3"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured.glb",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb",
+   "size": 56869136,
+   "sha256": "bc7a21ff614a6d2b8bd474592c065f03c3c3dc5002067ec7b11a33ac9c818c39"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured.glb.import",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb.import",
+   "size": 1190,
+   "sha256": "63515cf687405cb3fa9f1d3b6840ed3cd120e9ee5497d6a3c5a315cb2cf0e76b"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png",
+   "size": 21183123,
+   "sha256": "ac975c125ab0525da05d906349350308311977448282d53bbcc5a80ea9593931"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png.import",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png.import",
+   "size": 1288,
+   "sha256": "aab6e97b29861caccf346bc6843cd8ab8a271522f4710010e8da5b2028bcd77b"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png",
+   "size": 10833285,
+   "sha256": "9c8928a4fea8d9390652285b9716bfbac7c94338812412fe69aeb75c23633705"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png.import",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png.import",
+   "size": 1541,
+   "sha256": "79383a0b55a200daf651f213d05b0d520a2bd59c422bfc46b87bc506923b3624"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png",
+   "size": 23599201,
+   "sha256": "60753acf5d89dc0ab2d9ab393a2092d06046f8ca32fa73cfd8a1f2b25748dec6"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png.import",
+   "to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png.import",
+   "size": 1435,
+   "sha256": "7fe39d0177526e9b9562145c2d8af4678ced5700cd9a104cfd73c687b44d2fd7"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/AssassinTextured.tres",
+   "to": "Assets/Characters/HoodedAssassin/Animations/Mixamo/Legacy/AssassinTextured.tres",
+   "size": 748966,
+   "sha256": "7f31cafca9546cb460ac808b25b897e6bb565cecc174a384bf4f2d8cf4798284"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/Assassin.tres",
+   "to": "Assets/Characters/HoodedAssassin/Animations/Mixamo/Legacy/Assassin.tres",
+   "size": 748326,
+   "sha256": "bbf47d4bf02ee636f53fcc184306c5841b44cf624437475c58433dc80326be5d"
+  },
+  {
+   "from": "Assets/CourtEquipment/Vesper.glb",
+   "to": "Assets/Weapons/Vesper.glb",
+   "size": 111528,
+   "sha256": "43b075a80592ab3b90f686af3442e502940a5ef94047d242f80739c8f11fa0b4"
+  },
+  {
+   "from": "Assets/CourtEquipment/Vesper.glb.import",
+   "to": "Assets/Weapons/Vesper.glb.import",
+   "size": 1155,
+   "sha256": "5daf71abfa277d6e86df64baa21548a9dd8d197c830645c8597e7dc2e30b74a5"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GentleGuardian.glb",
+   "to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+   "size": 4825056,
+   "sha256": "1a2e6da180bf4372c9afe3d86e873d2c8a3b393abafa227812afd813a8c80044"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GentleGuardian.glb.import",
+   "to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb.import",
+   "size": 1193,
+   "sha256": "acc2df511ad64388c87f6360b1af053f3f16eff88b11a30f4ab42a168c73300a"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GentleGuardian_Image_0.png",
+   "to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian_Image_0.png",
+   "size": 3464692,
+   "sha256": "51f75af8fc11e0651b69b38c4166d8340dc0a7fd0b1fe9de3c3ffd2a2361cd24"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GentleGuardian_Image_0.png.import",
+   "to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian_Image_0.png.import",
+   "size": 1121,
+   "sha256": "50f76cbd169d955eb3c838b6aa2789e4b1ef285d041e8c580f3d9919ac4ad32e"
+  },
+  {
+   "from": "Assets/Animations/Cinematic/N64GentleGuardian.scn",
+   "to": "Assets/Characters/GentleGuardian/Animations/Cinematic/N64GentleGuardian.scn",
+   "size": 20698362,
+   "sha256": "334736dc58d9a1c5457f4cd2f7bbb0a77a5c0f8d3547127d62a147a9a4017698"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/N64GentleGuardian.tres",
+   "to": "Assets/Characters/GentleGuardian/Animations/Mixamo/N64GentleGuardian.tres",
+   "size": 2017643,
+   "sha256": "cd6040d411d6588f6bb85a9ad2a03d250c3f5d1515d21b91a0d642380d1705b8"
+  },
+  {
+   "from": "Assets/Animations/Court/N64GentleGuardian.tres",
+   "to": "Assets/Characters/GentleGuardian/Animations/Court/N64GentleGuardian.tres",
+   "size": 29664,
+   "sha256": "89f3ca0bccc09688dba4f1d8b0b540c87abe6c7e42e430ff20977f97f802afaa"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GentleGuardianBody.png",
+   "to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianBody.png",
+   "size": 349021,
+   "sha256": "e11485a2ee25033115a1223f61f0ffcd0a2c01b04020e28a991ebca4b17dabbd"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GentleGuardianBody.png.import",
+   "to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianBody.png.import",
+   "size": 999,
+   "sha256": "fbc49d7e9b267d22a475579a3e881b02577d792331f6535a4f7d9f356386404b"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GentleGuardianDetail.png",
+   "to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianDetail.png",
+   "size": 119179,
+   "sha256": "b6d883d1c692f5ac274bf133c5a48e11a1d8e00864fbff355387b2c4eb05c1a7"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GentleGuardianDetail.png.import",
+   "to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianDetail.png.import",
+   "size": 1004,
+   "sha256": "7a665d7ef90c5a1c845b5e72b86811bb523a02ad736672413b55f0ca48223eed"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian.glb",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb",
+   "size": 25932348,
+   "sha256": "247da64ab1b484eff70509b98690d9b6491aee6199e387e06d649cfc43d0c012"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian.glb.import",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb.import",
+   "size": 1184,
+   "sha256": "e79fb2181d8e7bfbede94f7282b3d50f34134ba1dd6ffc3bbfa818a8abfeb608"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_base_color.png",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_base_color.png",
+   "size": 5126441,
+   "sha256": "3248f7c45cb0fb2fbf00d74b8258abf31a8099cf5d7e4358f5dfc8ede43eb21b"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_base_color.png.import",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_base_color.png.import",
+   "size": 1166,
+   "sha256": "638785334c5b3bc5cbdf84406e841ec7a72b716340ca629214bd780ae941d16e"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_metallic_roughness.png",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_metallic_roughness.png",
+   "size": 1847855,
+   "sha256": "e7d9db4a1fc4b2c6e5b0d81141dbc5252800b7dfbdcedce8fc8cc67b45b984b1"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_metallic_roughness.png.import",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_metallic_roughness.png.import",
+   "size": 1190,
+   "sha256": "a8de7c70ab00f966f9e48b2541d344e6a130f8aa035e2973e54c22f47c98f948"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_normal.png",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_normal.png",
+   "size": 4585609,
+   "sha256": "c61fb206d4b196313ec3c79112299bcf1701376336e820dc1c16e9a9d25f5a34"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_normal.png.import",
+   "to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_normal.png.import",
+   "size": 1226,
+   "sha256": "6facf9f3a1135c428e862e9af7b7d6c313c03dcc247a1574b9f21690a7031ccf"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/GentleGuardian.tres",
+   "to": "Assets/Characters/GentleGuardian/Animations/Mixamo/Legacy/GentleGuardian.tres",
+   "size": 749225,
+   "sha256": "80de04449d1af617c21d7e4f00d46416b3a09f05684b8c5eb0c918ba2f1abf21"
+  },
+  {
+   "from": "Assets/CourtEquipment/Sunleaf.glb",
+   "to": "Assets/Weapons/Sunleaf.glb",
+   "size": 313468,
+   "sha256": "cd0ff3b51b5d112ff88874c303c1f12893672b0978f94502a9c51cd264cb94cd"
+  },
+  {
+   "from": "Assets/CourtEquipment/Sunleaf.glb.import",
+   "to": "Assets/Weapons/Sunleaf.glb.import",
+   "size": 1157,
+   "sha256": "eed202e8d40457e45690f68212ebc9b4f493783c81f06afcaa0caa1a2497529a"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64Nigel.glb",
+   "to": "Assets/Characters/Nigel/Models/N64Nigel.glb",
+   "size": 4791456,
+   "sha256": "fb986d307833efa1a8c08002ac5babef67a6e874c1ce3cb46457666ebce5cec3"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64Nigel.glb.import",
+   "to": "Assets/Characters/Nigel/Models/N64Nigel.glb.import",
+   "size": 1166,
+   "sha256": "7fd2d88b93d17318be8e20967037c8634379a81fe3a0e33cb5edabd21d4026d1"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64Nigel_Image_0.png",
+   "to": "Assets/Characters/Nigel/Models/N64Nigel_Image_0.png",
+   "size": 3780048,
+   "sha256": "e89cb8058211cffc487c52446d954c4585f4d240cbf98ba2df8aad20750f5998"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64Nigel_Image_0.png.import",
+   "to": "Assets/Characters/Nigel/Models/N64Nigel_Image_0.png.import",
+   "size": 1094,
+   "sha256": "0e0f6a2a5769de18a5992d3ecd3025f4e19b1a536547bec94e2e4043f361d5b4"
+  },
+  {
+   "from": "Assets/Animations/Cinematic/N64Nigel.scn",
+   "to": "Assets/Characters/Nigel/Animations/Cinematic/N64Nigel.scn",
+   "size": 12694633,
+   "sha256": "3eb74493b16e72a273eaf51c3265dbfda3fab97156ca606502bc010a415ed67b"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/N64Nigel.tres",
+   "to": "Assets/Characters/Nigel/Animations/Mixamo/N64Nigel.tres",
+   "size": 742795,
+   "sha256": "2edf7acabbaa01440bd08329eec89c1dbbe6f77a19584e6bfc67ddf7d01b844f"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64NigelBody.png",
+   "to": "Assets/Characters/Nigel/Textures/N64NigelBody.png",
+   "size": 322560,
+   "sha256": "7df7816af83cb5d223d7c270f02986504ac361494761c82c8e8cd0520ea660f9"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64NigelBody.png.import",
+   "to": "Assets/Characters/Nigel/Textures/N64NigelBody.png.import",
+   "size": 971,
+   "sha256": "c1c713d6fe67bf2780aa5acd2ab4d5cb9236ace3d8ea6ff9f01fd942ca92b231"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64NigelDetail.png",
+   "to": "Assets/Characters/Nigel/Textures/N64NigelDetail.png",
+   "size": 227044,
+   "sha256": "478f14afee95426471377daf38e59fb810db4dd69fdc14bf20effe9f5d0e532c"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64NigelDetail.png.import",
+   "to": "Assets/Characters/Nigel/Textures/N64NigelDetail.png.import",
+   "size": 978,
+   "sha256": "3e40cdc6c56fff3f935e1c0951469a0e09668f242a9b2ba56cd659a006d3438e"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel.glb",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel.glb",
+   "size": 26231024,
+   "sha256": "51dbacaa3b49bec52935df2acf6ebb2b7785c4dce0e2b4c98d643925833e8b13"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel.glb.import",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel.glb.import",
+   "size": 1156,
+   "sha256": "90dfbafac2fee338a26c28f256a51d6f52aa109784a988afcac89451cb1cb55c"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel_Nigel_base_color.png",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_base_color.png",
+   "size": 5362224,
+   "sha256": "5ba0ec56fb3d4f883b40f7cd2c149b99b93d1f2c59b37a5790cf6bec5c71b2ea"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel_Nigel_base_color.png.import",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_base_color.png.import",
+   "size": 1112,
+   "sha256": "024d8b5ea469d96770a8b4bab3c75e5fd10bdbaa33b47df17361c12e8a651ba9"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel_Nigel_metallic_roughness.png",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_metallic_roughness.png",
+   "size": 1734111,
+   "sha256": "c34009335728c53dd70aca91c662db2cac046edff3764868e354203d63348952"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel_Nigel_metallic_roughness.png.import",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_metallic_roughness.png.import",
+   "size": 1135,
+   "sha256": "64d98cf786a9357341be5bc2781a6673d04484076cb14a8d7e34d28ef585edbc"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel_Nigel_normal.png",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_normal.png",
+   "size": 4514755,
+   "sha256": "a473b7c07eb7d837f76b8134e15e2e6cb92c5543bbe0c9080f12081a38166a84"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Nigel_Nigel_normal.png.import",
+   "to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_normal.png.import",
+   "size": 1155,
+   "sha256": "e7f8f800cf457b3c73f410b45a445c7814a0ea6b94ee9f9e307ecb96aebb06c7"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/Nigel.tres",
+   "to": "Assets/Characters/Nigel/Animations/Mixamo/Legacy/Nigel.tres",
+   "size": 746547,
+   "sha256": "244a65834145e3436b85405beb5500459bba32f3c5bca86e9a5c27fb4a33a99f"
+  },
+  {
+   "from": "Assets/CourtEquipment/Sunder.glb",
+   "to": "Assets/Weapons/Sunder.glb",
+   "size": 310144,
+   "sha256": "dba1a3414a6deb55f83219af4097fb9f5c94319cf4a910d3ccf46cd4c2045658"
+  },
+  {
+   "from": "Assets/CourtEquipment/Sunder.glb.import",
+   "to": "Assets/Weapons/Sunder.glb.import",
+   "size": 1155,
+   "sha256": "4e3a0805935094f142890a6c1dc2255b7efb8047121a0d34a4e8658a29e11e2a"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GraveboundColossus.glb",
+   "to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+   "size": 5293244,
+   "sha256": "fd64334691f065bcffe6ccf4381c4fc7bb1c37f411c1fa5575bbadd3c69085cb"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GraveboundColossus.glb.import",
+   "to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb.import",
+   "size": 1205,
+   "sha256": "bb2eac8cc7315fbc28316427295589c0b5d1fe71ead0fa67e1dfdb3cf0022b30"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GraveboundColossus_Image_0.png",
+   "to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus_Image_0.png",
+   "size": 4184380,
+   "sha256": "630149f5c44b78fa2efec94bae89e293103aba6928e3115670a9a6c52270e16e"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64GraveboundColossus_Image_0.png.import",
+   "to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus_Image_0.png.import",
+   "size": 1134,
+   "sha256": "2ef4ab2eac2afc087523a3e1e19975503681189b2e463dc23a1a0ee32f6f6b97"
+  },
+  {
+   "from": "Assets/Animations/Cinematic/N64GraveboundColossus.scn",
+   "to": "Assets/Characters/GraveboundColossus/Animations/Cinematic/N64GraveboundColossus.scn",
+   "size": 23554837,
+   "sha256": "5ec148e74d46a3d3822e5821a7250171bbffe2696906c41006c1479cbfaf66f5"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/N64GraveboundColossus.tres",
+   "to": "Assets/Characters/GraveboundColossus/Animations/Mixamo/N64GraveboundColossus.tres",
+   "size": 1471538,
+   "sha256": "1e99ffba3d7d79d904a20a4ad11a4fad74b51e079b0175be475a754a85c790ab"
+  },
+  {
+   "from": "Assets/Animations/Court/N64GraveboundColossus.tres",
+   "to": "Assets/Characters/GraveboundColossus/Animations/Court/N64GraveboundColossus.tres",
+   "size": 21795,
+   "sha256": "1a5d638773f38d8ff6fe4ad376e4e448a7393fe64032e012e525ceea5c3526b7"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GraveboundColossusBody.png",
+   "to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusBody.png",
+   "size": 442255,
+   "sha256": "8c8c361a705b75c2eac31040ea3d9682708ddf1e9cceef2e6dadeb86b0f2e6dd"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GraveboundColossusBody.png.import",
+   "to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusBody.png.import",
+   "size": 1011,
+   "sha256": "08e61c49f2c7968d14b5ab1229b343733157380ca5776dde8da1ed4844df717f"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GraveboundColossusDetail.png",
+   "to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusDetail.png",
+   "size": 473089,
+   "sha256": "ce1f2907b051645e059192a23c6e29544493f546d6c0e7b87776934a6510fb2e"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64GraveboundColossusDetail.png.import",
+   "to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusDetail.png.import",
+   "size": 1017,
+   "sha256": "d4042c6b09c6e75bf8c367121e17c1b1fc5064b4a35f60f08c185352af71a2bd"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus.glb",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb",
+   "size": 30041348,
+   "sha256": "c48abef11570d328a546d6baeacbb8813105162abe6f04bc7a62062a2a5496d8"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus.glb.import",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb.import",
+   "size": 1165,
+   "sha256": "f7f681d46e061cdbb712b29cee914f0683094b321d23cf8a7e5d0a2a0c7affd5"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus_Colossus_base_color.png",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_base_color.png",
+   "size": 5703522,
+   "sha256": "380c1eab9c9896d2979ec8da4b76aeb4f9031eedf07d9fb7fac467b82b3fbf3f"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus_Colossus_base_color.png.import",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_base_color.png.import",
+   "size": 1129,
+   "sha256": "5a3361a0b46b42d2ec0fa61b0809a1f6a80a978090c9df9aeb14b56c1c7ca39d"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus_Colossus_metallic_roughness.png",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_metallic_roughness.png",
+   "size": 3249020,
+   "sha256": "01f5c091f51197164cae41a5fbfa87fbd4d31ab265d18f56b29c08223dfe448e"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus_Colossus_metallic_roughness.png.import",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_metallic_roughness.png.import",
+   "size": 1152,
+   "sha256": "c1ce25523c3d106d421bf24f67d29da23dafbc98b845f8329b83bdba7462db31"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus_Colossus_normal.png",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_normal.png",
+   "size": 5522633,
+   "sha256": "7b8d2487cfbb112a0e88c56826ae8cc59d01fa32cbc610add3db88f89677f83d"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/Colossus_Colossus_normal.png.import",
+   "to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_normal.png.import",
+   "size": 1178,
+   "sha256": "558327c8e5cb0b11b745e06d3b4ae0d4004e8b8df06f4fd313745323506f0a2c"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/Colossus.tres",
+   "to": "Assets/Characters/GraveboundColossus/Animations/Mixamo/Legacy/Colossus.tres",
+   "size": 745897,
+   "sha256": "824200a218b73d947af25920b32e44f8b8e6d7ed50d3a3643c304685b5ec18ec"
+  },
+  {
+   "from": "Assets/CourtEquipment/Spire.glb",
+   "to": "Assets/Weapons/Spire.glb",
+   "size": 285932,
+   "sha256": "1d7791eb0310de2d113d6c7ffa65bee967f7cb34fce4a697964f2c40ab29aed1"
+  },
+  {
+   "from": "Assets/CourtEquipment/Spire.glb.import",
+   "to": "Assets/Weapons/Spire.glb.import",
+   "size": 1152,
+   "sha256": "25080f2383514cfc38c2d6f5d409a5c786d8228056f2d76170ffc076f59a084f"
+  },
+  {
+   "from": "Assets/CourtEquipment/Chancel.glb",
+   "to": "Assets/Weapons/Chancel.glb",
+   "size": 311332,
+   "sha256": "538eb061b2c70d456c6b6b2a679fea5fd0764b0340b8363c246a122d4db1b7ed"
+  },
+  {
+   "from": "Assets/CourtEquipment/Chancel.glb.import",
+   "to": "Assets/Weapons/Chancel.glb.import",
+   "size": 1158,
+   "sha256": "a7054efeebb91cfa7bd3483a6040fa6722bd116f5f9993df07b3048f16630854"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64BeothukSpiritGuardian.glb",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+   "size": 4542540,
+   "sha256": "eda64e4f1adf5e8a3aeec2823a4e24aa21d2c2e24a44a0de9c98992082d67f86"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64BeothukSpiritGuardian.glb.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb.import",
+   "size": 1214,
+   "sha256": "fc755fe894c35b20a0fa19db9327b0e1217ce0772d08a021cb1035bc4f926073"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64BeothukSpiritGuardian_Image_0.png",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian_Image_0.png",
+   "size": 3699856,
+   "sha256": "a4d5a1716277938528e620d3875035cba2d732439b0e7aa1356fa2d5cc37b629"
+  },
+  {
+   "from": "Assets/Characters/Generated/N64BeothukSpiritGuardian_Image_0.png.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian_Image_0.png.import",
+   "size": 1143,
+   "sha256": "fa5fce7e6f4dacd1b6d3a5cdb9a727901d59a4d13c3b1bd652aeee286803ab92"
+  },
+  {
+   "from": "Assets/Animations/Cinematic/N64BeothukSpiritGuardian.scn",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Cinematic/N64BeothukSpiritGuardian.scn",
+   "size": 19474224,
+   "sha256": "8ef857453597cd37745be8379d55368a86729f7894170055ca5ed54e68651dc1"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/N64BeothukSpiritGuardian.tres",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Mixamo/N64BeothukSpiritGuardian.tres",
+   "size": 743792,
+   "sha256": "8078b9946b2b38cb0410efded00fb2517ebd7354454d8e266fa917c5d0246ec8"
+  },
+  {
+   "from": "Assets/Animations/Court/N64BeothukSpiritGuardian.tres",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Court/N64BeothukSpiritGuardian.tres",
+   "size": 11089,
+   "sha256": "0ae89e4d8538f24e1221418393b7575a46409ae2ebcc44324a81c90daf1f306d"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianBody.png",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianBody.png",
+   "size": 279952,
+   "sha256": "c75a8747c5e8d65b2c86cb46f474609cc72835c404e73020e7dbf5d0368096b4"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianBody.png.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianBody.png.import",
+   "size": 1020,
+   "sha256": "fa54c3fdf780e4768e0c6d2ff019389c0ac686f81c1d3f0a05afc0d286dca668"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianDetail.png",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianDetail.png",
+   "size": 134250,
+   "sha256": "459b8b0dd70e29188e9b50539257f3f7e89abfe99ada1abb08f0da70c9e87f29"
+  },
+  {
+   "from": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianDetail.png.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianDetail.png.import",
+   "size": 1025,
+   "sha256": "610bcb1f50ed46ddd26a80edc8257315280d5f1241370ca1381ce76219605e04"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian.glb",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb",
+   "size": 26849704,
+   "sha256": "a5b4562cc9e2913701549e426de668dd33c68ca78fd79a444da15c917afb1355"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian.glb.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb.import",
+   "size": 1184,
+   "sha256": "c9a0ab0ca5c3d958e72bc8fa6d6ad77c779cd3e5276c43e8cfd3f9c5e1fae227"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_base_color.png",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_base_color.png",
+   "size": 5583866,
+   "sha256": "d37cab842e7259da839b5ce4b2ea13848659f30d44ee080aa20248bff477f567"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_base_color.png.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_base_color.png.import",
+   "size": 1166,
+   "sha256": "cf5702e15853733c99e2deafe841572b63cb51640307c1442f7fed948933c02b"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_metallic_roughness.png",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_metallic_roughness.png",
+   "size": 1693779,
+   "sha256": "72565ebea4ff80f3499b45edb7a37cec77a3e8b4e91c142abf94c4e9b0eeb375"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_metallic_roughness.png.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_metallic_roughness.png.import",
+   "size": 1189,
+   "sha256": "3c378e76ec3b1f028b3769f897d231a59a9fdd4d0af0ec5ea771f0671700db00"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_normal.png",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_normal.png",
+   "size": 5001654,
+   "sha256": "0b8dc5d5007c5880ee4ccd820d0d037cdfe3eaf68a5acf4f36aa03b0ad6554ac"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_normal.png.import",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_normal.png.import",
+   "size": 1227,
+   "sha256": "dfd565350ef9df4aeb839769c63808c6ff01d67eb695bd854d66100451c26928"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/SpiritGuardian.tres",
+   "to": "Assets/Characters/BeothukSpiritGuardian/Animations/Mixamo/Legacy/SpiritGuardian.tres",
+   "size": 750072,
+   "sha256": "1e8660bab63ae5cc8194553d90f4edd8fc39c35f8208804ca7faf4e1b693dce9"
+  },
+  {
+   "from": "Assets/CourtEquipment/Rime.glb",
+   "to": "Assets/Weapons/Rime.glb",
+   "size": 312264,
+   "sha256": "cd40ab0593899aecad3f1cc2c110fae5aa6192901f1af19cf2f7d18a2052654f"
+  },
+  {
+   "from": "Assets/CourtEquipment/Rime.glb.import",
+   "to": "Assets/Weapons/Rime.glb.import",
+   "size": 1149,
+   "sha256": "0664a1e250e622f96b7c7d6e2c872446787a60b199f352f56de9af4d42eb2056"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver.glb",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb",
+   "size": 22641832,
+   "sha256": "6976b8d2ff59dd180a72f816ccdc03190ce13e2a55f31ef1017fda81e5234f39"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver.glb.import",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb.import",
+   "size": 1172,
+   "sha256": "32f92c3e9bf196eb5221167e49e817cde403929c70093e7bdae92d313fbb24f5"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_base_color.png",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_base_color.png",
+   "size": 4424124,
+   "sha256": "1cb52ad21ebc9c11ae05d000d4ca90f560e89fb22f190c63ad167de403401839"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_base_color.png.import",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_base_color.png.import",
+   "size": 1142,
+   "sha256": "31be0f04a02fc521b1eecfb73736d305056c0a9394140578b9f37ab98782aebb"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_metallic_roughness.png",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_metallic_roughness.png",
+   "size": 1544390,
+   "sha256": "1b1a116491cfc138c48682dc7daffb17d20eba14b76027f73aeab1cd7603a6a6"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_metallic_roughness.png.import",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_metallic_roughness.png.import",
+   "size": 1166,
+   "sha256": "209306d428d9fcaa9fb215cb3e102f5bead40b0e4f6206f830ee172686f9c747"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_normal.png",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_normal.png",
+   "size": 3673592,
+   "sha256": "c84b17c2796d9c10921ab91cc1adb29ee6d0f76fb0d8faefb6c565db4e9ab6f3"
+  },
+  {
+   "from": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_normal.png.import",
+   "to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_normal.png.import",
+   "size": 1194,
+   "sha256": "daa67dd2ea44c4936574620e01b9fac9479c4292077329f07f085aa7d16722f9"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/TimeWeaver.tres",
+   "to": "Assets/Characters/TimeWeaver/Animations/Mixamo/Legacy/TimeWeaver.tres",
+   "size": 747763,
+   "sha256": "5a77cec422c9f36a8b291e9c8e8911ed2318e958597eda04c59f4e0ccbe3b429"
+  },
+  {
+   "from": "Assets/CourtEquipment/Ember.glb",
+   "to": "Assets/Weapons/Ember.glb",
+   "size": 313492,
+   "sha256": "31779d8d39b0ef422ab8cd7161bbb540c1c14c350ae50a84831919526217eb03"
+  },
+  {
+   "from": "Assets/CourtEquipment/Ember.glb.import",
+   "to": "Assets/Weapons/Ember.glb.import",
+   "size": 1152,
+   "sha256": "8b4ea70722ade5a81cc7fd58c5f9c9cf5d9bb113ff632078ea0fdecac2da64d3"
+  },
+  {
+   "from": "Assets/Characters/NPC/Goblin.glb",
+   "to": "Assets/Characters/Goblin/Models/Goblin.glb",
+   "size": 2496728,
+   "sha256": "4fc1fbc7a817f920a1568f6b16bb844339e54e5decf944a1d37d06f3dc26ab47"
+  },
+  {
+   "from": "Assets/Characters/NPC/Goblin.glb.import",
+   "to": "Assets/Characters/Goblin/Models/Goblin.glb.import",
+   "size": 1155,
+   "sha256": "84b50227d0045ca00e421f662e3dcc7c6308e417f3a8f7a9c6d029552bff3b7a"
+  },
+  {
+   "from": "Assets/Characters/NPC/Goblin_GoblinOchre.png",
+   "to": "Assets/Characters/Goblin/Models/Goblin_GoblinOchre.png",
+   "size": 1930147,
+   "sha256": "d4bd42b5f631006cb5b2f4d886f582cc4760278645c731d72f92d961cc8469f1"
+  },
+  {
+   "from": "Assets/Characters/NPC/Goblin_GoblinOchre.png.import",
+   "to": "Assets/Characters/Goblin/Models/Goblin_GoblinOchre.png.import",
+   "size": 1094,
+   "sha256": "9675b71094af0e0f4676236c3034235f103421728d9cdec8f6c1374326188486"
+  },
+  {
+   "from": "Assets/Animations/Cinematic/Goblin.scn",
+   "to": "Assets/Characters/Goblin/Animations/Cinematic/Goblin.scn",
+   "size": 4027411,
+   "sha256": "f556534477db51d277b5b3b3a7c7e1df2f3b4efd40278e0d248af35193f1a77d"
+  },
+  {
+   "from": "Assets/Animations/Mixamo/manifest.json",
+   "to": "Assets/Characters/Shared/Animations/MixamoBakeManifest.json",
+   "size": 1840,
+   "sha256": "e2e33069f0482296db197522ed9970e1e808992322e2eb06e464d4ef81eec3aa"
+  }
+ ],
+ "removed_empty_dirs": [
+  "Assets/Characters/Generated",
+  "Assets/Characters/MobaBeta",
+  "Assets/Characters/NPC",
+  "Assets/Animations/Cinematic",
+  "Assets/Animations/Court",
+  "Assets/Animations/Mixamo",
+  "Assets/Animations",
+  "Assets/CourtEquipment",
+  "Assets/Shaders/Court/Characters"
+ ],
+ "rewrites": [
+  {
+   "file": "Assets/Characters/Generated/N64BeothukSpiritGuardian.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64BeothukSpiritGuardian.glb",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+     1
+    ]
+   ],
+   "sha256_before": "fc755fe894c35b20a0fa19db9327b0e1217ce0772d08a021cb1035bc4f926073",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb.import",
+   "sha256_after": "df653bc753d6a19fbac6c2f4ed8b4f1670657707d37e7f3fcf764d954ed26604"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64BeothukSpiritGuardian_Image_0.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64BeothukSpiritGuardian_Image_0.png",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian_Image_0.png",
+     1
+    ]
+   ],
+   "sha256_before": "fa5fce7e6f4dacd1b6d3a5cdb9a727901d59a4d13c3b1bd652aeee286803ab92",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian_Image_0.png.import",
+   "sha256_after": "8cdd2aeb463f0ac065aa4e345865a8de7385c1d49b9f0fcd74300e961ee6d4fd"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64GentleGuardian.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64GentleGuardian.glb",
+     "res://Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+     1
+    ]
+   ],
+   "sha256_before": "acc2df511ad64388c87f6360b1af053f3f16eff88b11a30f4ab42a168c73300a",
+   "written_to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb.import",
+   "sha256_after": "448cb2692996481496b9ea6b2e2f18a39425cb959cbe33ccef44b18f2f50ec02"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64GentleGuardian_Image_0.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64GentleGuardian_Image_0.png",
+     "res://Assets/Characters/GentleGuardian/Models/N64GentleGuardian_Image_0.png",
+     1
+    ]
+   ],
+   "sha256_before": "50f76cbd169d955eb3c838b6aa2789e4b1ef285d041e8c580f3d9919ac4ad32e",
+   "written_to": "Assets/Characters/GentleGuardian/Models/N64GentleGuardian_Image_0.png.import",
+   "sha256_after": "b2d3101538ae22833f07382c471c4cbfc7fa2eadb6aebf47a5ada39f1be0eb49"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64GraveboundColossus.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64GraveboundColossus.glb",
+     "res://Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+     1
+    ]
+   ],
+   "sha256_before": "bb2eac8cc7315fbc28316427295589c0b5d1fe71ead0fa67e1dfdb3cf0022b30",
+   "written_to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb.import",
+   "sha256_after": "079d3c0ef701164d80aec32555636ff9611ae70a54a188c52ceb91f4bcfaebdf"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64GraveboundColossus_Image_0.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64GraveboundColossus_Image_0.png",
+     "res://Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus_Image_0.png",
+     1
+    ]
+   ],
+   "sha256_before": "2ef4ab2eac2afc087523a3e1e19975503681189b2e463dc23a1a0ee32f6f6b97",
+   "written_to": "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus_Image_0.png.import",
+   "sha256_after": "1b9463679999811daecd272cc724710c621b6357f200bf6444a5bdb50737864f"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64HoodedAssassin.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64HoodedAssassin.glb",
+     "res://Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+     1
+    ]
+   ],
+   "sha256_before": "b9cd4ecece6db026af24dc9556afe98311a675533beccdf000715573874b137c",
+   "written_to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb.import",
+   "sha256_after": "07a841944cc88da34375b809626867d85b385164a5689f89d42b1ae0d94e97f3"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64HoodedAssassin_Image_0.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64HoodedAssassin_Image_0.png",
+     "res://Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin_Image_0.png",
+     1
+    ]
+   ],
+   "sha256_before": "08d8d4223d1046bd3759e88e39148f4a50b0fb7a8ec6e2a38d69f2c17cc58aa8",
+   "written_to": "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin_Image_0.png.import",
+   "sha256_after": "8eec82d2384acb8fb061220166ea76d9cf86e2faf94c2a096850ec95438d8cd5"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64Nigel.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64Nigel.glb",
+     "res://Assets/Characters/Nigel/Models/N64Nigel.glb",
+     1
+    ]
+   ],
+   "sha256_before": "7fd2d88b93d17318be8e20967037c8634379a81fe3a0e33cb5edabd21d4026d1",
+   "written_to": "Assets/Characters/Nigel/Models/N64Nigel.glb.import",
+   "sha256_after": "68b9b9237465ff71187c4c69ecb35a1583ee8fe3cca6336d3de503b8d54ede36"
+  },
+  {
+   "file": "Assets/Characters/Generated/N64Nigel_Image_0.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64Nigel_Image_0.png",
+     "res://Assets/Characters/Nigel/Models/N64Nigel_Image_0.png",
+     1
+    ]
+   ],
+   "sha256_before": "0e0f6a2a5769de18a5992d3ecd3025f4e19b1a536547bec94e2e4043f361d5b4",
+   "written_to": "Assets/Characters/Nigel/Models/N64Nigel_Image_0.png.import",
+   "sha256_after": "253e11ac4a838d28eb6067cc058e0f9b98a127b63034f3bfd41eacb6ce8abd76"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/AssassinTextured.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/AssassinTextured.glb",
+     "res://Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb",
+     1
+    ]
+   ],
+   "sha256_before": "63515cf687405cb3fa9f1d3b6840ed3cd120e9ee5497d6a3c5a315cb2cf0e76b",
+   "written_to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb.import",
+   "sha256_after": "07dadb91c7580e2bcc1e07cb304430c0314e2f2b8b438878ddce7e10f5599a64"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png",
+     "res://Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png",
+     1
+    ]
+   ],
+   "sha256_before": "aab6e97b29861caccf346bc6843cd8ab8a271522f4710010e8da5b2028bcd77b",
+   "written_to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running.png.import",
+   "sha256_after": "aed2eea86a9a2c917f390b4743ead01bb5e98a3e9f10e09cfe67506159271d27"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png",
+     "res://Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png",
+     1
+    ]
+   ],
+   "sha256_before": "79383a0b55a200daf651f213d05b0d520a2bd59c422bfc46b87bc506923b3624",
+   "written_to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_metallic-Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_roughness.png.import",
+   "sha256_after": "c3acd06358914dd0663d7fb4aa70a94d9207f13dd52f33e10320c027360749d1"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png",
+     "res://Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png",
+     2
+    ]
+   ],
+   "sha256_before": "7fe39d0177526e9b9562145c2d8af4678ced5700cd9a104cfd73c687b44d2fd7",
+   "written_to": "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured_Meshy_AI_Masked_Assassin_Rigged_20261115_animated_mixamo_Running_normal.png.import",
+   "sha256_after": "cc77ae8cf79bf40f7d52f92f5d10a58751d5b28b9b216eaa9c9ec39e300e5b5d"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Colossus.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Colossus.glb",
+     "res://Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb",
+     1
+    ]
+   ],
+   "sha256_before": "f7f681d46e061cdbb712b29cee914f0683094b321d23cf8a7e5d0a2a0c7affd5",
+   "written_to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb.import",
+   "sha256_after": "2f525daa8c34a421791e2e7212ce39800b7f1d98ccf0108cf7fb375428dff797"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Colossus_Colossus_base_color.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Colossus_Colossus_base_color.png",
+     "res://Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_base_color.png",
+     1
+    ]
+   ],
+   "sha256_before": "5a3361a0b46b42d2ec0fa61b0809a1f6a80a978090c9df9aeb14b56c1c7ca39d",
+   "written_to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_base_color.png.import",
+   "sha256_after": "1d61eca3a072af4e5dd27f448758b7f41cdbd60e354da97c40958d9a60351176"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Colossus_Colossus_metallic_roughness.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Colossus_Colossus_metallic_roughness.png",
+     "res://Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_metallic_roughness.png",
+     1
+    ]
+   ],
+   "sha256_before": "c1ce25523c3d106d421bf24f67d29da23dafbc98b845f8329b83bdba7462db31",
+   "written_to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_metallic_roughness.png.import",
+   "sha256_after": "06536e9f1b9348f50857e70ab6ce1da7c6374d5f5427010f61b836e3176ce6b4"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Colossus_Colossus_normal.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Colossus_Colossus_normal.png",
+     "res://Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_normal.png",
+     2
+    ]
+   ],
+   "sha256_before": "558327c8e5cb0b11b745e06d3b4ae0d4004e8b8df06f4fd313745323506f0a2c",
+   "written_to": "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus_Colossus_normal.png.import",
+   "sha256_after": "47db0bac563ed56e5bee6e9a2876276a84bd7e8cec9717d75f2eb568bf60b41a"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/GentleGuardian.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/GentleGuardian.glb",
+     "res://Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb",
+     1
+    ]
+   ],
+   "sha256_before": "e79fb2181d8e7bfbede94f7282b3d50f34134ba1dd6ffc3bbfa818a8abfeb608",
+   "written_to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb.import",
+   "sha256_after": "fbd418580046dad9b06bca2f50b3b5ac2c31796bec739cc87fb25c7156fe8dab"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_base_color.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_base_color.png",
+     "res://Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_base_color.png",
+     1
+    ]
+   ],
+   "sha256_before": "638785334c5b3bc5cbdf84406e841ec7a72b716340ca629214bd780ae941d16e",
+   "written_to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_base_color.png.import",
+   "sha256_after": "99d96bed652ca299d7c337b31c5b008532c1358c98df766f409b097e34cef51b"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_metallic_roughness.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_metallic_roughness.png",
+     "res://Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_metallic_roughness.png",
+     1
+    ]
+   ],
+   "sha256_before": "a8de7c70ab00f966f9e48b2541d344e6a130f8aa035e2973e54c22f47c98f948",
+   "written_to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_metallic_roughness.png.import",
+   "sha256_after": "a4666f5daf58eac455855ae7e3cf6d5e3f735ede437f70203acb6b723039f704"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_normal.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/GentleGuardian_GentleGuardian_normal.png",
+     "res://Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_normal.png",
+     2
+    ]
+   ],
+   "sha256_before": "6facf9f3a1135c428e862e9af7b7d6c313c03dcc247a1574b9f21690a7031ccf",
+   "written_to": "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian_GentleGuardian_normal.png.import",
+   "sha256_after": "96e4c95824e78fc5bc73fbd38994d877371d8b96825fc84c9c7d876116886926"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Nigel.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Nigel.glb",
+     "res://Assets/Characters/Nigel/Models/Legacy/Nigel.glb",
+     1
+    ]
+   ],
+   "sha256_before": "90dfbafac2fee338a26c28f256a51d6f52aa109784a988afcac89451cb1cb55c",
+   "written_to": "Assets/Characters/Nigel/Models/Legacy/Nigel.glb.import",
+   "sha256_after": "40afca1fd7fc99d356a82ea044e59dae5b6457daa744c94e72bb65bd1a4cf920"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Nigel_Nigel_base_color.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Nigel_Nigel_base_color.png",
+     "res://Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_base_color.png",
+     1
+    ]
+   ],
+   "sha256_before": "024d8b5ea469d96770a8b4bab3c75e5fd10bdbaa33b47df17361c12e8a651ba9",
+   "written_to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_base_color.png.import",
+   "sha256_after": "c37b4da653f43ab56717c8572dcbdbd54bfcdb29d213f7a3c8a5116b2034961c"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Nigel_Nigel_metallic_roughness.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Nigel_Nigel_metallic_roughness.png",
+     "res://Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_metallic_roughness.png",
+     1
+    ]
+   ],
+   "sha256_before": "64d98cf786a9357341be5bc2781a6673d04484076cb14a8d7e34d28ef585edbc",
+   "written_to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_metallic_roughness.png.import",
+   "sha256_after": "314092938ea1cb8ecdd1b49cbab0318d20afcc564a809b79b2e0ab8d609cbcd9"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/Nigel_Nigel_normal.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/Nigel_Nigel_normal.png",
+     "res://Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_normal.png",
+     2
+    ]
+   ],
+   "sha256_before": "e7f8f800cf457b3c73f410b45a445c7814a0ea6b94ee9f9e307ecb96aebb06c7",
+   "written_to": "Assets/Characters/Nigel/Models/Legacy/Nigel_Nigel_normal.png.import",
+   "sha256_after": "372a2bd27dfe1615b9eeae156d58d1f89c08aa3ba36f590e50ac3682fc2bd879"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/SpiritGuardian.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/SpiritGuardian.glb",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb",
+     1
+    ]
+   ],
+   "sha256_before": "c9a0ab0ca5c3d958e72bc8fa6d6ad77c779cd3e5276c43e8cfd3f9c5e1fae227",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb.import",
+   "sha256_after": "3cb061b565f50923c697fe54f4ced223c7720b1f2f5760659be47fae7bb10b6b"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_base_color.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_base_color.png",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_base_color.png",
+     1
+    ]
+   ],
+   "sha256_before": "cf5702e15853733c99e2deafe841572b63cb51640307c1442f7fed948933c02b",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_base_color.png.import",
+   "sha256_after": "b2d2c86a1bdae2996b873de49754a7870340ae529c440858f58721c29a459741"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_metallic_roughness.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_metallic_roughness.png",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_metallic_roughness.png",
+     1
+    ]
+   ],
+   "sha256_before": "3c378e76ec3b1f028b3769f897d231a59a9fdd4d0af0ec5ea771f0671700db00",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_metallic_roughness.png.import",
+   "sha256_after": "519eb72a54de3146d37c117b76c809d091a5082ec4e54ece9ee818a5ace3d5fa"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_normal.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/SpiritGuardian_SpiritGuardian_normal.png",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_normal.png",
+     2
+    ]
+   ],
+   "sha256_before": "dfd565350ef9df4aeb839769c63808c6ff01d67eb695bd854d66100451c26928",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian_SpiritGuardian_normal.png.import",
+   "sha256_after": "39da87eb8902ff5c29e67fc691904261bf560dc05eb0f79512430b1d25c894a8"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/TimeWeaver.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/TimeWeaver.glb",
+     "res://Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb",
+     1
+    ]
+   ],
+   "sha256_before": "32f92c3e9bf196eb5221167e49e817cde403929c70093e7bdae92d313fbb24f5",
+   "written_to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb.import",
+   "sha256_after": "5948b65c2308164044b374bdcf5efda6451935f09ce3b5a077290afe61eed94e"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_base_color.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_base_color.png",
+     "res://Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_base_color.png",
+     1
+    ]
+   ],
+   "sha256_before": "31be0f04a02fc521b1eecfb73736d305056c0a9394140578b9f37ab98782aebb",
+   "written_to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_base_color.png.import",
+   "sha256_after": "173d73c21f55ce888fadafb5469690063533d9f66044309891e68b958f52d8c0"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_metallic_roughness.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_metallic_roughness.png",
+     "res://Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_metallic_roughness.png",
+     1
+    ]
+   ],
+   "sha256_before": "209306d428d9fcaa9fb215cb3e102f5bead40b0e4f6206f830ee172686f9c747",
+   "written_to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_metallic_roughness.png.import",
+   "sha256_after": "af9bec4c431ff98594b89782571181c598edad4f16d3f129b9ea1bf4455a3b23"
+  },
+  {
+   "file": "Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_normal.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/TimeWeaver_TimeWeaver_normal.png",
+     "res://Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_normal.png",
+     2
+    ]
+   ],
+   "sha256_before": "daa67dd2ea44c4936574620e01b9fac9479c4292077329f07f085aa7d16722f9",
+   "written_to": "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver_TimeWeaver_normal.png.import",
+   "sha256_after": "f6d063b9ee6b92f67438a6c9ff24d4efb3b49e4f26d253413d0486d739e4b3a8"
+  },
+  {
+   "file": "Assets/Characters/NPC/Goblin.glb.import",
+   "changes": [
+    [
+     "res://Assets/Characters/NPC/Goblin.glb",
+     "res://Assets/Characters/Goblin/Models/Goblin.glb",
+     1
+    ]
+   ],
+   "sha256_before": "84b50227d0045ca00e421f662e3dcc7c6308e417f3a8f7a9c6d029552bff3b7a",
+   "written_to": "Assets/Characters/Goblin/Models/Goblin.glb.import",
+   "sha256_after": "2ada7b1ad43df2670d06f2756de3a04fbe575c2e2703dd86eaaf3dbc5098b48b"
+  },
+  {
+   "file": "Assets/Characters/NPC/Goblin_GoblinOchre.png.import",
+   "changes": [
+    [
+     "res://Assets/Characters/NPC/Goblin_GoblinOchre.png",
+     "res://Assets/Characters/Goblin/Models/Goblin_GoblinOchre.png",
+     1
+    ]
+   ],
+   "sha256_before": "9675b71094af0e0f4676236c3034235f103421728d9cdec8f6c1374326188486",
+   "written_to": "Assets/Characters/Goblin/Models/Goblin_GoblinOchre.png.import",
+   "sha256_after": "6a36bd8b6f2fb830641d76b5d7c0a23e0784ca07a0be30f47b8446327e2f98c7"
+  },
+  {
+   "file": "Assets/CourtEquipment/Chancel.glb.import",
+   "changes": [
+    [
+     "res://Assets/CourtEquipment/Chancel.glb",
+     "res://Assets/Weapons/Chancel.glb",
+     1
+    ]
+   ],
+   "sha256_before": "a7054efeebb91cfa7bd3483a6040fa6722bd116f5f9993df07b3048f16630854",
+   "written_to": "Assets/Weapons/Chancel.glb.import",
+   "sha256_after": "ded6c51507fb949a035810eba805cd868d6c727c99a04984fa1ecac9d7caf47e"
+  },
+  {
+   "file": "Assets/CourtEquipment/Ember.glb.import",
+   "changes": [
+    [
+     "res://Assets/CourtEquipment/Ember.glb",
+     "res://Assets/Weapons/Ember.glb",
+     1
+    ]
+   ],
+   "sha256_before": "8b4ea70722ade5a81cc7fd58c5f9c9cf5d9bb113ff632078ea0fdecac2da64d3",
+   "written_to": "Assets/Weapons/Ember.glb.import",
+   "sha256_after": "e978b2628bb96163faf5ddba54b95610fb773e3ac7730a68f9c69c9dc41d070e"
+  },
+  {
+   "file": "Assets/CourtEquipment/Rime.glb.import",
+   "changes": [
+    [
+     "res://Assets/CourtEquipment/Rime.glb",
+     "res://Assets/Weapons/Rime.glb",
+     1
+    ]
+   ],
+   "sha256_before": "0664a1e250e622f96b7c7d6e2c872446787a60b199f352f56de9af4d42eb2056",
+   "written_to": "Assets/Weapons/Rime.glb.import",
+   "sha256_after": "229e3833596873c5dd7b3cd3dae0c784d16f9a5166ca304c771d6adf87418148"
+  },
+  {
+   "file": "Assets/CourtEquipment/Spire.glb.import",
+   "changes": [
+    [
+     "res://Assets/CourtEquipment/Spire.glb",
+     "res://Assets/Weapons/Spire.glb",
+     1
+    ]
+   ],
+   "sha256_before": "25080f2383514cfc38c2d6f5d409a5c786d8228056f2d76170ffc076f59a084f",
+   "written_to": "Assets/Weapons/Spire.glb.import",
+   "sha256_after": "802f50db2b2c8aff13d417958b5abce4cffd05fc06ba85a552586c1195f03a87"
+  },
+  {
+   "file": "Assets/CourtEquipment/Sunder.glb.import",
+   "changes": [
+    [
+     "res://Assets/CourtEquipment/Sunder.glb",
+     "res://Assets/Weapons/Sunder.glb",
+     1
+    ]
+   ],
+   "sha256_before": "4e3a0805935094f142890a6c1dc2255b7efb8047121a0d34a4e8658a29e11e2a",
+   "written_to": "Assets/Weapons/Sunder.glb.import",
+   "sha256_after": "ce27207da9c540f52d3c85855a6c8731e594d14775ad73d7fed9fb8f1237c904"
+  },
+  {
+   "file": "Assets/CourtEquipment/Sunleaf.glb.import",
+   "changes": [
+    [
+     "res://Assets/CourtEquipment/Sunleaf.glb",
+     "res://Assets/Weapons/Sunleaf.glb",
+     1
+    ]
+   ],
+   "sha256_before": "eed202e8d40457e45690f68212ebc9b4f493783c81f06afcaa0caa1a2497529a",
+   "written_to": "Assets/Weapons/Sunleaf.glb.import",
+   "sha256_after": "bf252b0d32ba7ecffaf34b390bdcbf22be420dc64e1e91c1d591914cb71bd404"
+  },
+  {
+   "file": "Assets/CourtEquipment/Vesper.glb.import",
+   "changes": [
+    [
+     "res://Assets/CourtEquipment/Vesper.glb",
+     "res://Assets/Weapons/Vesper.glb",
+     1
+    ]
+   ],
+   "sha256_before": "5daf71abfa277d6e86df64baa21548a9dd8d197c830645c8597e7dc2e30b74a5",
+   "written_to": "Assets/Weapons/Vesper.glb.import",
+   "sha256_after": "7944587ce8846cba1689ba26f599dc58d63ae028e0e290c682dcd476478159c7"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianBody.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianBody.png",
+     "res://Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianBody.png",
+     1
+    ]
+   ],
+   "sha256_before": "fa54c3fdf780e4768e0c6d2ff019389c0ac686f81c1d3f0a05afc0d286dca668",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianBody.png.import",
+   "sha256_after": "c604c4a87502bd961586a25a0bdd8f59082365e6c89055cf6f6da2e2ff875277"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianDetail.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianDetail.png",
+     "res://Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianDetail.png",
+     1
+    ]
+   ],
+   "sha256_before": "610bcb1f50ed46ddd26a80edc8257315280d5f1241370ca1381ce76219605e04",
+   "written_to": "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianDetail.png.import",
+   "sha256_after": "874eebb653eca53fc1434d714f6d9bbb3965ef239015467c007ef8671a23bd7f"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64GentleGuardianBody.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64GentleGuardianBody.png",
+     "res://Assets/Characters/GentleGuardian/Textures/N64GentleGuardianBody.png",
+     1
+    ]
+   ],
+   "sha256_before": "fbc49d7e9b267d22a475579a3e881b02577d792331f6535a4f7d9f356386404b",
+   "written_to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianBody.png.import",
+   "sha256_after": "169201a5e3985333a8fbb0d1f039856062ce60fd94101b44071cc396b380e4d4"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64GentleGuardianDetail.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64GentleGuardianDetail.png",
+     "res://Assets/Characters/GentleGuardian/Textures/N64GentleGuardianDetail.png",
+     1
+    ]
+   ],
+   "sha256_before": "7a665d7ef90c5a1c845b5e72b86811bb523a02ad736672413b55f0ca48223eed",
+   "written_to": "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianDetail.png.import",
+   "sha256_after": "aa79f2f8d64e999f8d9103c50ac3181c3e35e4476cb5458cf20beaffaa7c4e0e"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64GraveboundColossusBody.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64GraveboundColossusBody.png",
+     "res://Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusBody.png",
+     1
+    ]
+   ],
+   "sha256_before": "08e61c49f2c7968d14b5ab1229b343733157380ca5776dde8da1ed4844df717f",
+   "written_to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusBody.png.import",
+   "sha256_after": "b4344049192bd99c6ee9e5ca18b5b40200f4577511a0e71cb2d7cc0357a951a6"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64GraveboundColossusDetail.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64GraveboundColossusDetail.png",
+     "res://Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusDetail.png",
+     1
+    ]
+   ],
+   "sha256_before": "d4042c6b09c6e75bf8c367121e17c1b1fc5064b4a35f60f08c185352af71a2bd",
+   "written_to": "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusDetail.png.import",
+   "sha256_after": "24dca3543026e6cbfb4d5e3a4a9fb4cc9f391775ba318a2242d9f122d1c1ac9c"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64HoodedAssassinBody.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64HoodedAssassinBody.png",
+     "res://Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinBody.png",
+     1
+    ]
+   ],
+   "sha256_before": "03a2c170f0db11471be8fcfba0568a7c0604bf73a8b025187497a19184089d48",
+   "written_to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinBody.png.import",
+   "sha256_after": "e9cbbc214c0ae618aeedeade7056b1fa78c4e4634aa671542c506d3b5bc8531f"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64HoodedAssassinDetail.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64HoodedAssassinDetail.png",
+     "res://Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinDetail.png",
+     1
+    ]
+   ],
+   "sha256_before": "3f2c8d76114a8263571438b9df3f6191b8ebdf7387803b7f610c91c384b8b4e3",
+   "written_to": "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinDetail.png.import",
+   "sha256_after": "0d1779f7e57afbde7c4bf7f83b058528c3b4ac84d5a679927c0bf9c8ce86de11"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64NigelBody.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64NigelBody.png",
+     "res://Assets/Characters/Nigel/Textures/N64NigelBody.png",
+     1
+    ]
+   ],
+   "sha256_before": "c1c713d6fe67bf2780aa5acd2ab4d5cb9236ace3d8ea6ff9f01fd942ca92b231",
+   "written_to": "Assets/Characters/Nigel/Textures/N64NigelBody.png.import",
+   "sha256_after": "f0f6f723e2b4b0337a0decbd1bb24493b0ff2b13d5e9a0e762bd676f58f80779"
+  },
+  {
+   "file": "Assets/Shaders/Court/Characters/N64NigelDetail.png.import",
+   "changes": [
+    [
+     "res://Assets/Shaders/Court/Characters/N64NigelDetail.png",
+     "res://Assets/Characters/Nigel/Textures/N64NigelDetail.png",
+     1
+    ]
+   ],
+   "sha256_before": "3e40cdc6c56fff3f935e1c0951469a0e09668f242a9b2ba56cd659a006d3438e",
+   "written_to": "Assets/Characters/Nigel/Textures/N64NigelDetail.png.import",
+   "sha256_after": "229a3af35a0b6853ae7d7c53b30990f981803191dfd06ae40344af624ac2b5ed"
+  },
+  {
+   "file": "Scenes/CliffsideArenaHollowCourt.tscn",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64BeothukSpiritGuardian.glb",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64GraveboundColossus.glb",
+     "res://Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64HoodedAssassin.glb",
+     "res://Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64GentleGuardian.glb",
+     "res://Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64Nigel.glb",
+     "res://Assets/Characters/Nigel/Models/N64Nigel.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/NPC/Goblin.glb",
+     "res://Assets/Characters/Goblin/Models/Goblin.glb",
+     1
+    ]
+   ],
+   "sha256_before": "c43d34c84b1d03a4cf2e9f9cecaf09c9492fbb200438a3e966833969f9291cac",
+   "written_to": "Scenes/CliffsideArenaHollowCourt.tscn",
+   "sha256_after": "91ace384fd69b203d5bf44c63fe9fd3fe2c88ce740cbba8166734b1cac6db757"
+  },
+  {
+   "file": "Scenes/Battlefields/CliffsideArena/CliffsideArena.tscn",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/AssassinTextured.glb",
+     "res://Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/GentleGuardian.glb",
+     "res://Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/SpiritGuardian.glb",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/TimeWeaver.glb",
+     "res://Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/Colossus.glb",
+     "res://Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/Nigel.glb",
+     "res://Assets/Characters/Nigel/Models/Legacy/Nigel.glb",
+     1
+    ]
+   ],
+   "sha256_before": "1eb1c2e5ba773966334ea5b30375ae8574c77cf7df7690dc0a660b8487e50f91",
+   "written_to": "Scenes/Battlefields/CliffsideArena/CliffsideArena.tscn",
+   "sha256_after": "8b1f03f00c66079ffc569c42335f60afd6f23b3b33eb895c08d2150f540e5cf1"
+  },
+  {
+   "file": "Scenes/Battlefields/MobaBeta/MobaBetaBattlefield.tscn",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/AssassinTextured.glb",
+     "res://Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/GentleGuardian.glb",
+     "res://Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/SpiritGuardian.glb",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/TimeWeaver.glb",
+     "res://Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/Colossus.glb",
+     "res://Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/Nigel.glb",
+     "res://Assets/Characters/Nigel/Models/Legacy/Nigel.glb",
+     1
+    ]
+   ],
+   "sha256_before": "a63c0ffc262300f3d7e5dceb6d345e0a11aaf0cb90f63d47b119d113ccb96e3a",
+   "written_to": "Scenes/Battlefields/MobaBeta/MobaBetaBattlefield.tscn",
+   "sha256_after": "0233e2713f85c3addb591390b378520123ee06d2578e0501bd94ca5fbff3e426"
+  },
+  {
+   "file": "Scenes/Scenes/Battlefields/CliffsideArena/CliffsideArenaHollowCourt.tscn",
+   "changes": [
+    [
+     "res://Assets/Characters/MobaBeta/AssassinTextured.glb",
+     "res://Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/GentleGuardian.glb",
+     "res://Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/SpiritGuardian.glb",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/TimeWeaver.glb",
+     "res://Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/Colossus.glb",
+     "res://Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/MobaBeta/Nigel.glb",
+     "res://Assets/Characters/Nigel/Models/Legacy/Nigel.glb",
+     1
+    ]
+   ],
+   "sha256_before": "5024a53f9f70e43c163221e2e62fd6a33d2c4e1db2157c055aa191db73b341a6",
+   "written_to": "Scenes/Scenes/Battlefields/CliffsideArena/CliffsideArenaHollowCourt.tscn",
+   "sha256_after": "b43a3fd7453b0a8d838e7bdc0c23f8d09efe3c67ae33930c8a104a0263466cf3"
+  },
+  {
+   "file": "Scenes/Tests/CharacterGallery.tscn",
+   "changes": [
+    [
+     "res://Assets/Characters/Generated/N64BeothukSpiritGuardian.glb",
+     "res://Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64GraveboundColossus.glb",
+     "res://Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64HoodedAssassin.glb",
+     "res://Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64GentleGuardian.glb",
+     "res://Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+     1
+    ],
+    [
+     "res://Assets/Characters/Generated/N64Nigel.glb",
+     "res://Assets/Characters/Nigel/Models/N64Nigel.glb",
+     1
+    ]
+   ],
+   "sha256_before": "5ab6153b288015ac18140f0e75afe04032d6fefae84655d2354adf530ea4cf4b",
+   "written_to": "Scenes/Tests/CharacterGallery.tscn",
+   "sha256_after": "b7110ac6066f325395e2c450c6429c970b614de5573c71aa7d2f5236d574c8bd"
+  },
+  {
+   "file": "Docs/PROJECT_STATUS.md",
+   "changes": [
+    [
+     "res://Assets/Animations/Cinematic/Goblin.scn",
+     "res://Assets/Characters/Goblin/Animations/Cinematic/Goblin.scn",
+     1
+    ],
+    [
+     "res://Assets/Characters/NPC/Goblin.glb",
+     "res://Assets/Characters/Goblin/Models/Goblin.glb",
+     1
+    ]
+   ],
+   "sha256_before": "7a8a246c06438e7ba72b5dec4d72e97826412c2c6b73fa90d440d30727c9932d",
+   "written_to": "Docs/PROJECT_STATUS.md",
+   "sha256_after": "dfdb74bd8c3f7a470dfea55d58e5d6f234d385993bd600bb26317d3b304ddecf"
+  },
+  {
+   "file": "Pipeline/asset_sources.json",
+   "changes": [
+    [
+     "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianDetail.png",
+     "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianDetail.png",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64BeothukSpiritGuardianBody.png",
+     "Assets/Characters/BeothukSpiritGuardian/Textures/N64BeothukSpiritGuardianBody.png",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64GraveboundColossusDetail.png",
+     "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusDetail.png",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64GraveboundColossusBody.png",
+     "Assets/Characters/GraveboundColossus/Textures/N64GraveboundColossusBody.png",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64HoodedAssassinDetail.png",
+     "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinDetail.png",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64GentleGuardianDetail.png",
+     "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianDetail.png",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64HoodedAssassinBody.png",
+     "Assets/Characters/HoodedAssassin/Textures/N64HoodedAssassinBody.png",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64GentleGuardianBody.png",
+     "Assets/Characters/GentleGuardian/Textures/N64GentleGuardianBody.png",
+     1
+    ],
+    [
+     "Assets/Characters/Generated/N64BeothukSpiritGuardian.glb",
+     "Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb",
+     3
+    ],
+    [
+     "Assets/Animations/Cinematic/N64BeothukSpiritGuardian.scn",
+     "Assets/Characters/BeothukSpiritGuardian/Animations/Cinematic/N64BeothukSpiritGuardian.scn",
+     1
+    ],
+    [
+     "Assets/Animations/Mixamo/N64BeothukSpiritGuardian.tres",
+     "Assets/Characters/BeothukSpiritGuardian/Animations/Mixamo/N64BeothukSpiritGuardian.tres",
+     1
+    ],
+    [
+     "Assets/Characters/Generated/N64GraveboundColossus.glb",
+     "Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb",
+     3
+    ],
+    [
+     "Assets/Animations/Cinematic/N64GraveboundColossus.scn",
+     "Assets/Characters/GraveboundColossus/Animations/Cinematic/N64GraveboundColossus.scn",
+     1
+    ],
+    [
+     "Assets/Animations/Mixamo/N64GraveboundColossus.tres",
+     "Assets/Characters/GraveboundColossus/Animations/Mixamo/N64GraveboundColossus.tres",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64NigelDetail.png",
+     "Assets/Characters/Nigel/Textures/N64NigelDetail.png",
+     1
+    ],
+    [
+     "Assets/Characters/Generated/N64HoodedAssassin.glb",
+     "Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb",
+     3
+    ],
+    [
+     "Assets/Animations/Cinematic/N64HoodedAssassin.scn",
+     "Assets/Characters/HoodedAssassin/Animations/Cinematic/N64HoodedAssassin.scn",
+     1
+    ],
+    [
+     "Assets/Characters/Generated/N64GentleGuardian.glb",
+     "Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb",
+     3
+    ],
+    [
+     "Assets/Animations/Cinematic/N64GentleGuardian.scn",
+     "Assets/Characters/GentleGuardian/Animations/Cinematic/N64GentleGuardian.scn",
+     1
+    ],
+    [
+     "Assets/Shaders/Court/Characters/N64NigelBody.png",
+     "Assets/Characters/Nigel/Textures/N64NigelBody.png",
+     1
+    ],
+    [
+     "Assets/Animations/Mixamo/N64HoodedAssassin.tres",
+     "Assets/Characters/HoodedAssassin/Animations/Mixamo/N64HoodedAssassin.tres",
+     1
+    ],
+    [
+     "Assets/Characters/MobaBeta/AssassinTextured.glb",
+     "Assets/Characters/HoodedAssassin/Models/Legacy/AssassinTextured.glb",
+     1
+    ],
+    [
+     "Assets/Animations/Mixamo/N64GentleGuardian.tres",
+     "Assets/Characters/GentleGuardian/Animations/Mixamo/N64GentleGuardian.tres",
+     1
+    ],
+    [
+     "Assets/Characters/MobaBeta/GentleGuardian.glb",
+     "Assets/Characters/GentleGuardian/Models/Legacy/GentleGuardian.glb",
+     1
+    ],
+    [
+     "Assets/Characters/MobaBeta/SpiritGuardian.glb",
+     "Assets/Characters/BeothukSpiritGuardian/Models/Legacy/SpiritGuardian.glb",
+     1
+    ],
+    [
+     "Assets/Characters/MobaBeta/TimeWeaver.glb",
+     "Assets/Characters/TimeWeaver/Models/Legacy/TimeWeaver.glb",
+     1
+    ],
+    [
+     "Assets/Characters/Generated/N64Nigel.glb",
+     "Assets/Characters/Nigel/Models/N64Nigel.glb",
+     3
+    ],
+    [
+     "Assets/Animations/Cinematic/N64Nigel.scn",
+     "Assets/Characters/Nigel/Animations/Cinematic/N64Nigel.scn",
+     1
+    ],
+    [
+     "Assets/Characters/MobaBeta/Colossus.glb",
+     "Assets/Characters/GraveboundColossus/Models/Legacy/Colossus.glb",
+     1
+    ],
+    [
+     "Assets/Animations/Mixamo/N64Nigel.tres",
+     "Assets/Characters/Nigel/Animations/Mixamo/N64Nigel.tres",
+     1
+    ],
+    [
+     "Assets/Animations/Cinematic/Goblin.scn",
+     "Assets/Characters/Goblin/Animations/Cinematic/Goblin.scn",
+     1
+    ],
+    [
+     "Assets/Characters/MobaBeta/Nigel.glb",
+     "Assets/Characters/Nigel/Models/Legacy/Nigel.glb",
+     1
+    ],
+    [
+     "Assets/CourtEquipment/Sunleaf.glb",
+     "Assets/Weapons/Sunleaf.glb",
+     1
+    ],
+    [
+     "Assets/CourtEquipment/Chancel.glb",
+     "Assets/Weapons/Chancel.glb",
+     1
+    ],
+    [
+     "Assets/CourtEquipment/Vesper.glb",
+     "Assets/Weapons/Vesper.glb",
+     1
+    ],
+    [
+     "Assets/CourtEquipment/Sunder.glb",
+     "Assets/Weapons/Sunder.glb",
+     1
+    ],
+    [
+     "Assets/Characters/NPC/Goblin.glb",
+     "Assets/Characters/Goblin/Models/Goblin.glb",
+     1
+    ],
+    [
+     "Assets/CourtEquipment/Spire.glb",
+     "Assets/Weapons/Spire.glb",
+     1
+    ],
+    [
+     "Assets/CourtEquipment/Ember.glb",
+     "Assets/Weapons/Ember.glb",
+     1
+    ],
+    [
+     "Assets/CourtEquipment/Rime.glb",
+     "Assets/Weapons/Rime.glb",
+     1
+    ]
+   ],
+   "sha256_before": "308f45dae72661469619341933a21c7a9867951ebe794fb4f5a0185f0ae057eb",
+   "written_to": "Pipeline/asset_sources.json",
+   "sha256_after": "b758139eeb85a03a67914f18d8772df38cc05bace13594ccb1043c022d4b09ed"
+  }
+ ],
+ "originals_dir": "artifacts/asset-migration/B4-characters/originals",
+ "manual_edits": [
+  {
+   "file": "Scripts/Gameplay/Levels/CharacterAssetPaths.cs",
+   "change": "new: single source of character asset paths"
+  },
+  {
+   "file": "Scripts/Gameplay/Levels/CharacterAnimationController.cs",
+   "change": "Cinematic/Mixamo/Court paths via CharacterAssetPaths"
+  },
+  {
+   "file": "Scripts/Gameplay/Levels/StaticTacticalCharacter.cs",
+   "change": "weapon path via CharacterAssetPaths.Weapon"
+  },
+  {
+   "file": "Scripts/Gameplay/Levels/CharacterAnimationVerification.cs",
+   "change": "model path via CharacterAssetPaths.Model"
+  },
+  {
+   "file": "Assets/Shaders/Retro/RetroMaterials.gd",
+   "change": "explicit is_character_model guard (Models/ only, preserving old shading scope); mask_prefix() to Assets/Characters/<Owner>/Textures"
+  },
+  {
+   "file": "Assets/Levels/BattlefieldAuthoring/FieldGuides.gd",
+   "change": "legacy model paths by name (legacy authoring scene)"
+  },
+  {
+   "file": "Tests/PawnsOfDivinity.Tests/Levels/AuthoredLevelValidationTests.cs",
+   "change": "MobaBeta fixtures must use Models/Legacy paths (was MobaBeta/ folder)"
+  }
+ ]
+}

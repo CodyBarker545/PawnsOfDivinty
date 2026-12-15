@@ -1,0 +1,259 @@
+{
+ "batch": "B3-runtime-art-into-assets",
+ "created": "2026-12-15T15:23:56",
+ "plan": {
+  "batch": "B3-runtime-art-into-assets",
+  "description": "HUD theme and Oath Seal frames, and the baked Hollow Court landscape, move under Assets/. UIDs travel in .import files and resource headers.",
+  "moves": [
+   {
+    "from": "Resources/UI/",
+    "to": "Assets/UI/HUD/"
+   },
+   {
+    "from": "Scenes/Battlefields/HollowCourtLandscape.scn",
+    "to": "Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn"
+   }
+  ],
+  "rewrite_plain_paths_in": [
+   "Docs/ART_DIRECTION.md",
+   "Docs/DEVELOPMENT_TOOLS.md"
+  ]
+ },
+ "moves": [
+  {
+   "from": "Resources/UI/MobaTacticalTheme.tres",
+   "to": "Assets/UI/HUD/MobaTacticalTheme.tres",
+   "size": 2251,
+   "sha256": "9c5623abf6af7c13a20f5225fe7026336ac2856299c81626e5065ec4df3b93d9"
+  },
+  {
+   "from": "Resources/UI/OathSeal/battle-forecast.png",
+   "to": "Assets/UI/HUD/OathSeal/battle-forecast.png",
+   "size": 807661,
+   "sha256": "4d98034bcb90fa061f6b5f2c08916246487ca8816f868666bda9f7545ec3f835"
+  },
+  {
+   "from": "Resources/UI/OathSeal/battle-forecast.png.import",
+   "to": "Assets/UI/HUD/OathSeal/battle-forecast.png.import",
+   "size": 970,
+   "sha256": "246a13399a99a4c61436af72c2c703f173bec03518ce06862bfbe713790c6117"
+  },
+  {
+   "from": "Resources/UI/OathSeal/command-bar-wide.png",
+   "to": "Assets/UI/HUD/OathSeal/command-bar-wide.png",
+   "size": 349593,
+   "sha256": "603b2829d250e2464aa220e7aa7e30d97e11792fcb098934a710c86833c49603"
+  },
+  {
+   "from": "Resources/UI/OathSeal/command-bar-wide.png.import",
+   "to": "Assets/UI/HUD/OathSeal/command-bar-wide.png.import",
+   "size": 974,
+   "sha256": "dd9c163eac327b397dee7049995418a4a97a8b4eb02beddd0f7e3568b19d6f2a"
+  },
+  {
+   "from": "Resources/UI/OathSeal/command-bar.png",
+   "to": "Assets/UI/HUD/OathSeal/command-bar.png",
+   "size": 328510,
+   "sha256": "aba346af5c26a1ce7b566af926f091f86511b1ce05838631f369728f603889fc"
+  },
+  {
+   "from": "Resources/UI/OathSeal/command-bar.png.import",
+   "to": "Assets/UI/HUD/OathSeal/command-bar.png.import",
+   "size": 959,
+   "sha256": "d66fe23e3d48f2991a91bdceb5ae6ec28bf50e854bc4ead26a4d199f66c2fefb"
+  },
+  {
+   "from": "Resources/UI/OathSeal/inventory.png",
+   "to": "Assets/UI/HUD/OathSeal/inventory.png",
+   "size": 593126,
+   "sha256": "5917c8ba915a475fc7d99116fea3c3ecdb34ea737e8c1e4647fb999e790b0287"
+  },
+  {
+   "from": "Resources/UI/OathSeal/inventory.png.import",
+   "to": "Assets/UI/HUD/OathSeal/inventory.png.import",
+   "size": 953,
+   "sha256": "b1dc356cc9f5fd1e91ae627d6b9d08454f04a22b06100c6acfb00e4cc89aca58"
+  },
+  {
+   "from": "Resources/UI/OathSeal/unit-panel.png",
+   "to": "Assets/UI/HUD/OathSeal/unit-panel.png",
+   "size": 604125,
+   "sha256": "21d844b9403d1aa3cd3b8e2cc9f7d0d28fa8f2fde64252b8bfe0774e6c0d3f63"
+  },
+  {
+   "from": "Resources/UI/OathSeal/unit-panel.png.import",
+   "to": "Assets/UI/HUD/OathSeal/unit-panel.png.import",
+   "size": 956,
+   "sha256": "475926109ddcf92e5c2168f3cdae7a43a560012de7bbab7163c9c7aee6a91907"
+  },
+  {
+   "from": "Scenes/Battlefields/HollowCourtLandscape.scn",
+   "to": "Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn",
+   "size": 1872330,
+   "sha256": "add2676f53d77360f5930ff794505d9662ade332a9a0931ad3b69baa9af3d19d"
+  }
+ ],
+ "removed_empty_dirs": [
+  "Resources/UI/OathSeal",
+  "Resources/UI"
+ ],
+ "rewrites": [
+  {
+   "file": "Assets/Levels/Environment/OuterKingdom/BakedLandscape.tscn",
+   "changes": [
+    [
+     "res://Scenes/Battlefields/HollowCourtLandscape.scn",
+     "res://Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn",
+     1
+    ]
+   ],
+   "sha256_before": "1c9745bc52372ae1a9d7929ab939731eccb0fbd8fd2fdc498a5b61086a634916",
+   "written_to": "Assets/Levels/Environment/OuterKingdom/BakedLandscape.tscn",
+   "sha256_after": "529e28b87791bf51eec83142896fb70be7b5d522f07cd9f47c66963ad1691aaf"
+  },
+  {
+   "file": "Resources/UI/OathSeal/battle-forecast.png.import",
+   "changes": [
+    [
+     "res://Resources/UI/",
+     "res://Assets/UI/HUD/",
+     1
+    ]
+   ],
+   "sha256_before": "246a13399a99a4c61436af72c2c703f173bec03518ce06862bfbe713790c6117",
+   "written_to": "Assets/UI/HUD/OathSeal/battle-forecast.png.import",
+   "sha256_after": "34baeef63c46b4f25b9c85dda8e17516dac6b340359ddd98699abf4689a452ef"
+  },
+  {
+   "file": "Resources/UI/OathSeal/command-bar-wide.png.import",
+   "changes": [
+    [
+     "res://Resources/UI/",
+     "res://Assets/UI/HUD/",
+     1
+    ]
+   ],
+   "sha256_before": "dd9c163eac327b397dee7049995418a4a97a8b4eb02beddd0f7e3568b19d6f2a",
+   "written_to": "Assets/UI/HUD/OathSeal/command-bar-wide.png.import",
+   "sha256_after": "d42475d8cb962f5297a518f15d81f066cc1ee46d3846ad5fc956f66c458fc7eb"
+  },
+  {
+   "file": "Resources/UI/OathSeal/command-bar.png.import",
+   "changes": [
+    [
+     "res://Resources/UI/",
+     "res://Assets/UI/HUD/",
+     1
+    ]
+   ],
+   "sha256_before": "d66fe23e3d48f2991a91bdceb5ae6ec28bf50e854bc4ead26a4d199f66c2fefb",
+   "written_to": "Assets/UI/HUD/OathSeal/command-bar.png.import",
+   "sha256_after": "3a065bea6bd416b314e7a5346ebd7caa23344aa90ccea434f63b9891aebb447b"
+  },
+  {
+   "file": "Resources/UI/OathSeal/inventory.png.import",
+   "changes": [
+    [
+     "res://Resources/UI/",
+     "res://Assets/UI/HUD/",
+     1
+    ]
+   ],
+   "sha256_before": "b1dc356cc9f5fd1e91ae627d6b9d08454f04a22b06100c6acfb00e4cc89aca58",
+   "written_to": "Assets/UI/HUD/OathSeal/inventory.png.import",
+   "sha256_after": "4afa143333871d4067deca93bf7eecb97f114e9b4aa9227a178b108cf139bf66"
+  },
+  {
+   "file": "Resources/UI/OathSeal/unit-panel.png.import",
+   "changes": [
+    [
+     "res://Resources/UI/",
+     "res://Assets/UI/HUD/",
+     1
+    ]
+   ],
+   "sha256_before": "475926109ddcf92e5c2168f3cdae7a43a560012de7bbab7163c9c7aee6a91907",
+   "written_to": "Assets/UI/HUD/OathSeal/unit-panel.png.import",
+   "sha256_after": "f4334694411c77753556b3ba88a0e611c76f1b725039aea399be0731f404f037"
+  },
+  {
+   "file": "Scripts/Gameplay/Levels/MobaTacticalHud.cs",
+   "changes": [
+    [
+     "res://Resources/UI/",
+     "res://Assets/UI/HUD/",
+     1
+    ]
+   ],
+   "sha256_before": "f249cf0368b7cbeac31eab1858704980f2f935e5bc47812ae75a2dab19905679",
+   "written_to": "Scripts/Gameplay/Levels/MobaTacticalHud.cs",
+   "sha256_after": "3e7f062cabfdf8ca2a5e8fbc63c717ab9b4b17aeacffe0ceb6bf34f24eb07fd0"
+  },
+  {
+   "file": "Scripts/Gameplay/Levels/MobaTacticalHud.OathSeal.cs",
+   "changes": [
+    [
+     "res://Resources/UI/",
+     "res://Assets/UI/HUD/",
+     3
+    ]
+   ],
+   "sha256_before": "87a92ee1a10d32a4c86f97c32d725969d43f107ebf44ffc14e90714ffde7141f",
+   "written_to": "Scripts/Gameplay/Levels/MobaTacticalHud.OathSeal.cs",
+   "sha256_after": "b560bae0e88960f849a91a6671a49aa9424e3d10ae825074b234207f4f924adf"
+  },
+  {
+   "file": "Scripts/World/OuterKingdom.gd",
+   "changes": [
+    [
+     "res://Scenes/Battlefields/HollowCourtLandscape.scn",
+     "res://Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn",
+     1
+    ]
+   ],
+   "sha256_before": "0f57a3607926daa37c70c4aff1e6fa41a10cb9144be0927609a17a1d6b18f5a8",
+   "written_to": "Scripts/World/OuterKingdom.gd",
+   "sha256_after": "93d3d38c5c542ffe7685fbab67dd439ab7275ff0f3a82cf6b26d2e49708a44de"
+  },
+  {
+   "file": "Docs/ART_DIRECTION.md",
+   "changes": [
+    [
+     "Scenes/Battlefields/HollowCourtLandscape.scn",
+     "Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn",
+     1
+    ]
+   ],
+   "sha256_before": "82fa1052fcc19608c44c4c65dafd43c756039cb59a240a088648d343431321ca",
+   "written_to": "Docs/ART_DIRECTION.md",
+   "sha256_after": "58b9406ae13e0c6db872ca6a3b8e6df6cea129eba1310d1fcdea0aefb3dc33aa"
+  },
+  {
+   "file": "Docs/DEVELOPMENT_TOOLS.md",
+   "changes": [
+    [
+     "Scenes/Battlefields/HollowCourtLandscape.scn",
+     "Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn",
+     1
+    ]
+   ],
+   "sha256_before": "090f8154be45f0ba38f2e83956e3437295b813cfe6821280f1743c9aea774060",
+   "written_to": "Docs/DEVELOPMENT_TOOLS.md",
+   "sha256_after": "cabf6f4b179e66c5c48962e01046d6bd95e5f873d0b30c272704f29751006ca9"
+  },
+  {
+   "file": "Pipeline/asset_sources.json",
+   "changes": [
+    [
+     "Scenes/Battlefields/HollowCourtLandscape.scn",
+     "Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn",
+     1
+    ]
+   ],
+   "sha256_before": "68fe7b039ad6b45c1257c6ccd9d46464f3577e3551a12c030911b9c37e2c5234",
+   "written_to": "Pipeline/asset_sources.json",
+   "sha256_after": "308f45dae72661469619341933a21c7a9867951ebe794fb4f5a0185f0ae057eb"
+  }
+ ],
+ "originals_dir": "artifacts/asset-migration/B3-runtime-art-into-assets/originals"
+}

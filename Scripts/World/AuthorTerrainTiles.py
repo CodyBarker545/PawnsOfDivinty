@@ -1,13 +1,17 @@
 """Build seamless hand-palette terrain tiles with Pillow and NumPy."""
 
 from pathlib import Path
+import sys
 
 import numpy as np
 from PIL import Image
 
 
 SIZE = 128
-OUTPUT = Path(__file__).resolve().parents[2] / "Assets/Levels/Environment/RetroTerrain"
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "Pipeline"))
+import asset_paths  # noqa: E402  output guard (no SourceAssets writes; --allow-overwrite to replace)
+OUTPUT = ROOT / "Assets/Levels/CliffsideArenaHollowCourt/Zones/RetroTerrain"
 Y, X = np.indices((SIZE, SIZE))
 
 
@@ -71,7 +75,7 @@ def save(name, tone, height, roughness, dark, light, relief):
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
     packed = np.dstack(((normal * 0.5 + 0.5) * 255, np.clip(roughness, 0, 1) * 255))
     for data, suffix in [(surface, "AlbedoHeight"), (packed, "NormalRoughness")]:
-        Image.fromarray(np.rint(data).astype(np.uint8)).save(OUTPUT / f"{name}{suffix}.png")
+        Image.fromarray(np.rint(data).astype(np.uint8)).save(asset_paths.guard_output(OUTPUT / f"{name}{suffix}.png"))
 
 
 def main():

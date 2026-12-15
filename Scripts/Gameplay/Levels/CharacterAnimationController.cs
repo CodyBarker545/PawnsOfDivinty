@@ -13,7 +13,7 @@ public partial class CharacterAnimationController : Node
     private bool _cinematic;
     public static string PlaybackPath(string original)
     {
-        var path = $"res://Assets/Animations/Cinematic/{System.IO.Path.GetFileNameWithoutExtension(original)}.scn";
+        var path = CharacterAssetPaths.Cinematic(System.IO.Path.GetFileNameWithoutExtension(original));
         return ResourceLoader.Exists(path) ? path : original;
     }
     public event Action<string>? PresentationCue;
@@ -39,12 +39,12 @@ public partial class CharacterAnimationController : Node
             return true;
         }
         var modelName = System.IO.Path.GetFileNameWithoutExtension(model.SceneFilePath);
-        var path = $"res://Assets/Animations/Mixamo/{modelName}.tres";
+        var path = CharacterAssetPaths.MixamoLibrary(modelName);
         if (skeleton is null || !ResourceLoader.Exists(path))
         { GD.PushWarning($"Animation unavailable for {model.SceneFilePath}: skeleton/library missing."); return false; }
         var library = GD.Load<AnimationLibrary>(path);
         if (library is null) { GD.PushWarning($"Animation library could not load: {path}"); return false; }
-        var basic = $"res://Assets/Animations/Court/{modelName}.tres";
+        var basic = CharacterAssetPaths.CourtLibrary(modelName);
         if (ResourceLoader.Exists(basic))
         {
             library = (AnimationLibrary)library.Duplicate();
@@ -85,7 +85,7 @@ public partial class CharacterAnimationController : Node
         skeleton.ProcessMode = ProcessModeEnum.Always;
         _states = new(Enum.GetValues<CharacterAnimationState>().Where(s => _player.HasAnimation(s.ToString())));
         // An authored graph can opt in with one state per clip and explicit cross-fades.
-        var graphPath = $"res://Assets/Animations/Court/{modelName}Tree.tres";
+        var graphPath = CharacterAssetPaths.CourtGraph(modelName);
         if (ResourceLoader.Exists(graphPath) && GD.Load<AnimationNodeStateMachine>(graphPath) is { } graph &&
             library.GetAnimationList().All(name => graph.HasNode(name)))
         {

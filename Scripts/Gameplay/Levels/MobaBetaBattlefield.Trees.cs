@@ -13,7 +13,7 @@ public partial class MobaBetaBattlefield
     private void InitializeTrees()
     {
         if (GetNodeOrNull("UpperForestLane/EvasionGroves") is not { } groves) return;
-        var fade = GD.Load<Shader>("res://Assets/Levels/Environment/UpperForestLane/WoodlandFoliageFade.gdshader");
+        var fade = GD.Load<Shader>("res://Assets/Levels/CliffsideArenaHollowCourt/Zones/UpperForestLane/WoodlandFoliageFade.gdshader");
         foreach (var tree in groves.FindChildren("*Tree_*","MeshInstance3D",true,false).OfType<MeshInstance3D>().Where(t => t.IsVisibleInTree()))
         {
             var bounds = tree.GlobalTransform * tree.GetAabb();

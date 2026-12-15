@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://g5qiflf3aj21"]
 
-[ext_resource type="PackedScene" uid="uid://rrp6okq1fmpi" path="res://Assets/Characters/Generated/N64BeothukSpiritGuardian.glb" id="beothuk_spirit_guardian"]
+[ext_resource type="PackedScene" uid="uid://rrp6okq1fmpi" path="res://Assets/Characters/BeothukSpiritGuardian/Models/N64BeothukSpiritGuardian.glb" id="beothuk_spirit_guardian"]
 [ext_resource type="Script" uid="uid://bw4jsg2mvh7mi" path="res://Scripts/Gameplay/Levels/StaticTacticalCharacter.cs" id="fixture"]
 [ext_resource type="Script" uid="uid://c0dsgpxsagj4p" path="res://Scripts/Gameplay/Levels/CharacterGallery.cs" id="gallery"]
-[ext_resource type="PackedScene" uid="uid://8clknyr8gu8c" path="res://Assets/Characters/Generated/N64GentleGuardian.glb" id="gentle_guardian"]
-[ext_resource type="PackedScene" uid="uid://7ojk3atgad2o" path="res://Assets/Characters/Generated/N64GraveboundColossus.glb" id="gravebound_colossus"]
-[ext_resource type="PackedScene" uid="uid://dyj0va4tg2aso" path="res://Assets/Characters/Generated/N64HoodedAssassin.glb" id="hooded_assassin"]
-[ext_resource type="PackedScene" path="res://Assets/Levels/Environment/OuterKingdom/WorldLighting.tscn" id="lighting"]
-[ext_resource type="PackedScene" uid="uid://wn1cda1n48gg" path="res://Assets/Characters/Generated/N64Nigel.glb" id="nigel"]
+[ext_resource type="PackedScene" uid="uid://8clknyr8gu8c" path="res://Assets/Characters/GentleGuardian/Models/N64GentleGuardian.glb" id="gentle_guardian"]
+[ext_resource type="PackedScene" uid="uid://7ojk3atgad2o" path="res://Assets/Characters/GraveboundColossus/Models/N64GraveboundColossus.glb" id="gravebound_colossus"]
+[ext_resource type="PackedScene" uid="uid://dyj0va4tg2aso" path="res://Assets/Characters/HoodedAssassin/Models/N64HoodedAssassin.glb" id="hooded_assassin"]
+[ext_resource type="PackedScene" path="res://Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/WorldLighting.tscn" id="lighting"]
+[ext_resource type="PackedScene" uid="uid://wn1cda1n48gg" path="res://Assets/Characters/Nigel/Models/N64Nigel.glb" id="nigel"]
 
 [sub_resource type="StandardMaterial3D" id="Stone"]
 albedo_color = Color(0.3, 0.32, 0.36, 1)

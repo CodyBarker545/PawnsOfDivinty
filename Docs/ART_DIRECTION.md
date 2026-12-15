@@ -80,11 +80,11 @@ Treat these as anchors. Make faction rims lighter than fabric. Keep cyan, red, o
 | Units | `Assets/Shaders/Court/CourtStyle.tres` | Use three bands with thresholds 0.13 and 0.67 and transition half-width 0.135. Start with fill 0.60, faction rim 0.035 and unit glint 0.105. |
 | Plate and fabric | `Assets/Shaders/Retro/ModelSurface.gdshaderinc` | Use region weights for diffuse lift and roughness. Treat unknown atlases as fabric. Preserve painted detail through a smooth highlight roll-off. |
 | Silhouette | `Assets/Shaders/Court/Ink.tres` | Leave this legacy pass disconnected. Expanded backfaces cover interior pixels on the two-sided animated meshes. Check any future silhouette effect in motion and at tactical scale. |
-| Stone | `Assets/Levels/HollowCourt/Masonry.gdshader` and `WeatheredSurface.gdshader` | Broad slate blocks, brighter upward edges, restrained granular relief and warm gilding. |
-| Center | `Assets/Levels/HollowCourt/SunkenGround.tres` | Damp slate with a worn double ring, four points and fractures under the crystal. The ring is decorative. Keep the grid authoritative. |
-| Trees and rocks | `Assets/Levels/Environment/UpperForestLane/WoodlandFoliage.gdshader` | Group cutout values, correct back faces, retain wind. Use zero wind on stone. |
-| Surroundings | `Assets/Levels/Environment/OuterKingdom/KingdomSurface.tres` | Use the baked woodland, rock, road and verge masks. Reduce detail on distant rock and cool the ridges before distance fog. |
-| Playable lanes | `Assets/Levels/Environment/RetroTerrain/HollowCourtTerrainAssets.tres` | Keep the painted grass, trail and moss indices. Control normal depth, albedo modulation and macro variation. Keep terrain elevation and collision unchanged. |
+| Stone | `Assets/Levels/CliffsideArenaHollowCourt/Court/Masonry.gdshader` and `WeatheredSurface.gdshader` | Broad slate blocks, brighter upward edges, restrained granular relief and warm gilding. |
+| Center | `Assets/Levels/CliffsideArenaHollowCourt/Court/SunkenGround.tres` | Damp slate with a worn double ring, four points and fractures under the crystal. The ring is decorative. Keep the grid authoritative. |
+| Trees and rocks | `Assets/Levels/CliffsideArenaHollowCourt/Zones/UpperForestLane/WoodlandFoliage.gdshader` | Group cutout values, correct back faces, retain wind. Use zero wind on stone. |
+| Surroundings | `Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/KingdomSurface.tres` | Use the baked woodland, rock, road and verge masks. Reduce detail on distant rock and cool the ridges before distance fog. |
+| Playable lanes | `Assets/Levels/CliffsideArenaHollowCourt/Zones/RetroTerrain/HollowCourtTerrainAssets.tres` | Keep the painted grass, trail and moss indices. Control normal depth, albedo modulation and macro variation. Keep terrain elevation and collision unchanged. |
 | Magic | `WorldEffects` in the main scene | Tune neutral, blue, red, disputed, emission, pulse, float height, wind and particle density. Use the existing small lights and CPU motes. |
 
 Scenery uses `Assets/Shaders/Court/Bands.gdshaderinc`. Characters use `CharacterLight.gdshaderinc` with the same warm directional key and continuous shadow attenuation. A cool, albedo-weighted fill replaces environment reflections and ambient light on units. Apply fill once per fragment so occlusion and light count cannot remove or multiply it. Keep local lights smooth. Leave WorldLighting and global exposure unchanged.
@@ -99,7 +99,7 @@ The center reads the same ownership state as the HUD. A disputed center flashes 
 
 Use the existing ProceduralWorld inspector. Seed 18475, cluster strength 0.78, forest density 0.69, rock density 0.39 and mountain amplitude 20.5 define this release. Keep the protected rectangle and bridge exclusions. Large trees stay away from the grid. Put saplings close to larger trees, half bury stones in groups and leave negative space along the approach. A block of trees on a tactical tile must still mean cover.
 
-The included `Scenes/Battlefields/HollowCourtLandscape.scn` is already baked. Change decorations with Rebuild Decorative Instances. Changing landforms requires Generate Surrounding World. Save work and back up the bake before regeneration. Reload the scene afterward. Never rebuild tactical data for an art pass.
+The included `Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn` is already baked. Change decorations with Rebuild Decorative Instances. Changing landforms requires Generate Surrounding World. Save work and back up the bake before regeneration. Reload the scene afterward. Never rebuild tactical data for an art pass.
 
 Use WorldLighting for the warm directional key, cool fill and depth fog. High uses 2× MSAA, four shadow splits, 69 units of shadow distance and restrained glow. Medium uses two splits and no MSAA. Low drops directional shadows and MSAA. Keep exposure fixed. Compatibility uses depth fog and existing surface AO maps. Avoid extra full-screen effects, camera blur and volumetric fog on this backend.
 
@@ -127,7 +127,7 @@ Frame the pass with a broken beacon line, a roadside shrine and an aqueduct. Let
 
 ## Painted masks
 
-Each playable model has two 1024 × 1024 UV0 masks in `Assets/Shaders/Court/Characters`. Use lossless RGBA, mipmaps, linear filtering, no sRGB conversion, no normal conversion and no alpha-border repair. Alpha carries independent data. Keep the albedo sampler in colour space.
+Each playable model has two 1024 × 1024 UV0 masks in `Assets/Characters/<Character>/Textures/`. Use lossless RGBA, mipmaps, linear filtering, no sRGB conversion, no normal conversion and no alpha-border repair. Alpha carries independent data. Keep the albedo sampler in colour space.
 
 | Atlas suffix | Red | Green | Blue | Alpha |
 | --- | --- | --- | --- | --- |

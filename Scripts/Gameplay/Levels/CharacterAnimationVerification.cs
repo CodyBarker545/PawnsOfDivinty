@@ -15,7 +15,7 @@ public partial class CharacterAnimationVerification : Node3D
             var requested=OS.GetCmdlineUserArgs().Where(a=>a.StartsWith("--verify-model=",StringComparison.Ordinal))
                 .Select(a=>a["--verify-model=".Length..]).ToArray();
             var paths=requested.Length>0?requested:new[]{"N64HoodedAssassin","N64GentleGuardian","N64Nigel","N64GraveboundColossus","N64BeothukSpiritGuardian"}
-                .Select(name=>CharacterAnimationController.PlaybackPath($"res://Assets/Characters/Generated/{name}.glb")).ToArray();
+                .Select(name=>CharacterAnimationController.PlaybackPath(CharacterAssetPaths.Model(name))).ToArray();
             var models=new List<(Node3D Model,CharacterAnimationController Controller,Skeleton3D Skeleton,AnimationPlayer Player)>();
             var camera=new Camera3D {Position=new(3.2f,7,14),Projection=Camera3D.ProjectionType.Orthogonal,Size=9,Current=true};
             AddChild(camera);camera.LookAt(new(3.2f,1,-2.3f));

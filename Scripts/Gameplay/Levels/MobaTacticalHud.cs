@@ -47,7 +47,7 @@ public partial class MobaTacticalHud : CanvasLayer
     public void Initialize(World3D world,Camera3D camera)
     {
         GetWindow().MinSize=new(1280,720);
-        Layer=3;HudTheme=GD.Load<Theme>("res://Resources/UI/MobaTacticalTheme.tres");
+        Layer=3;HudTheme=GD.Load<Theme>("res://Assets/UI/HUD/MobaTacticalTheme.tres");
         Root=new Control {Name="TacticalHud",MouseFilter=Control.MouseFilterEnum.Ignore,Theme=HudTheme};AddChild(Root);Root.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         Battlefield=new SubViewportContainer {Name="BattlefieldViewport",Stretch=true,MouseFilter=Control.MouseFilterEnum.Ignore};Root.AddChild(Battlefield);
         WorldView=new SubViewport {Name="TacticalWorld",World3D=world,HandleInputLocally=false,RenderTargetUpdateMode=SubViewport.UpdateMode.Always};Battlefield.AddChild(WorldView);

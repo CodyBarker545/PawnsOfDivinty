@@ -169,7 +169,7 @@ void fragment() {
         {
             var bone = grip.Bone(skeleton.FindBone("mixamorig_RightHand") >= 0 ? "mixamorig_" : "");
             if (skeleton.FindBone(bone) < 0) { GD.PushWarning($"Missing {bone} on {CharacterId}"); continue; }
-            var scene = GD.Load<PackedScene>($"res://Assets/CourtEquipment/{grip.Asset}.glb");
+            var scene = GD.Load<PackedScene>(CharacterAssetPaths.Weapon(grip.Asset));
             if (scene is null) continue;
             var socket = new BoneAttachment3D { Name = $"Gear{grip.Slot}", BoneName = bone };
             skeleton.AddChild(socket);
