@@ -28,7 +28,7 @@ public sealed class ImpalingSentinelTracker
             throw new ArgumentException("Sentinel and activations must share the same lifecycle.", nameof(lifecycle));
         Activations = activations;
         Lifecycle = lifecycle;
-        _roster = activations.FirstTeam.Concat(activations.SecondTeam).ToDictionary(c => c.Id, StringComparer.Ordinal);
+        _roster = activations.Participants.ToDictionary(c => c.Id, StringComparer.Ordinal);
     }
 
     public ImpalingSentinelPreparation? GetPreparation(string ownerId)

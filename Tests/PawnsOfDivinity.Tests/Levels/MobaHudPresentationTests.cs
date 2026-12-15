@@ -63,4 +63,12 @@ public class MobaHudPresentationTests
         var s=Match();s.Select("hooded_assassin");s.EndSelectedActivation();s.Select("nigel");var p=MobaHudPresentation.Capture(s);
         Assert.Equal("RED TEAM",p.Team);Assert.Equal("READY",p.Readiness);s.BeginAttackTargeting();Assert.Equal("ACTIVE",MobaHudPresentation.Capture(s).Readiness);
     }
+    [Fact] public void HoverCaptureDescribesAnyUnitWithoutChangingSelection()
+    {
+        var s=Match();s.Select("hooded_assassin");s.Characters["nigel"].TakeDamage(5);
+        var p=MobaHudPresentation.Capture(s,"nigel");var n=s.Characters["nigel"];
+        Assert.Equal(n.Name,p.Name);Assert.Equal("RED TEAM",p.Team);Assert.StartsWith($"{n.CurrentHealth} / {n.BaseStats.MaxHealth} HP",p.Health);
+        Assert.DoesNotContain("available",p.Stats);Assert.Equal("hooded_assassin",s.SelectedFixtureId);
+        Assert.Contains("available",MobaHudPresentation.Capture(s,"hooded_assassin").Stats);
+    }
 }

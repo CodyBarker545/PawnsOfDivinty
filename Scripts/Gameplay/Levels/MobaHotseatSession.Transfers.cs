@@ -66,7 +66,7 @@ public sealed partial class MobaHotseatSession
         actor.SetTacticalPosition(plan.DeploymentCell);
         var completed=Activations.CompleteApprovedMainAction(actor,approval);
         if(!completed.IsAllowed){RequiresManualRecovery=true;return new(BattlefieldOutcome.PartiallyApplied,"Transfer position committed but activation completion failed; reset required.");}
-        SelectedFixtureId=null;ReconcileControl("transfer:"+requestId,false);
+        SelectedFixtureId=null;ReconcileControl("transfer:"+requestId,false);CollectLoot(actor);
         _territoryHistory.Add($"Round {Round}: {actor.Name} teleported {plan.OriginCastleId} → {plan.DestinationCastleId} ({plan.DeploymentCell.X},{plan.DeploymentCell.Y}).");
         var next=AdvanceCompletedRound();return new(next.Outcome,$"{actor.Name} teleported; activation ended."+next.Reason);
     }

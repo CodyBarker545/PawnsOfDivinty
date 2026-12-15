@@ -6,6 +6,23 @@ namespace PawnsOfDivinity.Tests.Levels;
 public class CharacterAnimationStateTests
 {
     [Fact]
+    public void PlayingActionStaysTrueUntilEveryQueuedClipHasFinished()
+    {
+        var state = Full();
+        state.Reset();
+        Assert.False(state.PlayingAction);
+        state.Request(CharacterAnimationState.Attack_Basic);
+        state.Request(CharacterAnimationState.Attack_FollowUp);
+        Assert.True(state.PlayingAction);
+        state.Complete(CharacterAnimationState.Attack_Basic);
+        Assert.True(state.PlayingAction); // The follow-up still has to play.
+        state.Complete(CharacterAnimationState.Attack_FollowUp);
+        Assert.False(state.PlayingAction);
+        state.Request(CharacterAnimationState.Idle_Flourish);
+        Assert.False(state.PlayingAction); // Idle flourishes never hold up the shop.
+    }
+
+    [Fact]
     public void CounterAndFollowUpQueueBehindBasicThenResumeWalking()
     {
         var state = Full();

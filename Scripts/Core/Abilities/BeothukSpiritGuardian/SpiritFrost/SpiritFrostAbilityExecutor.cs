@@ -47,7 +47,7 @@ public sealed class SpiritFrostAbilityExecutor
             ability.Range?.Kind != AbilityRangeKind.ManhattanDistance || ability.Range.Minimum != 1 || ability.Range.Maximum != 3)
             return new(use, approval.Eligibility, new(_ice, SpiritFrostReason.UnsupportedMetadata));
         var placement = _ice.ValidatePlacement(use.Character, effectId, direction, use.RoundNumber,
-            use.Activations.FirstTeam.Concat(use.Activations.SecondTeam), map);
+            use.Activations.Participants, map);
         return new(use, approval.Eligibility, placement);
     }
 

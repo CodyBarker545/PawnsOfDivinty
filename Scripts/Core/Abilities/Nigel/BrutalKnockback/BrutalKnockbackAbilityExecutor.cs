@@ -91,7 +91,7 @@ public sealed class BrutalKnockbackAbilityExecutor
             return new(use, target, new(use.CharacterId, use.AbilityId, AbilityRejectionReason.UnsupportedAbility));
         if (use.BrutalKnockbackStarted)
             return new(use, target, approval.Eligibility, reason: BrutalKnockbackRejectionReason.AlreadyStarted);
-        if (!use.Activations.FirstTeam.Concat(use.Activations.SecondTeam).Any(c => ReferenceEquals(c, target)))
+        if (!use.Activations.Participants.Any(c => ReferenceEquals(c, target)))
             throw new ArgumentException("The target must belong to the current match roster.", nameof(target));
         var constraints = new AbilityTargetingConstraints(targetingRules.TargetType, false, AbilityTargetTeam.Enemy,
             true, targetingRules.RequiresMapValidation, targetingRules.RequiresLineOfSight, targetingRules.RequiresElevationRules);

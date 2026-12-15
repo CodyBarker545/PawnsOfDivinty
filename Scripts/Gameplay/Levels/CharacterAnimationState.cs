@@ -37,6 +37,9 @@ public sealed class CharacterAnimationStateMachine
         };
     }
 
+    /// <summary>True while a clip that must finish is playing (attack, hit, cast, respawn…). Idle flourishes do not count.</summary>
+    public bool PlayingAction => OneShot(Current) && Current is not (CharacterAnimationState.Idle_Flourish or CharacterAnimationState.Portrait_Flourish)
+        || _pending.Count > 0;
     private static bool OneShot(CharacterAnimationState? state) => state is not
         (null or CharacterAnimationState.Idle or CharacterAnimationState.Combat_Idle or
         CharacterAnimationState.Portrait_Idle or CharacterAnimationState.Walk or

@@ -8,10 +8,10 @@ Two players are gods moving five mortal champions each around a 30 × 20 grid ba
 
 ## Where it stands (December 2026)
 
-- **Playable:** Hotseat 5v5 with one active ability per Hollow Court character, signature clips and first-pass VFX.
+- **Playable:** Hotseat 5v5 with one active ability per Hollow Court character, signature clips and first-pass VFX, neutral lane goblins, and a between-round gold shop (weapon tiers, permanent stat items, buyback, coin-pile loot) on DEV economy balance v1.0 (GAME_DESIGN §9).
 - **Deferred:** Secondary actives remain in the core. Time Weaver is excluded from this pass.
-- **Not built:** shop/economy, buyback, VFX for combat, audio, menus, Time Weaver model for Hollow Court, AI, online.
-- **Tests:** 3,423 passing. **Git:** nothing committed since 16 November — commit first.
+- **Not built:** shared team inventory and consumables, VFX for combat, audio, menus, Time Weaver model for Hollow Court, AI, online.
+- **Tests:** 3,635 passing (14 December 2026). **Git:** a large uncommitted working tree (economy, goblins, HUD) sits on `main`; commit when the user asks.
 
 Details: `PROJECT_STATUS.md`.
 

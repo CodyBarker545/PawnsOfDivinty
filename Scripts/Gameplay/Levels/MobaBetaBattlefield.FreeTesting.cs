@@ -23,7 +23,7 @@ public partial class MobaBetaBattlefield
         Check(Session.FreeTesting==FreeTesting,"reset preserves the authored scene mode");
         Check(_endActivation.Visible==!FreeTesting&&_timerLabel.Visible==!FreeTesting,"authored mode controls turn/timer visibility");
         Check(Session.ActivationTimer.Enabled==(!FreeTesting&&DevelopmentTimer.Snapshot().Enabled),"authored mode preserves competitive timer configuration");
-        var opposing=Session.Characters.Values.First(c=>c.TeamId!=StartingPlayer);
+        var opposing=Session.Characters.Values.First(c=>c.TeamId is 1 or 2&&c.TeamId!=StartingPlayer);
         Check(Session.CanSelect(opposing.Id)==FreeTesting,"authored mode enforces competitive team selection or permits either team");
         GD.Print($"AUTHORED MODE VERIFIED: {SceneFilePath}; FreeTesting={FreeTesting}; session/timer/turn controls and team selection.");
         Session=new(Layout,StartingPlayer,scoringProfile:DevelopmentScoring.Snapshot(),timerConfiguration:DevelopmentTimer.Snapshot(),assassinProfile:DevelopmentAssassin.Snapshot(),freeTesting:true);

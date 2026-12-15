@@ -42,7 +42,7 @@ public sealed class RoundPreparationCoordinator
             if (!instances.Add(character) || !ids.Add(character.Id))
                 throw new ArgumentException("Participants must have unique instances and instance IDs.", nameof(participants));
         }
-        if (!instances.SetEquals(_activations.FirstTeam.Concat(_activations.SecondTeam)))
+        if (!instances.SetEquals(_activations.Participants))
             throw new ArgumentException("Preparation must include exactly the activation manager's character instances.", nameof(participants));
         _activations.ValidateRoundPreparation(_lifecycle, startingTeamId);
         if (_lifecycle.CurrentRound != round)

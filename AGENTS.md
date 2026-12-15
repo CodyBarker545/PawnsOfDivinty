@@ -31,7 +31,7 @@ A competitive dark-fantasy tactical game: two players act as gods commanding mor
 2. **Never invent unresolved rules.** `Docs/GAME_DESIGN.md` marks rules CONFIRMED, DEV (development stand-in) or UNRESOLVED. If a task needs an unresolved rule, stop and ask the designer. Implement DEV values only as explicit, inspector-configurable, clearly labelled settings.
 3. **Grid data is gameplay; meshes are decoration.** Never infer walkability, line of sight or cover from art. Art passes must not change cell flags, collision, capture zones or deployment cells.
 4. **Determinism.** All randomness goes through injectable providers (`IRandomRollProvider`, `IRandomIndexProvider`). Tests use scripted RNG.
-5. **Every rules change ships with xUnit tests.** Keep the full suite green (last recorded: 3,368 passed, 0 failed).
+5. **Every rules change ships with xUnit tests.** Keep the full suite green (last recorded: 3,635 passed, 0 failed).
 6. **Preserve assets.** Do not overwrite hand-authored Blender files, source GLBs or `.uid` files. Large assets are git-ignored and exist only on this machine.
 7. **Small, bounded changes.** One stage per task. Report changed files, test results and limitations. Do not commit or push unless the user asks.
 

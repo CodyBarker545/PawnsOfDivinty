@@ -101,7 +101,7 @@ public sealed class ArcaneTransmutationAbilityExecutor
         if (!approval.Succeeded) return Result(approval.Eligibility);
         if (use.AbilityId != TimeWeaver.ArcaneTransmutationId)
             return Result(new(use.CharacterId, use.AbilityId, AbilityRejectionReason.UnsupportedAbility));
-        if (!use.Activations.FirstTeam.Concat(use.Activations.SecondTeam).Any(unit => ReferenceEquals(unit, combat.Defender)))
+        if (!use.Activations.Participants.Any(unit => ReferenceEquals(unit, combat.Defender)))
             return Result(approval.Eligibility, reason: ArcaneTransmutationRejectionReason.TargetRejected);
         if (expectedEquipment is not null && (!ReferenceEquals(expectedEquipment.Caster, use.Character)
             || !ReferenceEquals(expectedEquipment.OriginalScroll, use.Character.EquippedScroll)))

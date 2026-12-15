@@ -75,6 +75,7 @@ public sealed class ProvokingRoarAbilityExecutor(bool allowEmpty = false)
         if (!approval.Succeeded) return new(use, approval.Eligibility);
         if (use.AbilityId != Nigel.ProvokingRoarId)
             return new(use, new(use.CharacterId, use.AbilityId, AbilityRejectionReason.UnsupportedAbility));
+        // Neutrals never activate, so a taunt on them would mean nothing.
         var roster = use.Activations.FirstTeam.Concat(use.Activations.SecondTeam);
         var effect = ProvokingRoarEffect.Evaluate(use.Character, roster, use.RoundNumber, targetingRules, mapTargetLegality);
         if (!effect.IsAreaResolved) return new(use, approval.Eligibility, effect, ProvokingRoarUseRejectionReason.AreaNotResolved, effectId: effectId);

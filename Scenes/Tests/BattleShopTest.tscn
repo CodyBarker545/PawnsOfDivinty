@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b3qq02khqbnym" path="res://Scenes/CliffsideArenaHollowCourt.tscn" id="1_court"]
+[ext_resource type="Script" uid="uid://bad3fx5pwpru7" path="res://Scripts/Gameplay/Levels/BetaBoardDefinition.cs" id="2_board"]
+[ext_resource type="Script" uid="uid://d0oyi6y6015c4" path="res://Scripts/Gameplay/Levels/BetaActivationTimerSettings.cs" id="3_timer"]
+[ext_resource type="Script" uid="uid://11kokh3yhrf3" path="res://Scripts/Gameplay/Levels/BetaEconomySettings.cs" id="4_economy"]
+
+[sub_resource type="Resource" id="Resource_board"]
+script = ExtResource("2_board")
+Width = 30
+Height = 20
+CellSize = 1.25
+WorldCenter = Vector2(16, 16)
+RequireDeploymentSpawns = false
+
+[sub_resource type="Resource" id="Resource_timer"]
+script = ExtResource("3_timer")
+Enabled = false
+
+[sub_resource type="Resource" id="Resource_economy"]
+script = ExtResource("4_economy")
+StartingGold = 300
+
+[node name="BattleShopTest" instance=ExtResource("1_court")]
+BoardDefinition = SubResource("Resource_board")
+DevelopmentTimer = SubResource("Resource_timer")
+DevelopmentEconomy = SubResource("Resource_economy")
+TestRoster = PackedStringArray("hooded_assassin", "nigel")
+
+[node name="hooded_assassin" parent="CharacterFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.125, 0, 20.375)
+
+[node name="nigel" parent="CharacterFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.875, 0, 20.375)

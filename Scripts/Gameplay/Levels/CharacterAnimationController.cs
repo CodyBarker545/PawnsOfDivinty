@@ -20,6 +20,8 @@ public partial class CharacterAnimationController : Node
     private AnimationPlayer? _player;
     private CharacterAnimationStateMachine? _states;
     public CharacterAnimationState? State => _states?.Current;
+    /// <summary>An attack, hit, cast or other one-shot clip is still playing or queued.</summary>
+    public bool PlayingAction => _states?.PlayingAction == true;
     public bool Initialize(Node3D model)
     {
         var skeleton = FindSkeleton(model);

@@ -27,7 +27,8 @@ public sealed partial class MobaHotseatSession
     public MobaHotseatSession CreateResetSession(IRandomRollProvider? random=null,IActivationTimeSource? timeSource=null)
     {
         if(!CanResetMatch)throw new InvalidOperationException("Wait for combat resolution before resetting.");
-        return new(_layout,StartingPlayer,random,_developmentOpenTargeting,Victory.Profile,ActivationTimer.Configuration,timeSource??_timeSource,AssassinProfile,FreeTesting,TreeEvasion);
+        return new(_layout,StartingPlayer,random,_developmentOpenTargeting,Victory.Profile,ActivationTimer.Configuration,timeSource??_timeSource,AssassinProfile,FreeTesting,TreeEvasion,
+            Economy.Settings,_requestedShopPause,_placementRandom,NeutralCamps);
     }
     public const int DefaultTreeEvasion=20;
     /// <summary>DEV amount: hit-chance points removed against any unit standing on a tree tile.</summary>
@@ -53,7 +54,7 @@ public sealed partial class MobaHotseatSession
     {
         _attacks=new(combat);_developmentOpenTargeting=developmentOpenTargeting;
         // Reuse the exact existing development encounter configuration, including its unresolved balance labels.
-        _loadouts=Characters.Values.ToDictionary(c=>c.Id,BattlefieldSession.FixtureAttack,StringComparer.Ordinal);
+        _loadouts=Characters.Values.ToDictionary(c=>c.Id,c=>IsNeutral(c)?NeutralCamps.Attack:BattlefieldSession.FixtureAttack(c),StringComparer.Ordinal);
     }
     public BattlefieldCommandResult BeginAttackTargeting()
     {
@@ -75,7 +76,7 @@ public sealed partial class MobaHotseatSession
         if(!CanAttack||!_developmentOpenTargeting||SelectedCharacter is not {TacticalPosition:{ } origin} actor)return cells;
         // Disarmed without a configured unarmed attack: no legal attack, so no range to show.
         if(!DisarmEligibility.CanUseEquippedWeapon(actor)&&AssassinProfile.Unarmed is null)return cells;
-        var attack=DisarmEligibility.GetEffectiveAttack(actor,_loadouts[actor.Id],AssassinProfile.Unarmed);
+        var attack=DisarmEligibility.GetEffectiveAttack(actor,Loadout(actor.Id),AssassinProfile.Unarmed);
         var allies=Characters.Values.Where(c=>!c.IsDefeated&&c.TeamId==actor.TeamId&&c!=actor&&c.TacticalPosition is not null)
             .Select(c=>c.TacticalPosition!.Value).ToHashSet();
         IEnumerable<GridPosition> stands=standing is { } only?new[]{only}:ReachableDestinations().Keys.Append(origin);
@@ -109,8 +110,8 @@ public sealed partial class MobaHotseatSession
     }
     private (AttackIntent Intent,CombatExchangeRequest Request,AttackConfiguration Attack) AttackContext(Character actor,Character target,string actionId="ordinary_attack")
     {
-        var attack=DisarmEligibility.GetEffectiveAttack(actor,_loadouts[actor.Id],AssassinProfile.Unarmed);
-        var counter=DisarmEligibility.GetEffectiveAttack(target,_loadouts[target.Id],AssassinProfile.Unarmed);
+        var attack=DisarmEligibility.GetEffectiveAttack(actor,Loadout(actor.Id),AssassinProfile.Unarmed);
+        var counter=DisarmEligibility.GetEffectiveAttack(target,Loadout(target.Id),AssassinProfile.Unarmed);
         // Capture legality before the synchronous command marks the session busy.
         bool requiredTargetAvailable=Activations.ActionRestrictions.GetActive(actor.Id)!=null&&HasAttackTarget;
         var intent=new AttackIntent(actor,target,actionId,Activations,true,

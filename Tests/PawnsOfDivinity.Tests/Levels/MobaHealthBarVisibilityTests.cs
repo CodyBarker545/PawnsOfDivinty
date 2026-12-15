@@ -30,4 +30,15 @@ public class MobaHealthBarVisibilityTests
     {Assert.Equal(new[]{"blue"},Bars("blue",units:Units.Select(u=>u with{HP=1,Shield=100})));}
     [Fact] public void UnknownOrEmptyPresentationCannotLeakAnyBars()
     {Assert.Empty(Bars("missing","enemy"));Assert.Equal(new[]{"blue"},Bars("blue","missing"));Assert.Empty(Bars("blue","enemy",Array.Empty<MobaUnitPresentation>()));}
+    [Fact] public void HoveredUnitShowsWithoutSelectionAndAlongsideSelection()
+    {
+        Assert.Equal(new[]{"enemy"},MobaHealthBarVisibility.Resolve(null,null,Units,"enemy"));
+        Assert.True(MobaHealthBarVisibility.Resolve("blue",null,Units,"enemy").SetEquals(new[]{"blue","enemy"}));
+        Assert.Equal(new[]{"blue"},MobaHealthBarVisibility.Resolve("blue","blue",Units,"blue"));
+    }
+    [Fact] public void DefeatedOrUnknownHoveredUnitShowsNothing()
+    {
+        Assert.Empty(MobaHealthBarVisibility.Resolve(null,null,Units.Select(u=>u.Id=="enemy"?u with{HP=0,Defeated=true}:u),"enemy"));
+        Assert.Empty(MobaHealthBarVisibility.Resolve(null,null,Units,"missing"));
+    }
 }

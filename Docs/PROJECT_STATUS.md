@@ -4,7 +4,21 @@
 
 ## One-line summary
 
-Hollow Court supports a complete 5v5 hotseat match with one active ability per pawn, signature clips and first-pass cast effects. Economy, audio, menus, AI and online play remain open.
+Hollow Court supports a complete 5v5 hotseat match with one active ability per pawn, signature clips, first-pass cast effects and a between-round gold shop with buyback. Audio, menus, AI and online play remain open.
+
+## Goblin NPC art
+
+The neutral Court Scavenger faces +Z, stands 1.20 units tall and spans 0.92 units across a 1.25-unit tile. Use `CharacterAnimationController.PlaybackPath("res://Assets/Characters/NPC/Goblin.glb")` to resolve the static model to `res://Assets/Animations/Cinematic/Goblin.scn`. The animated mesh uses 12,500 triangles, 16 bones and one 1024 × 1024 colour texture. The original Meshy source and editable rig are `Goblin.blend` and `GoblinRig.blend` under `SourceAssets/characters/goblin/`. These assets are local and Git-ignored.
+
+Idle and Walk loop. Walk_Start and Walk_Stop handle transitions. Attack has a presentation-only Impact marker at frame 14 of 30 fps. Attack, HitReaction and Dodge return to locomotion. Death holds until reset. Verified playback with the C# controller and rendered `artifacts/goblin/Goblin.gif`.
+
+Hollow Court now has five goblin units under `CharacterFixtures` (`goblin_*`, TeamId 0, DefinitionId `court_goblin`). The north trail uses cells (8, 3), (14, 4) and (21, 3), and the south pair uses (13, 17) and (16, 17). Earlier camera captures of the decorative pass are in `artifacts/goblin/`.
+
+**Goblins are now neutral combat units** (GAME_DESIGN §2, CONFIRMED 14 December 2026). `ActivationManager` takes an optional `neutrals` roster. `Participants` (both teams plus neutrals) is what attacks, movement, cleanup and abilities use, while neutrals never activate. Provoking Roar ignores them. `MobaHotseatSession.Neutral.cs` owns goblin rules: they cannot be selected, they block their tile, counter only, and pay engage and kill gold with no VP. A goblin counter-kill credits nobody. A fallen goblin returns to its tile after `RespawnRounds` once the tile is free. The DEV numbers live in `Core/Neutral/NeutralCampSettings.cs`. The view gives neutral units an amber rim light and an amber ring. The hover card shows "NEUTRAL · Counters when attacked". Tests are in `MobaNeutralGoblinTests` and `ActivationManagerNeutralTests`. The old decorative `LaneGoblins` node and script are removed.
+
+DEV goblin values can be edited in the inspector as `DevelopmentGoblins` (`BetaNeutralCampSettings`) on the battlefield. The Godot smoke test passes with 15 fixtures (10 champions and 5 goblins). Full suite on 14 December 2026 after the economy v1.0 rebalance: 3,635 passed, 0 failed (goblin gold tests compare against `Settings.StartingGold`). Limitation: goblin hit, death and respawn presentation has not been checked by eye in the running game.
+
+Hovering any visible living unit now shows its health bar and a hover card beside the cursor (name, team, readiness, HP/shield, stats, statuses and cooldowns). The card reuses `MobaHudPresentation.Capture(session, id)`, is read-only and never blocks picking. The selected unit stays in the bottom deck.
 
 ## Git state — action needed
 
@@ -38,7 +52,9 @@ Hollow Court supports a complete 5v5 hotseat match with one active ability per p
 | Characters on the board | 5 designs × 2 teams, textured, rigged, 5 base clips each, weapon props attached | `Assets/Characters/Generated/N64*.glb` |
 | Character gallery | Each pawn has a Play button for its match ability. The gallery shares clip playback, bursts, shields and terrain visuals with Hollow Court. | `Scenes/Tests/CharacterGallery.tscn`, `Scripts/Gameplay/Levels/AbilityVisuals.cs`, `artifacts/ability_gallery.log`, `artifacts/ability_gallery.png` |
 | Environment | Hollow Court art pass: lighting profiles, procedural surrounding valley, Terrain3D lanes, crystal, wards | `Docs/ART_DIRECTION.md` |
-| Tests | **3,423 passed, 0 failed** (14 December 2026). Build and `--beta-smoke-test` passed. The smoke test casts all five abilities with and without a staged move. | `artifacts/ability-flow/tests.log`, `artifacts/ability-flow/smoke.log` |
+| Tests | **3,635 passed, 0 failed** (14 December 2026). Build and `--beta-smoke-test` passed with 15 fixtures. The smoke test casts all five abilities and runs a shop round (coin pile, weapon purchase, handoff, buyback). | `artifacts/economy/tests.log`, `artifacts/economy/smoke.log` |
+| Economy and shop | Gold for starting fights, kills, a home-castle base income (lost while an enemy stands inside) and held forts (centre pays double). After each round both teams shop in turn: weapon tiers (+Power, drop as a coin pile on death), permanent stat items (max 3 copies, +50% per copy, one per unit per round; no Movement item), buyback at full HP on the start tile. The shop screen waits until attacks, deaths, movement and combat playback finish (8 s safety cap). Allies recover 100% of a pile, enemies 50%; piles expire after the next round. **DEV economy balance v1.0** (GAME_DESIGN §9): start 50, home 35, engage 10, kill 20, fort 15, centre 30; weapons 60/150/280 for +2/+4/+6; stats 60–100; buyback 40 + 10 × round. Edit in the grouped `DevelopmentEconomy` inspector (`BetaEconomySettings` → `EconomyBalanceValues` → `EconomySettings`; no number is written twice). Every gold change is ledgered with its source. Optional diagnostics (off by default, or `-- --economy-diagnostics`) write a per-round CSV and match summary to `artifacts/economy/`. Deterministic projections for 5/8/10/12 rounds and scenarios A–D plus nine strategy cases: `artifacts/economy/simulation-report.md` (regenerate with `POD_WRITE_ECONOMY_REPORT=1`) | `Scripts/Core/Economy/`, `MobaHotseatSession.Economy.cs`, `MobaBetaBattlefield.Economy.cs`, `MatchEconomyTests.cs`, `EconomyBalanceValuesTests.cs`, `EconomyReportTests.cs`, `EconomySimulationTests.cs`, `MobaEconomySessionTests.cs`, `artifacts/economy/` |
+| Battle and shop test scene | `Scenes/Tests/BattleShopTest.tscn`: Hollow Court with only Blue's Hooded Assassin at (13, 13) and Red's Nigel at (16, 13). Untimed, 300 starting gold (its only economy override; everything else is v1.0), shop on. After both attack, the shop opens. Built on the main scene with the battlefield's `TestRoster` setting, so map changes carry over | `BattleShopTestSceneTests.cs`, `artifacts/economy/battle-shop-scene.log` |
 | Performance | ~5 ms/frame on High (GTX 1660 Ti, 1080p, stationary overview) | Hollow Court world pass |
 
 ## What is missing or partial
@@ -47,8 +63,7 @@ Hollow Court supports a complete 5v5 hotseat match with one active ability per p
 |---|---|
 | Ability scope | Additional actives and Time Weaver are deferred. Overlapping walls and ice remain unsupported. |
 | Time Weaver on the board | No N64 model, so Hollow Court fields 5 designs mirrored. The older `MobaBeta` scene still has Time Weaver. |
-| Economy | No shop, gold, shared inventory UI, loot drops, salvage or buyback. Domain pieces partly exist (scroll replacement); no UI. |
-| Redeployment | Defeated units leave the board after their death animation and stay out until Reset. Buyback is not built. |
+| Economy | Built with DEV balance v1.0 and placeholder weapon names; needs playtest balancing. Projections show an average team (80 g/round) has 610 spendable gold over 8 rounds (target 650–700), Vigor Charm and Sage's Bead cost the same as a Tier 1 weapon (designer to confirm), and Winning/Dominating income usually ends the match at 15 VP by round 3–4, before Tier 2–3 matter. No shared inventory, consumables, armour or resale. The shop has not been played by hand yet; only the smoke test drives it. |
 | Unresolved rules | Accuracy formula/caps, modifier order, rounding, weapon Power for Axe/Lance/Bow, tiebreaker, first player, line of sight, elevation, fog of war. See `GAME_DESIGN.md` §11. |
 | VFX | First pass uses cast pulses, motes, a shield bubble, smoke tiles, spectral spikes and ice glyphs. Combat projectile and hit polish remain open. |
 | Audio | None. `SourceAssets/Music/` is empty. |

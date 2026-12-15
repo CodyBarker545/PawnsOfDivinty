@@ -17,6 +17,10 @@ public sealed class ActivationManager
     public IReadOnlyList<Character> SecondTeam { get; }
     public int FirstTeamId => FirstTeam[0].TeamId;
     public int SecondTeamId => SecondTeam[0].TeamId;
+    /// <summary>Units of neither player (lane goblins). They occupy the board and can be targeted but never activate.</summary>
+    public IReadOnlyList<Character> Neutrals { get; }
+    /// <summary>Every unit on the board: both teams, then neutrals.</summary>
+    public IReadOnlyList<Character> Participants { get; }
     /// <summary>Reads the lifecycle's round when connected; standalone callers retain their own legacy counter.</summary>
     public int CurrentRound => _roundLifecycle?.CurrentRound ?? _standaloneRound;
     public Character? ActiveCharacter { get; private set; }
@@ -50,16 +54,21 @@ public sealed class ActivationManager
     /// explicitly prepares connected managers; this connection performs no automatic resets.
     /// </remarks>
     public ActivationManager(IEnumerable<Character> firstTeam, IEnumerable<Character> secondTeam, int startingTeamId,
-        RoundLifecycleManager? roundLifecycle = null)
+        RoundLifecycleManager? roundLifecycle = null, IEnumerable<Character>? neutrals = null)
     {
         FirstTeam = CopyTeam(firstTeam, nameof(firstTeam));
         SecondTeam = CopyTeam(secondTeam, nameof(secondTeam));
         if (FirstTeamId == SecondTeamId)
             throw new ArgumentException("The two rosters must have different team IDs.", nameof(secondTeam));
+        var neutralUnits = (neutrals ?? Array.Empty<Character>()).ToArray();
+        if (neutralUnits.Any(unit => unit is null || unit.TeamId == FirstTeamId || unit.TeamId == SecondTeamId))
+            throw new ArgumentException("Neutral units cannot be null or share a player's team ID.", nameof(neutrals));
+        Neutrals = Array.AsReadOnly(neutralUnits);
+        Participants = Array.AsReadOnly(FirstTeam.Concat(SecondTeam).Concat(Neutrals).ToArray());
 
         var instances = new HashSet<Character>(ReferenceEqualityComparer.Instance);
         var ids = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var character in FirstTeam.Concat(SecondTeam))
+        foreach (var character in Participants)
         {
             if (!instances.Add(character) || !ids.Add(character.Id))
                 throw new ArgumentException("Each character instance and instance ID must be unique in the match roster.");
@@ -67,7 +76,7 @@ public sealed class ActivationManager
         ValidateStartingTeam(startingTeamId);
         _preferredTeamId = startingTeamId;
         _roundLifecycle = roundLifecycle;
-        ActionRestrictions = new(FirstTeam.Concat(SecondTeam), () => CurrentRound, _roundLifecycle);
+        ActionRestrictions = new(Participants, () => CurrentRound, _roundLifecycle);
     }
 
     /// <summary>Selects one ready, living character from the team whose turn it is.</summary>

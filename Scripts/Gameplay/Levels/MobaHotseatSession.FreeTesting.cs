@@ -18,7 +18,7 @@ public sealed partial class MobaHotseatSession
         while(Lifecycle.CurrentPhase!=RoundPhase.AlternatingActivations)Lifecycle.AdvancePhase();
         // Commands still resolve through production combat/ability executors. Give the chosen
         // side a fresh action context instead of advancing the disconnected match turn loop.
-        Activations=new ActivationManager(Characters.Values.Where(c=>c.TeamId==1),Characters.Values.Where(c=>c.TeamId==2),actor.TeamId,Lifecycle);
+        Activations=new ActivationManager(Characters.Values.Where(c=>c.TeamId==1),Characters.Values.Where(c=>c.TeamId==2),actor.TeamId,Lifecycle,Characters.Values.Where(IsNeutral));
         _movement=_movementFactory(Activations);
         _activationSerial++;CancelAssassinTargeting();_approaches.Clear();
     }

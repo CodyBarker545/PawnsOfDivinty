@@ -105,7 +105,7 @@ public partial class MobaTacticalHud : CanvasLayer
         _identity.Modulate=TeamColor(session.SelectedCharacter?.TeamId);
         RefreshPortrait(selected);
     }
-    private static Color TeamColor(int? team)=>team==1?new(.4f,.78f,1):team==2?new(1,.45f,.48f):Colors.LightGray;
+    private static Color TeamColor(int? team)=>team==1?new(.4f,.78f,1):team==2?new(1,.45f,.48f):team==0?new(1,.72f,.3f):Colors.LightGray;
     private void RefreshPortrait(StaticTacticalCharacter? selected)
     {
         _portraitId=selected?.CharacterId;

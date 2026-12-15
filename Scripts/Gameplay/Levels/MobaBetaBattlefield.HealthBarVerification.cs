@@ -12,10 +12,13 @@ public partial class MobaBetaBattlefield
                 if(_combatHud.HealthVisible(fixture.CharacterId)!=ids.Contains(fixture.CharacterId))
                     throw new InvalidOperationException("Health-bar visibility mismatch: "+fixture.CharacterId+"; expected only "+string.Join(",",ids));
         }
-        ResetMatch();Only();
+        _inspectUnit=null;ResetMatch();Only();
         RunCommand(()=>Session.Select("hooded_assassin"));Only("hooded_assassin");
         RunCommand(()=>Session.Select("gentle_guardian"));Only("gentle_guardian");
         RunCommand(()=>Session.Select(null));Only();
+        _inspectUnit="nigel";RefreshMatchHud();Only("nigel"); // Hovering inspects a unit with nothing selected.
+        RunCommand(()=>Session.Select("hooded_assassin"));Only("hooded_assassin","nigel");
+        RunCommand(()=>Session.Select(null));_inspectUnit=null;RefreshMatchHud();Only();
         StageAttackDemonstration();Only("hooded_assassin","nigel");
         Session.Characters["red_gentle_guardian"].SetTacticalPosition(new(14,11));
         _fixtures.Single(f=>f.CharacterId=="red_gentle_guardian").ReconcileToRuntime(Layout.Board);
@@ -39,6 +42,6 @@ public partial class MobaBetaBattlefield
         var selected=Session.Characters["hooded_assassin"];selected.TakeDamage(selected.CurrentHealth);RefreshMatchHud();Only();
         ResetMatch();Only();
         if(!teamIndicator.Visible)throw new InvalidOperationException("Reset did not restore the target's team indicator.");
-        GD.Print("HEALTH BAR VISIBILITY VERIFIED: selected/validated target only, switching, cancellation/completion, death, removed views, hover/damage exclusions and reset.");
+        GD.Print("HEALTH BAR VISIBILITY VERIFIED: selected/validated target only, switching, cancellation/completion, death, removed views, hover inspection, damage exclusions and reset.");
     }
 }

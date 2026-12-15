@@ -26,11 +26,18 @@ public sealed partial class MobaHotseatSession
     {
         void Defeat(string id,int creditedTeam)
         {
-            if(_scoredDefeats.Add(id))Victory.Queue("defeat:"+id,Round,creditedTeam,Victory.Profile.DefeatPoints,$"Defeat {id}");
+            // Keyed per life: a unit bought back is worth points and gold again when it falls again.
+            if(!_scoredDefeats.Add(DefeatKey(id)))return;
+            if(creditedTeam is not (1 or 2))return; // A goblin's counter earns nobody gold or VP.
+            // Goblins pay kill gold but never VP (designer, 14 December 2026).
+            if(!IsNeutral(Characters[id]))Victory.Queue("defeat:"+DefeatKey(id),Round,creditedTeam,Victory.Profile.DefeatPoints,$"Defeat {id}");
+            RecordKillGold(creditedTeam,Characters[id]);
         }
+        RecordEngagementGold(Characters[actorId]); // Hit or miss; counters do not count as starting a fight.
         if(combat.DefenderDefeated)Defeat(targetId,Characters[actorId].TeamId);
         if(combat.AttackerDefeated)Defeat(actorId,Characters[targetId].TeamId);
         ReconcileControl("attack:"+requestId,combat.AttackerDefeated||combat.DefenderDefeated);
+        DropLootForNewDefeats();
     }
     private void SettleRoundObjectives()
     {

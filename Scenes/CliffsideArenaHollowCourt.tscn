@@ -45,6 +45,7 @@
 [ext_resource type="PackedScene" path="res://Assets/Levels/Environment/WesternStairSlice/WesternStairSlice.tscn" id="WesternStairSlice"]
 [ext_resource type="PackedScene" path="res://Assets/Levels/Environment/OuterKingdom/WorldEffects.tscn" id="WorldEffects"]
 [ext_resource type="PackedScene" path="res://Assets/Levels/Environment/OuterKingdom/WorldLighting.tscn" id="WorldLighting"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/NPC/Goblin.glb" id="GoblinModel"]
 
 [sub_resource type="Resource" id="Resource_rbc32"]
 script = ExtResource("2_62wnf")
@@ -195,6 +196,11 @@ outer_radius = 0.52
 transparency = 1
 shading_mode = 0
 albedo_color = Color(0.77, 0.36, 0.34, 0.86)
+
+[sub_resource type="StandardMaterial3D" id="NeutralTeamRing"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.68, 0.18, 0.9)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bayct"]
 shading_mode = 0
@@ -4723,6 +4729,176 @@ pixel_size = 0.004
 billboard = 1
 no_depth_test = true
 text = "Gentle Guardian"
+font_size = 22
+
+[node name="goblin_north_west" type="Node3D" parent="CharacterFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.875, 0, 7.875)
+script = ExtResource("14_20w2p")
+CharacterId = "goblin_north_west"
+DefinitionId = "court_goblin"
+DisplayName = "Court Scavenger"
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/goblin_north_west"]
+rotation = Vector3(0, 0.55, 0)
+
+[node name="Model" parent="CharacterFixtures/goblin_north_west/Facing" instance=ExtResource("GoblinModel")]
+process_mode = 4
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/goblin_north_west"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("NeutralTeamRing")
+cast_shadow = 0
+mesh = SubResource("TeamRingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/goblin_north_west"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_wsurf")
+mesh = SubResource("TorusMesh_xtr6p")
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/goblin_north_west"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Court Scavenger"
+font_size = 22
+
+[node name="goblin_north_centre" type="Node3D" parent="CharacterFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.375, 0, 9.125)
+script = ExtResource("14_20w2p")
+CharacterId = "goblin_north_centre"
+DefinitionId = "court_goblin"
+DisplayName = "Court Scavenger"
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/goblin_north_centre"]
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Model" parent="CharacterFixtures/goblin_north_centre/Facing" instance=ExtResource("GoblinModel")]
+process_mode = 4
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/goblin_north_centre"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("NeutralTeamRing")
+cast_shadow = 0
+mesh = SubResource("TeamRingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/goblin_north_centre"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_wsurf")
+mesh = SubResource("TorusMesh_xtr6p")
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/goblin_north_centre"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Court Scavenger"
+font_size = 22
+
+[node name="goblin_north_east" type="Node3D" parent="CharacterFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.125, 0, 7.875)
+script = ExtResource("14_20w2p")
+CharacterId = "goblin_north_east"
+DefinitionId = "court_goblin"
+DisplayName = "Court Scavenger"
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/goblin_north_east"]
+rotation = Vector3(0, -0.55, 0)
+
+[node name="Model" parent="CharacterFixtures/goblin_north_east/Facing" instance=ExtResource("GoblinModel")]
+process_mode = 4
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/goblin_north_east"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("NeutralTeamRing")
+cast_shadow = 0
+mesh = SubResource("TeamRingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/goblin_north_east"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_wsurf")
+mesh = SubResource("TorusMesh_xtr6p")
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/goblin_north_east"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Court Scavenger"
+font_size = 22
+
+[node name="goblin_south_west" type="Node3D" parent="CharacterFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.125, 0, 25.375)
+script = ExtResource("14_20w2p")
+CharacterId = "goblin_south_west"
+DefinitionId = "court_goblin"
+DisplayName = "Court Scavenger"
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/goblin_south_west"]
+rotation = Vector3(0, 0.8, 0)
+
+[node name="Model" parent="CharacterFixtures/goblin_south_west/Facing" instance=ExtResource("GoblinModel")]
+process_mode = 4
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/goblin_south_west"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("NeutralTeamRing")
+cast_shadow = 0
+mesh = SubResource("TeamRingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/goblin_south_west"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_wsurf")
+mesh = SubResource("TorusMesh_xtr6p")
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/goblin_south_west"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Court Scavenger"
+font_size = 22
+
+[node name="goblin_south_east" type="Node3D" parent="CharacterFixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.875, 0, 25.375)
+script = ExtResource("14_20w2p")
+CharacterId = "goblin_south_east"
+DefinitionId = "court_goblin"
+DisplayName = "Court Scavenger"
+
+[node name="Facing" type="Node3D" parent="CharacterFixtures/goblin_south_east"]
+rotation = Vector3(0, -0.7, 0)
+
+[node name="Model" parent="CharacterFixtures/goblin_south_east/Facing" instance=ExtResource("GoblinModel")]
+process_mode = 4
+
+[node name="TeamIndicator" type="MeshInstance3D" parent="CharacterFixtures/goblin_south_east"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+material_override = SubResource("NeutralTeamRing")
+cast_shadow = 0
+mesh = SubResource("TeamRingMesh")
+
+[node name="Selection" type="MeshInstance3D" parent="CharacterFixtures/goblin_south_east"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_wsurf")
+mesh = SubResource("TorusMesh_xtr6p")
+
+[node name="Nameplate" type="Label3D" parent="CharacterFixtures/goblin_south_east"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+pixel_size = 0.004
+billboard = 1
+no_depth_test = true
+text = "Court Scavenger"
 font_size = 22
 
 [node name="Routes" type="Node3D" parent="." unique_id=1735419632]

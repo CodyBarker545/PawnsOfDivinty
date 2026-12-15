@@ -38,7 +38,7 @@ public sealed class MovementActionExecutor
             throw new ArgumentException("Movement policy must identify its authority and scope.", nameof(map));
         _activations = activations; _lifecycle = lifecycle; _map = map; _walls = walls; _ice = ice;
         _sentinel = sentinel; _reactions = new(sentinel, combat); _inputs = inputs;
-        _roster = activations.FirstTeam.Concat(activations.SecondTeam).ToDictionary(c => c.Id, StringComparer.Ordinal);
+        _roster = activations.Participants.ToDictionary(c => c.Id, StringComparer.Ordinal);
         lifecycle.RegisterMovementExecutor(this);
     }
 

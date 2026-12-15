@@ -36,7 +36,7 @@ public sealed class RoundCleanupCoordinator
         if (!activations.UsesLifecycle(lifecycle) || !ReferenceEquals(sentinel.Lifecycle, lifecycle)
             || !ReferenceEquals(sentinel.Activations, activations))
             throw new ArgumentException("Cleanup, activation management and Sentinel must belong to the same lifecycle and roster.");
-        _roster = activations.FirstTeam.Concat(activations.SecondTeam).ToArray();
+        _roster = activations.Participants.ToArray();
         _lifecycle = lifecycle; _activations = activations; _walls = walls; _ice = ice; _smoke = smoke; _sentinel = sentinel;
         // Invalid dependencies never reserve registration. A second coordinator cannot replace this boundary or its guard.
         lifecycle.RegisterCleanupCoordinator(this);

@@ -184,7 +184,8 @@ public sealed class MobaBetaLayout
         {
             Check(Walkable(f.Cell)&&reachable.Contains(f.Cell),$"CharacterFixtures/{f.CharacterId}: spawn {f.Cell} is blocked or disconnected.");
             Check(!string.IsNullOrWhiteSpace(f.ModelPath),$"CharacterFixtures/{f.CharacterId}: the serialized original model instance is missing.");
-            if(Source.RequireDeploymentSpawns)Check(SpawnZones.Count > 0
+            // Neutral goblins (team 0) stand on the lanes, never in a player deployment zone.
+            if(Source.RequireDeploymentSpawns&&f.TeamId!=0)Check(SpawnZones.Count > 0
                 ? SpawnZones.TryGetValue(f.TeamId, out var start) && start.Contains(f.Cell)
                 : Castles.Any(c=>c.InitialTeamId==f.TeamId&&c.DeploymentCells.Contains(f.Cell)),
                 $"CharacterFixtures/{f.CharacterId}: spawn {f.Cell} must be in a deployment zone belonging to team {f.TeamId} (BoardDefinition.RequireDeploymentSpawns).");

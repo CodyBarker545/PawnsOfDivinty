@@ -123,7 +123,7 @@ public sealed partial class MobaHotseatSession
             {
                 var result=_smokeBomb.Execute(_smokeUse!,_smokeEffect!,SmokeCanCover,destination,new SmokeMap(MovementMap),PositionedRoster(),new(false,false,false));
                 if(!result.Succeeded){if(result.CreatedSmoke is not null)RequiresManualRecovery=true;return new(RequiresManualRecovery?BattlefieldOutcome.PartiallyApplied:BattlefieldOutcome.Rejected,"Smoke Bomb: "+result.Eligibility.RejectionReason,actor.Id,actor.TacticalPosition);}
-                ReconcileControl("smoke:"+requestId,false);feedback=$"{actor.Name}: Smoke Bomb created {result.CoveredTiles.Count} cells through R{result.CreatedSmoke!.ExpirationRound}; teleported inside the cloud. Activation ended.";
+                ReconcileControl("smoke:"+requestId,false);CollectLoot(actor);feedback=$"{actor.Name}: Smoke Bomb created {result.CoveredTiles.Count} cells through R{result.CreatedSmoke!.ExpirationRound}; teleported inside the cloud. Activation ended.";
             }
             else
             {

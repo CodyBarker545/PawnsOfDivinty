@@ -53,7 +53,7 @@ Work through `GAME_DESIGN.md` §11 in this order; record each answer in `GAME_DE
 - [ ] #12 Knockback edges (deferred)
 - [ ] #8 Initiative each round
 - [ ] #7 Final VP values, tiebreak (centre rule decided 14 December 2026: no retention)
-- [ ] #10 Economy numbers
+- [ ] #10 Economy numbers (DEV economy balance v1.0 in place 14 December 2026 with deterministic projections; final numbers after playtesting)
 - [ ] #1, #2 Accuracy and damage order/rounding
 - [ ] #9 Line of sight / fog / elevation — decide whether v1.0 has them at all (recommended: open targeting for v1.0, fog later)
 - [ ] #11 Defeat credit for non-attack deaths
@@ -74,12 +74,14 @@ Work through `GAME_DESIGN.md` §11 in this order; record each answer in `GAME_DE
 
 Rules are confirmed in `GAME_DESIGN.md` §9; numbers need M2 #10.
 
-- [ ] Team treasury and shared inventory (core + tests)
-- [ ] Shop phase at round start: buy, assign/unassign gear, buy back; UI
+- [x] Team treasury (core + tests)
+- [ ] Shared inventory, assign/unassign gear
+- [x] Shop phase at round end: weapon tiers, permanent stat items, buy back; UI
 - [ ] Consumables: Basic/Greater Cleanse as Utility Actions
-- [ ] Loot piles on death, collection by ending movement, 50%/25% salvage, expiry
-- [ ] Buyback placement in Preparation (original tile → zone → anywhere, injectable RNG)
-- [ ] Income source(s) per decision #10
+- [x] Loot piles on death, collection by ending movement, 100%/50% recovery, expiry
+- [x] Buyback placement in Preparation (original tile → zone → anywhere, injectable RNG)
+- [x] Income: starting fights, kills, home base income, held forts, centre ×2
+- [x] DEV economy balance v1.0: grouped inspector values, sourced gold ledger, optional per-round diagnostics, deterministic balance projections
 
 ### M5 — Front end and match flow
 
@@ -101,6 +103,12 @@ Rules are confirmed in `GAME_DESIGN.md` §9; numbers need M2 #10.
 - [ ] Performance pass on effects-heavy turns; test on a second GPU
 
 ### M7 — Art and animation polish (parallel)
+
+- [x] Prepare the static goblin NPC model and check its scale and neutral shading in Hollow Court.
+- [x] Rig the goblin and verify Idle, Attack, HitReaction, Dodge, Death and walk transitions with the animation controller.
+- [x] Place three animated goblins on the northern trail and a closer pair on the southern flank in Hollow Court.
+- [x] Make the lane goblins neutral combat units: block, counter only, gold without VP, respawn (DEV stats).
+- [ ] Playtest goblin balance and check goblin hit, death and respawn presentation in the running game.
 
 - [ ] Fix death grounding and prop clipping on all rigs
 - [ ] Bow string constraint; finger closure where rigs allow

@@ -52,6 +52,9 @@ public partial class StaticTacticalCharacter : Node3D
     private int? _lastHealth;
     private bool _wasDefeated;
     public bool CombatReactionScheduled { get; set; }
+    /// <summary>Display only: nothing is walking, reacting or mid-clip, and a fallen unit has finished leaving the board.</summary>
+    public bool PresentationSettled => !Moving && !CombatReactionScheduled
+        && (RuntimeCharacter?.IsDefeated == true ? !RemoveWhenDefeated || Removed : !AnimationController.PlayingAction);
     /// <summary>Match units leave the board once their death clip ends. The gallery keeps its grey body.</summary>
     public bool RemoveWhenDefeated { get; set; }
     public bool Removed { get; private set; }
@@ -115,7 +118,21 @@ public partial class StaticTacticalCharacter : Node3D
         AddChild(AnimationController);
         if(model is not null)AnimationController.Initialize(model);
         if(model is not null)RememberGeometry(model);
+        if(model is not null&&TeamId==0)ApplyNeutralRim(model);
         _defeatMaterial=new StandardMaterial3D {AlbedoColor=Colors.DimGray,ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded};
+    }
+    /// <summary>Display only: an amber edge glow so brown neutral goblins read against dirt and grass.</summary>
+    private static void ApplyNeutralRim(Node3D model)
+    {
+        var rim=new ShaderMaterial {Shader=new Shader {Code=@"shader_type spatial;
+render_mode blend_add, unshaded, depth_draw_never, cull_back;
+uniform vec4 rim_color : source_color = vec4(1.0, 0.72, 0.22, 1.0);
+uniform float strength = 1.6;
+void fragment() {
+	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.2);
+	ALBEDO = rim_color.rgb * rim * strength;
+}"}};
+        foreach(var mesh in model.FindChildren("*","MeshInstance3D",true,false).OfType<MeshInstance3D>())mesh.MaterialOverlay=rim;
     }
     public void Bind(BetaCharacterFixture fixture)
     {

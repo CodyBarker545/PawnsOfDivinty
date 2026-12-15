@@ -20,8 +20,8 @@ public class Character
     /// <summary>Stores a coordinate for setup or a validated gameplay operation; does not execute movement or validate terrain.</summary>
     public void SetTacticalPosition(GridPosition position) => TacticalPosition = position;
 
-    // Starting stats for a character.
-    public CharacterStats BaseStats {get; }
+    // Starting stats for a character, raised only by permanent shop items.
+    public CharacterStats BaseStats {get; private set; }
     public StatusTracker Statuses { get; } = new();
     /// <summary>Instance-owned deadlines retained through defeat and activation resets.</summary>
     public AbilityCooldownTracker Cooldowns { get; } = new();
@@ -243,6 +243,44 @@ public class Character
     {
         HasActedThisRound = true;
     }
+    /// <summary>
+    /// Permanently raises one base stat (shop stat item). Extra max HP arrives as current HP too, unless the unit is defeated:
+    /// a fallen unit keeps zero HP until it is revived.
+    /// </summary>
+    public void GrantPermanentStat(PawnsOfDivinity.Core.Economy.StatUpgradeKind kind, int amount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+        var s = BaseStats;
+        BaseStats = kind switch
+        {
+            PawnsOfDivinity.Core.Economy.StatUpgradeKind.MaxHealth => new(checked(s.MaxHealth + amount), s.Strength, s.Defense, s.Intelligence, s.Resistance, s.Wisdom, s.Speed, s.Movement),
+            PawnsOfDivinity.Core.Economy.StatUpgradeKind.Strength => new(s.MaxHealth, checked(s.Strength + amount), s.Defense, s.Intelligence, s.Resistance, s.Wisdom, s.Speed, s.Movement),
+            PawnsOfDivinity.Core.Economy.StatUpgradeKind.Defense => new(s.MaxHealth, s.Strength, checked(s.Defense + amount), s.Intelligence, s.Resistance, s.Wisdom, s.Speed, s.Movement),
+            PawnsOfDivinity.Core.Economy.StatUpgradeKind.Intelligence => new(s.MaxHealth, s.Strength, s.Defense, checked(s.Intelligence + amount), s.Resistance, s.Wisdom, s.Speed, s.Movement),
+            PawnsOfDivinity.Core.Economy.StatUpgradeKind.Resistance => new(s.MaxHealth, s.Strength, s.Defense, s.Intelligence, checked(s.Resistance + amount), s.Wisdom, s.Speed, s.Movement),
+            PawnsOfDivinity.Core.Economy.StatUpgradeKind.Wisdom => new(s.MaxHealth, s.Strength, s.Defense, s.Intelligence, s.Resistance, checked(s.Wisdom + amount), s.Speed, s.Movement),
+            PawnsOfDivinity.Core.Economy.StatUpgradeKind.Speed => new(s.MaxHealth, s.Strength, s.Defense, s.Intelligence, s.Resistance, s.Wisdom, checked(s.Speed + amount), s.Movement),
+            _ => throw new ArgumentOutOfRangeException(nameof(kind))
+        };
+        if (kind == PawnsOfDivinity.Core.Economy.StatUpgradeKind.MaxHealth && !IsDefeated)
+            CurrentHealth = checked(CurrentHealth + amount);
+    }
+
+    /// <summary>
+    /// Buyback: returns a defeated unit at full health with no shield or temporary effects, ready to act this round.
+    /// Base stats (including permanent items) and cooldown deadlines are kept. Placement is the session's job.
+    /// </summary>
+    public void Revive()
+    {
+        if (!IsDefeated) throw new InvalidOperationException($"{Name} is not defeated.");
+        if (ShieldHP > 0) { ShieldHP = 0; ReleaseShieldSource(); }
+        Statuses.RemoveAllNegativeStatuses();
+        TemporaryModifiers.ClearOnDefeat();
+        _healsReceivedThisRound = 0;
+        HasActedThisRound = false;
+        CurrentHealth = BaseStats.MaxHealth;
+    }
+
     /// <summary>Clears the activation flag for a new round; does not heal or revive.</summary>
     public void ResetActivation()
     {

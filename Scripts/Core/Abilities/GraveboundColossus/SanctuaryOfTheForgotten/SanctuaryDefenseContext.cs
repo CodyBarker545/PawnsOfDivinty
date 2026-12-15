@@ -67,7 +67,7 @@ public sealed class SanctuaryDefenseContext
     public static SanctuaryDefenseContext FromActivations(ActivationManager activations)
     {
         ArgumentNullException.ThrowIfNull(activations);
-        return new(activations.FirstTeam.Concat(activations.SecondTeam));
+        return new(activations.Participants);
     }
 
     internal SanctuaryDefenseContext WithProjectedPosition(string characterId, GridPosition position)

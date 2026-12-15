@@ -85,7 +85,7 @@ public static class AttackIntentValidation
         ArgumentNullException.ThrowIfNull(targetingMetadata);
         var manager = intent.Activations;
         if (intent.RoundNumber != manager.CurrentRound || intent.ActionId != targetingMetadata.Id
-            || !manager.FirstTeam.Concat(manager.SecondTeam).Any(c => ReferenceEquals(c, intent.Target)))
+            || !manager.Participants.Any(c => ReferenceEquals(c, intent.Target)))
             return new(intent, AttackIntentOutcome.ContextChanged);
         var targeting = AbilityTargeting.Validate(intent.Character, intent.Character.TacticalPosition, targetingMetadata,
             new(AbilityTargetType.Character, intent.Target.TacticalPosition, intent.Target), intent.TargetingRules,

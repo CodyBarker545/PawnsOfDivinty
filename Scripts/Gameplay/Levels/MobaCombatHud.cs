@@ -52,7 +52,7 @@ public partial class MobaCombatHud : CanvasLayer
     }
     public void ToggleHistory()=>_historyToggle.ButtonPressed=!_historyToggle.ButtonPressed;
     private void UpdateHistoryTitle()=>_historyToggle.Text=$"Journal {Math.Max(0,_recordCount)} {(_history.Visible?"▾":"▸")}";
-    public void Refresh(MobaHotseatSession session,string? commandTargetId=null)
+    public void Refresh(MobaHotseatSession session,string? commandTargetId=null,string? hoveredId=null)
     {
         if(_recordCount!=session.CombatHistory.Records.Count)
         {_recordCount=session.CombatHistory.Records.Count;_history.Text=session.CombatHistory.DisplayText();UpdateHistoryTitle();}
@@ -60,7 +60,7 @@ public partial class MobaCombatHud : CanvasLayer
         foreach(var widget in _health.Values){widget.Root.Visible=false;widget.Leader.Visible=false;}
         var fixtures=_fixtures.Where(f=>GodotObject.IsInstanceValid(f)&&f.IsInsideTree()&&!f.IsQueuedForDeletion()
             &&session.Characters.TryGetValue(f.CharacterId,out var runtime)&&ReferenceEquals(runtime,f.RuntimeCharacter)).ToArray();
-        var visible=MobaHealthBarVisibility.Resolve(session.SelectedFixtureId,commandTargetId,fixtures.Select(f=>f.Presentation!));
+        var visible=MobaHealthBarVisibility.Resolve(session.SelectedFixtureId,commandTargetId,fixtures.Select(f=>f.Presentation!),hoveredId);
         var placed=new List<Rect2>();
         foreach(var fixture in fixtures.OrderBy(f=>f.CharacterId,StringComparer.Ordinal))
         {

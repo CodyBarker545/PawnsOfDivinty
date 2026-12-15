@@ -50,6 +50,9 @@ public partial class MobaBetaBattlefield : Node3D
     private MobaMovementPlan? _hoverPlan;
     private Cell? _hoverCell;
     private string? _hoverUnit;
+    /// <summary>The visible unit under the cursor in any mode, for the inspection card and health bar only.</summary>
+    private string? _inspectUnit;
+    private object? _respawnsShown;
     private Mesh _flatHoverMesh = null!;
     private readonly Dictionary<Cell,Mesh> _stairHoverMeshes = new();
     private Vector3 _focus;
@@ -64,11 +67,13 @@ public partial class MobaBetaBattlefield : Node3D
         if(Engine.IsEditorHint()){SetProcess(false);SetProcessUnhandledInput(false);return;}
         try
         {
+            ApplyTestRoster();
             Layout=BetaSceneReader.Extract(this);
             var launchArgs=OS.GetCmdlineUserArgs();
             // Existing regression/capture scenarios explicitly exercise the retained normal match.
             bool normalVerification=launchArgs.Any(a=>a=="--beta-smoke-test"||a.StartsWith("--export-beta-layout=")||(a.StartsWith("--capture-")&&a!="--capture-free-testing"));
-            Session=new MobaHotseatSession(Layout,StartingPlayer,developmentOpenTargeting:DevelopmentOpenTargeting,scoringProfile:DevelopmentScoring.Snapshot(),timerConfiguration:DevelopmentTimer.Snapshot(),assassinProfile:DevelopmentAssassin.Snapshot(),freeTesting:FreeTesting&&!normalVerification,treeEvasion:DevelopmentTreeEvasion);
+            Session=new MobaHotseatSession(Layout,StartingPlayer,developmentOpenTargeting:DevelopmentOpenTargeting,scoringProfile:DevelopmentScoring.Snapshot(),timerConfiguration:DevelopmentTimer.Snapshot(),assassinProfile:DevelopmentAssassin.Snapshot(),freeTesting:FreeTesting&&!normalVerification,treeEvasion:DevelopmentTreeEvasion,
+                economySettings:DevelopmentEconomy.Snapshot(),pauseForShop:DevelopmentEconomy.ShopEnabled&&!normalVerification,neutralCamps:DevelopmentGoblins.Snapshot());
             _camera=GetNode<Camera3D>("Camera3D");_grid=GetNode<Node3D>("GridOverlay");
             InitializeVisibleSurface();
             InitializeTacticalGrid();
@@ -163,6 +168,7 @@ public partial class MobaBetaBattlefield : Node3D
         foreach(var terrain in FindChildren("*","Terrain3D",true,false))
             terrain.Call("set_camera",_camera);
         _turn=MobaTacticalHud.Text(_hud.TopLeft,"",MobaHudStyle.Heading);_readiness=MobaTacticalHud.Text(_hud.TopLeft,"",MobaHudStyle.Caption);
+        BuildEconomyHud();
         BuildGridToggle();
         _status=MobaTacticalHud.Text(_hud.Developer,"",12);_status.AutowrapMode=TextServer.AutowrapMode.WordSmart;
         _details=MobaTacticalHud.Text(_hud.Developer,"",12);_details.AutowrapMode=TextServer.AutowrapMode.WordSmart;
@@ -212,6 +218,7 @@ public partial class MobaBetaBattlefield : Node3D
         _readiness.Text=Session.Readiness(1).Text+"     "+Session.Readiness(2).Text;
         _turn.Modulate=player==1?new(.4f,.8f,1):player==2?new(1,.5f,.55f):Colors.Gray;
         if(Session.Victory.IsFinished)_turn.Text=$"Round {Session.Round} · MATCH FINISHED · "+(Session.Victory.WinnerTeamId is { } winner?$"PLAYER {winner} WINS":"DRAW (DEV tie policy)");
+        RefreshEconomyHud();
         if(Session.SelectedCharacter is { } c)
         {
             var state=Session.Capture(c.Id);var stats=c.BaseStats;
@@ -224,6 +231,12 @@ public partial class MobaBetaBattlefield : Node3D
         }
         else _details.Text="No unit selected. Left click a friendly model or its tile; right click to deselect.\nBlue: can move · Red: can attack · White outline: path · Cyan/gold/purple floors are authored zones.";
         _endActivation.Disabled=!FromPlannedCell(()=>MobaCommandPresentation.CanEndActivation(Session));
+        // Units placed back at round start (buybacks, returning goblins) jump to their tile.
+        if(!ReferenceEquals(_respawnsShown,Session.LastRespawned))
+        {
+            _respawnsShown=Session.LastRespawned;
+            foreach(var id in Session.LastRespawned)if(FindPawn(id) is { } back)back.ReconcileToRuntime(Layout.Board);
+        }
         foreach(var view in _fixtures)
         {
             if(!GodotObject.IsInstanceValid(view)||!view.IsInsideTree()||view.IsQueuedForDeletion()||!Session.Characters.ContainsKey(view.CharacterId))continue;
@@ -238,7 +251,8 @@ public partial class MobaBetaBattlefield : Node3D
         // Refresh after targeting modes have reconciled completion/cancellation/timeout.
         string? healthTarget=_abilityMode&&_abilityTarget is { } abilityTarget&&FromPlannedCell(()=>Session.PreviewAbility(_abilityDestination,abilityTarget)).CanExecute?abilityTarget:
             _attackMode&&_attackTargetId is { } attackTarget&&PreviewPlannedAttack(attackTarget).CanExecute?attackTarget:null;
-        _combatHud.Refresh(Session,healthTarget);
+        _combatHud.Refresh(Session,healthTarget,_inspectUnit);
+        RefreshHoverCard();
         foreach(var view in _fixtures)
         {
             if(!GodotObject.IsInstanceValid(view))continue;
@@ -340,6 +354,12 @@ public partial class MobaBetaBattlefield : Node3D
         if(id is null&&floor is { } destination&&Session.SelectedCharacter is not null)
         {PlanMove(destination);return;}
         RunCommand(()=>Session.Select(id));
+    }
+    private void RefreshHoverCard()
+    {
+        var inspected=_inspectUnit is { } id&&id!=Session.SelectedFixtureId&&!_combatHud.CombatPlaying&&
+            Session.Characters.TryGetValue(id,out var unit)&&!unit.IsDefeated?unit:null;
+        _hud.ShowHoverCard(inspected is null?null:MobaHudPresentation.Capture(Session,inspected.Id),inspected?.TeamId,GetViewport().GetMousePosition());
     }
     /// <summary>The unit and floor tile under a screen point, using the same rules for clicks and for hovering.</summary>
     private string? UnitAt(Vector2 screen,out Cell? floor,out string? floorOccupant)
@@ -576,7 +596,8 @@ public partial class MobaBetaBattlefield : Node3D
         if(Engine.IsEditorHint())return;
         // Physics picking is only valid here; the clock reads the result if time runs out while a target is hovered.
         var cursor=GetViewport().GetMousePosition();
-        _hoverUnit=(_attackMode||_abilityMode)&&IsBattlefieldPoint(cursor)?UnitAt(cursor,out _,out _):null;
+        _inspectUnit=IsBattlefieldPoint(cursor)?UnitAt(cursor,out _,out _):null;
+        _hoverUnit=_attackMode||_abilityMode?_inspectUnit:null;
         if(_pendingSelection is not { } screen)return;
         _pendingSelection=null;if(!Session.IsPresentationBusy&&!StagedWalking)SelectAt(screen);
     }
@@ -679,6 +700,7 @@ public partial class MobaBetaBattlefield : Node3D
         AdvanceCamera(delta,x,z,turn);
         AdvanceMovementViews(delta);
         foreach(var view in _fixtures)view.AdvanceDefeat(delta);
+        AdvanceShopReveal(delta);
         UpdateTrees(delta);
         AdvanceActivationClock();
         RefreshMatchHud();
@@ -866,10 +888,10 @@ public partial class MobaBetaBattlefield : Node3D
                 _endActivation.EmitSignal(Button.SignalName.Pressed);
                 Check(completed.Add(actor.Id),"Unit activated twice");
                 if(Session.Round==initialRound)Check(actor.HasActedThisRound,"Domain activation flag");
-                if(Session.Round==initialRound&&Session.Characters.Values.Any(c=>c.TeamId!=player&&c.CanAct))
+                if(Session.Round==initialRound&&Session.Characters.Values.Any(c=>c.TeamId is 1 or 2&&c.TeamId!=player&&c.CanAct))
                     Check(Session.CurrentPlayer!=player,"Players must alternate when both are eligible");
             }
-            Check(completed.Count==Session.Characters.Count&&Session.Round==initialRound+1,"Automatic round reset");
+            Check(completed.Count==Session.Characters.Values.Count(c=>!Session.IsNeutral(c))&&Session.Round==initialRound+1,"Automatic round reset");
             Check(Session.Characters.Values.All(c=>!c.HasActedThisRound),"Readiness reset");
             var nigel=_fixtures.Single(f=>f.CharacterId=="nigel");
             var authoredNigelCell=Layout.Fixtures.Single(f=>f.CharacterId=="nigel").Cell;
@@ -992,7 +1014,7 @@ public partial class MobaBetaBattlefield : Node3D
                 AdvanceMovementViews(20);RefreshMatchHud();Check(view.Cell==destination&&view.GlobalPosition==CellPosition(destination)&&!view.Moving,$"Independent visual reconciliation: {actor.Id}");
                 Check(travelled.Add(actor.Id),"No duplicate movement activations");_endActivation.EmitSignal(Button.SignalName.Pressed);
             }
-            Check(travelled.Count==Session.Characters.Count,"All ten fixtures complete movement/alternating activations");
+            Check(travelled.Count==Session.Characters.Values.Count(c=>!Session.IsNeutral(c)),"All ten fixtures complete movement/alternating activations");
             _resetMatch.EmitSignal(Button.SignalName.Pressed);
             VerifyObjectiveSmoke();
             VerifyTimerSmoke();
@@ -1003,6 +1025,7 @@ public partial class MobaBetaBattlefield : Node3D
             VerifyHealthBarSmoke();
             VerifyPolishSmoke();
             await VerifyModelPickingSmoke();
+            VerifyEconomySmoke();
             VerifyFreeTestingSmoke();
             float size=_camera.Size;
             _UnhandledInput(new InputEventMouseButton {ButtonIndex=MouseButton.WheelUp,Pressed=true,Position=_hud.BattlefieldRect.GetCenter()});

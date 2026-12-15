@@ -26,7 +26,7 @@ public sealed class CastleControlService
     }
     private (bool Contested,int? Occupier) Occupancy(IReadOnlySet<GridPosition> cells)
     {
-        var teams=_characters.Values.Where(c=>!c.IsDefeated&&c.TacticalPosition is { } p&&cells.Contains(p)).Select(c=>c.TeamId).Distinct().ToArray();
+        var teams=_characters.Values.Where(c=>!c.IsDefeated&&c.TeamId is 1 or 2&&c.TacticalPosition is { } p&&cells.Contains(p)).Select(c=>c.TeamId).Distinct().ToArray();
         return(teams.Length>1,teams.Length==1?teams[0]:null);
     }
     public MobaZoneControl Castle(string id)

@@ -50,7 +50,8 @@ Guiding principles: positioning over raw damage; flanking always has counterplay
 - Trees are walkable brush. They turn translucent around a unit; they give **no concealment** (no rule decided).
 - **A unit standing on a tree is harder to hit — CONFIRMED 14 December 2026.** DEV stand-ins: 20 percentage points, 20 authored tree tiles (one under each visible tree, 10 per side), bushes and grass do not count, and it does not add to Smoke Veil (the better one applies).
 - **An invisible Assassin is drawn translucent for now — CONFIRMED 14 December 2026.** Display only; who may target it is unchanged.
-- Six cells are reserved for future neutral camps: (9,3)/(20,3), (9,18)/(20,18), (12,9)/(17,9). No camps exist yet; camps are never objectives.
+- Six cells are reserved for future neutral camps: (9,3)/(20,3), (9,18)/(20,18), (12,9)/(17,9). Camps are never objectives.
+- **Lane goblins — CONFIRMED 14 December 2026.** Hollow Court has five neutral goblins (team 0) at (8,3), (14,4), (21,3), (13,17) and (16,17). They are weak: most units defeat one with two basic attacks. They occupy and block their tile, can be attacked by either team, never act on their own, and counter when attacked and in range. Attacking one pays engage gold; defeating one pays the normal kill gold but **no VP**. A goblin's counter-kill credits nobody. A fallen goblin returns to its own tile at full health after a few rounds, waiting while the tile is occupied. DEV values (`NeutralCampSettings`): 28 HP, STR 10, DEF 4, INT 2, RES 4, SPD 10, claws (no triangle, Power 3, accuracy 90, range 1), return 3 rounds after falling.
 - Spawn → own castle costs 6 MOV, castle → ruins 5, spawn → ruins 12.
 
 ## 3. Characters and stats
@@ -136,7 +137,7 @@ Example: a 2-round status applied in round 2 is active in rounds 2 and 3 and exp
 
 | # | Phase | Behaviour |
 |---|---|---|
-| 1 | Shop | Buy, assign gear from shared inventory, buy back. *Not built.* |
+| 1 | Shop | Each team in turn buys weapon tiers, stat items and buybacks (built; DEV: not before round 1 and never after victory). Shared inventory *not built.* |
 | 2 | Poison | All ticks applied together from a snapshot; shields absorb first; then deaths and loot; survivors' severity +2 |
 | 3 | Delayed damage | Oldest first (creation sequence); shield, HP, death after each; cancel attacks on dead targets |
 | 4 | Timed statuses | Decrement and remove expired |
@@ -175,7 +176,7 @@ A unit must stand on one of the four tiles around the crystal for its team to ge
 
 | Award | VP | When |
 |---|---:|---|
-| Defeat an enemy (including by counter/follow-up) | 1 | Queued, settled at round end |
+| Defeat an enemy (including by counter/follow-up) | 1 | Queued, settled at round end; goblins give none |
 | Castle capture bonus | 0 | Queued, settled at round end |
 | Hold each forward castle (owned, occupied, uncontested) | 1 | Round end |
 | Sole control of the centre | 2 | Round end |
@@ -184,16 +185,32 @@ All round awards settle together, so both totals update simultaneously. After vi
 
 ## 9. Economy, death and redeployment
 
-Rules below are **CONFIRMED but not yet built**.
+Rules below are CONFIRMED. **Built:** gold income, the between-round shop (weapon tiers, permanent stat items, buyback), coin-pile loot and buyback placement (DEV economy balance v1.0, below). **Not built:** shared team inventory, consumables, armour.
 
 - **Shared team inventory and treasury.** Weapons, scrolls and consumables are team-owned and assigned only in the Shop phase (Time Weaver's Arcane Transmutation is the exception).
 - **Consumables.** Basic Cleanse removes one chosen negative status; Greater Cleanse removes all. Both are Utility Actions and leave the Main Action. Neither removes buffs, shields or pending delayed damage. Heavy healing/offensive consumables normally cost the Main Action.
 - **Death.** The unit loses temporary buffs, debuffs and personal shield HP. Cooldown deadlines continue. Permanent upgrades and Time Weaver stacks persist. Terrain it created stays until expiry. Effects it placed on allies follow their own rules.
-- **Loot.** Equipped weapons and armour drop as one pile on the death tile, valued at original purchase price. A living unit collects by **ending movement** on the tile (a legal teleport counts; passing through does not). Collection is free. Allied pickup pays **50%** and enemy pickup **25%** of the value as team gold; uncollected loot pays nothing. Loot from round R expires at the end of R+1. The collector gains gold only, never the gear.
-- **Defeat — CONFIRMED 14 December 2026.** A defeated unit plays its death animation, then disappears from the board. It can only return through buyback; until that is built it stays out for the rest of the match.
+- **Loot — percentages CONFIRMED 14 December 2026 (replaces 50%/25%).** A unit that dies drops all the gold its bought weapon was worth as one pile of coins on its death tile. A living unit collects by **ending movement** on the tile (a legal teleport counts; passing through does not). Collection is free. The fallen unit's own team recovers **100%** and the enemy gets **50%** as team gold; uncollected loot pays nothing. Loot from round R expires at the end of R+1 (DEV). The collector gains gold only, never the gear; the fallen unit returns with its starting weapon.
+- **Income — CONFIRMED 14 December 2026.** A team earns gold when one of its units starts a combat (hit or miss; counters do not count), when it defeats a unit, and at round end for each teleport zone (forward castle) it holds uncontested. The centre objective pays double a castle. Each home castle also pays a fixed base income at round end unless an enemy unit stands inside it. Amounts are DEV (below).
+- **Shop — CONFIRMED 14 December 2026.** The shop opens at the end of each round. Each team in turn spends gold on its units: weapon tiers (Sword 1, Sword 2, Lance 1 … placeholders for stronger weapons), permanent stat items, and buyback of defeated units. Stat items stay on the unit through death and buyback. Because they are permanent, they cost more than the weapon upgrade with the same effect, and each unit may buy **at most one stat item per round** (both CONFIRMED 14 December 2026). *v1.0 note:* the v1.0 price table prices Vigor Charm and Sage's Bead at 60, the same as a Tier 1 weapon, so the code enforces the rule only where the effects really match: Might Band and Arcane Sigil (+2 STR/INT) must cost more than the weapon tier giving +2 Power. **Designer to confirm** that this narrower reading is intended. The shop screen appears only after the round's animations have finished.
+- **Defeat — CONFIRMED 14 December 2026.** A defeated unit plays its death animation, then disappears from the board. It can only return through buyback (built); otherwise it stays out for the rest of the match.
 - **Buyback.** Bought in the Shop. The unit returns at 100% HP with no temporary effects, keeping progression and cooldown deadlines, and can act that round. It is placed in Preparation: its original start tile if free; otherwise the nearest legal tile in its deployment zone (random among ties); otherwise the nearest legal tile anywhere (random among ties). Use injectable RNG.
 
-**UNRESOLVED:** prices, starting gold, income, buyback cost, inventory limits, resale, 25% rounding, a board with no legal respawn tile, objective income.
+**DEV economy balance v1.0 (14 December 2026; defaults in `EconomySettings`, inspector `DevelopmentEconomy` → `BetaEconomySettings`, grouped by section).** Provisional: these are development values for playtesting, not final balance.
+
+| Group | Values |
+|---|---|
+| Starting Treasury | 50 gold per team, awarded once (ledger round 0). No shop before round 1 (`OpenShopBeforeFirstRound` off), so the first shop is after round 1. |
+| Combat Income | Start a combat +10 (hit or miss; counters never pay). Kill +20 to the credited team. |
+| Objective Income (round end) | Home castle +35 unless an enemy stands inside. Each held, uncontested forward castle +15. Centre +30 (always `CentreIncomeMultiplier` × a forward castle, default 2). |
+| Weapon Prices / Power | Tier 1 +2 Power, 60 total · Tier 2 +4 Power, 150 total · Tier 3 +6 Power, 280 total. The Power bonus is the tier's total, not cumulative. Upgrading pays the difference (60 → 90 → 130). A death drops the full total value. |
+| Permanent Stat Items | Vigor Charm +6 HP 60 · Sage's Bead +2 WIS 60 · Warding Veil +2 RES 70 · Iron Plate +2 DEF 80 · Might Band +2 STR 90 · Arcane Sigil +2 INT 90 · Swift Boots +3 SPD 100. Max 3 copies per item per unit; each further copy costs +50% of the base (e.g. 70/105/140). One stat item per unit per round. **No Movement upgrade.** |
+| Buyback | 40 + 10 × round (round 2 = 60, round 5 = 90, round 10 = 140). Both numbers configurable. |
+| Loot | Own team recovers 100%, enemy collects 50% (rounded down). Piles last through the following round. |
+
+Optional diagnostics (`EconomyDiagnostics`, off by default; or launch with `-- --economy-diagnostics`) write a per-team, per-round CSV and a match summary to `artifacts/economy/` (editor) or `user://economy` (export). They only read the gold ledger.
+
+**UNRESOLVED:** final prices, shared inventory and resale, consumables in the shop, armour, a board with no legal respawn tile (DEV: the unit stays out and the gold is spent).
 
 ## 10. Shields and support
 
@@ -220,11 +237,11 @@ Decide these before the dependent feature is built. The detailed register is `Te
 | 7 | Permanent VP values; tiebreaker | Final scoring |
 | 8 | Who acts first each round; uneven unit counts | Fairness |
 | 9 | Line of sight, fog of war, elevation | Ranged play, map design |
-| 10 | Economy numbers (gold, prices, buyback, income) | Shop |
+| 10 | Economy numbers — DEV economy balance v1.0 set 14 December 2026; projections in `artifacts/economy/simulation-report.md`; need playtesting | Final balance |
 | 11 | Defeat credit for Poison, delayed and collision deaths | Scoring |
 | 12 | Brutal Knockback blocked pushes and map edges | Nigel UI |
 | 13 | Resolved in §10 | Provoking Roar |
-| 14 | Neutral camps: whether they exist and what they do | Jungle route |
+| 14 | Resolved in §2 (lane goblins, 14 December 2026); camps at the six reserved cells still undecided | Jungle route |
 | 15 | Resolved in §10 | Sanctuary after death |
 | 16 | May the Assassin teleport onto an enemy Spectral Wall tile? Currently yes | Smoke Bomb |
 | 17 | Final tree dodge amount; whether it adds to Smoke Veil | Balance |

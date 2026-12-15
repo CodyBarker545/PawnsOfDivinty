@@ -8,6 +8,9 @@ using PawnsOfDivinity.Core.Abilities;
 using PawnsOfDivinity.Core.Combat;
 using PawnsOfDivinity.Core.Statuses;
 using PawnsOfDivinity.Core.Terrain;
+using PawnsOfDivinity.Core.Economy;
+using PawnsOfDivinity.Core.Equipment;
+using PawnsOfDivinity.Core.Neutral;
 
 namespace PawnsOfDivinity.Gameplay.Levels;
 
@@ -45,8 +48,11 @@ public sealed partial class MobaHotseatSession
 
     public MobaHotseatSession(MobaBetaLayout layout, int startingPlayer = 1,
         IRandomRollProvider? random = null,bool developmentOpenTargeting = true,DevelopmentScoringProfile? scoringProfile=null,
-        ActivationTimerConfiguration? timerConfiguration=null,IActivationTimeSource? timeSource=null,AssassinDevelopmentProfile? assassinProfile=null,bool freeTesting=false,int treeEvasion=DefaultTreeEvasion)
+        ActivationTimerConfiguration? timerConfiguration=null,IActivationTimeSource? timeSource=null,AssassinDevelopmentProfile? assassinProfile=null,bool freeTesting=false,int treeEvasion=DefaultTreeEvasion,
+        EconomySettings? economySettings=null,bool pauseForShop=false,IRandomIndexProvider? placementRandom=null,NeutralCampSettings? neutralCamps=null)
     {
+        NeutralCamps=neutralCamps??NeutralCampSettings.Default;NeutralCamps.Validate();
+        var goblin=NeutralCamps.CreateDefinition();
         ArgumentOutOfRangeException.ThrowIfNegative(treeEvasion);
         TreeEvasion=treeEvasion;
         ArgumentNullException.ThrowIfNull(layout);
@@ -56,8 +62,11 @@ public sealed partial class MobaHotseatSession
         var roster=new Dictionary<string,Character>(StringComparer.Ordinal);
         foreach(var fixture in layout.Fixtures)
         {
-            if(fixture.TeamId is not (1 or 2))throw new ArgumentException($"Fixture {fixture.CharacterId}: Player must be 1 or 2.");
-            var definition=CharacterRegistry.GetCharacter(fixture.DefinitionId)
+            bool neutral=fixture.TeamId==NeutralCampSettings.NeutralTeamId;
+            if(neutral&&fixture.DefinitionId!=NeutralCampSettings.GoblinDefinitionId)
+                throw new ArgumentException($"Fixture {fixture.CharacterId}: Player 0 (neutral) is only for DefinitionId '{NeutralCampSettings.GoblinDefinitionId}'.");
+            if(!neutral&&fixture.TeamId is not (1 or 2))throw new ArgumentException($"Fixture {fixture.CharacterId}: Player must be 1, 2 or 0 (neutral goblin).");
+            var definition=neutral?goblin:CharacterRegistry.GetCharacter(fixture.DefinitionId)
                 ?? throw new ArgumentException($"Fixture {fixture.CharacterId}: unknown exact registry DefinitionId '{fixture.DefinitionId}'.");
             var character=CharacterFactory.Create(definition,fixture.CharacterId,fixture.TeamId);
             character.SetTacticalPosition(fixture.Cell);
@@ -71,8 +80,9 @@ public sealed partial class MobaHotseatSession
         }
         Characters=new ReadOnlyDictionary<string,Character>(roster);
         InitializeObjectives(scoringProfile??DevelopmentScoringProfile.Default);
+        InitializeEconomy(economySettings,pauseForShop,placementRandom);
         StartingPlayer=startingPlayer;
-        Activations=new(roster.Values.Where(c=>c.TeamId==1),roster.Values.Where(c=>c.TeamId==2),startingPlayer,Lifecycle);
+        Activations=new(roster.Values.Where(c=>c.TeamId==1),roster.Values.Where(c=>c.TeamId==2),startingPlayer,Lifecycle,roster.Values.Where(IsNeutral));
         var walls=Walls;
         var ice=Ice;
         foreach(var unit in roster.Values)unit.TerrainIce=ice;
@@ -89,7 +99,7 @@ public sealed partial class MobaHotseatSession
         var timer=timerConfiguration??new();InitializeTimer(FreeTesting?timer with {Enabled=false}:timer,timeSource);
     }
 
-    public bool CanSelect(string fixtureId) => Characters.TryGetValue(fixtureId,out var c)
+    public bool CanSelect(string fixtureId) => Characters.TryGetValue(fixtureId,out var c)&&!IsNeutral(c)
         && !Victory.IsFinished&&!RequiresManualRecovery&&!IsPresentationBusy&&Lifecycle.CurrentPhase==RoundPhase.AlternatingActivations
         && (FreeTesting?!c.IsDefeated:c.CanAct && (Activations.ActiveCharacter is { } active ? ReferenceEquals(c,active) : c.TeamId==Activations.NextTeamId));
 
@@ -130,6 +140,7 @@ public sealed partial class MobaHotseatSession
     {
         _activationSerial++;
         CancelAssassinTargeting();_approaches.Clear();
+        DropLootForNewDefeats();
         if(FreeTesting)
         {foreach(var c in Characters.Values)c.ResetActivation();return new(BattlefieldOutcome.Completed," Free testing: choose either team; no turn handoff.");}
         if(Victory.IsFinished)return new(BattlefieldOutcome.Completed," Match finished.");
@@ -141,8 +152,10 @@ public sealed partial class MobaHotseatSession
             {RequiresManualRecovery=true;return new(BattlefieldOutcome.Failed,cleanup.Reason);}
             Lifecycle.AdvancePhase(); // Authoritative end-of-round scoring boundary.
             SettleRoundObjectives();
+            DropLootForNewDefeats();RecordRoundIncome();ExpireLoot();RecordEconomyRound();
             if(Victory.IsFinished)return new(BattlefieldOutcome.Completed,Victory.WinnerTeamId is { } winner?$" Player {winner} wins at {Victory.BlueVP}:{Victory.RedVP} VP.":" Draw under development tie policy.");
             Lifecycle.StartNextRound();
+            if(ShopDueThisRound){OpenShop();return new(BattlefieldOutcome.Completed,$" Round {Round-1} complete. {Team(ShoppingTeam!.Value)} team: open the shop.");}
             PrepareCurrentRound();
             return new(BattlefieldOutcome.Completed,$" Round {Round} begins; activation readiness reset.");
         }
@@ -160,12 +173,13 @@ public sealed partial class MobaHotseatSession
                 case RoundPhase.PoisonBatch:new PoisonBatchProcessor(Lifecycle).Process(Characters.Values);break;
                 case RoundPhase.DelayedAttacks:new DelayedAttackProcessor(_delayed,Lifecycle).Process(Characters.Values);break;
                 case RoundPhase.TimedStatusUpdate:new TimedStatusBatchProcessor(Lifecycle).Process(Characters.Values);break;
-                case RoundPhase.Preparation:new RoundPreparationCoordinator(Activations,Lifecycle).Process(Characters.Values,StartingPlayer);break;
+                case RoundPhase.Preparation:PlaceBuybacks();PlaceNeutralRespawns();new RoundPreparationCoordinator(Activations,Lifecycle).Process(Characters.Values,StartingPlayer);break;
                 default:throw new InvalidOperationException("Unexpected beta round-start phase.");
             }
             Lifecycle.AdvancePhase();
         }
         if(Round>1)ReconcileControl("round-start:"+Round,Characters.Values.Count(c=>!c.IsDefeated)<livingBefore); // No invented Poison/delayed kill credit.
+        DropLootForNewDefeats(); // Poison or delayed damage at round start still drops the weapon's gold.
     }
 
     public int RemainingMovement=>SelectedCharacter is { } c&&CanSelect(c.Id)
@@ -244,7 +258,7 @@ public sealed partial class MobaHotseatSession
         var result=_movement.Execute(request);
         if(result.Outcome==MovementOutcome.Completed&&actor.Definition?.Id=="hooded_assassin")_approaches[actor.Id]=(_activationSerial,Round,preApproach);
         if(result.TraversedPath.Count>1)PendingVisualMovement=result;
-        if(result.Outcome==MovementOutcome.Completed)ReconcileControl("move:"+result.RequestId);
+        if(result.Outcome==MovementOutcome.Completed){ReconcileControl("move:"+result.RequestId);CollectLoot(actor);}
         if(result.Outcome is MovementOutcome.PartiallyApplied or MovementOutcome.Failed)RequiresManualRecovery=true;
         return result;
     }
