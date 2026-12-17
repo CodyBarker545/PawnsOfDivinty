@@ -1,6 +1,6 @@
 # Roadmap to a finished game
 
-This replaces the earlier studio, character, environment and v1.0 development roadmaps (kept in `Docs/archive/`). Tick boxes only after the work is verified in game and the test suite is green.
+This replaces the earlier development roadmaps. Tick boxes only after the work is verified in game and the test suite is green.
 
 ## What "finished" means (v1.0)
 
@@ -87,6 +87,7 @@ Rules are confirmed in `GAME_DESIGN.md` §9; numbers need M2 #10.
 
 - [ ] Main menu (Play, Settings, Credits, Quit)
 - [ ] Match setup: team names/colours, timer on/off and length, draft
+- [ ] Prototype the [Hall of the Draw character selection scene](ART_DIRECTION.md#character-selection--hall-of-the-draw) with waiting souls, focus previews and divine threads that lift confirmed picks to the team ledges.
 - [ ] Pass-the-device screen between hotseat turns (hides the board so invisibility means something)
 - [ ] Pause menu (resume, settings, concede, quit)
 - [ ] Settings: quality profile, resolution/fullscreen, volume, key rebinding (grid key already rebindable)
@@ -113,7 +114,7 @@ Rules are confirmed in `GAME_DESIGN.md` §9; numbers need M2 #10.
 - [ ] Fix death grounding and prop clipping on all rigs
 - [ ] Bow string constraint; finger closure where rigs allow
 - [ ] Alternating off-hand Assassin strike; heavier Nigel recovery; Colossus thrust return
-- [ ] Meadow shelf seam at grazing angles; wheel ruts / wreckage props near the crater
+- [ ] Build the separate [Godot visual test scene](ART_DIRECTION.md#planned-godot-visual-test-scene) so Cody can compare effects, adjust sliders and save presets before choosing the battlefield look.
 - [x] Animated unit panel portraits for five Hollow Court characters
 - [ ] Draft portraits outside the world lighting pass
 - [x] Victory poses for the five Hollow Court characters

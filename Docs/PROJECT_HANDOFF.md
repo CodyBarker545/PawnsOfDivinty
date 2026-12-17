@@ -2,6 +2,10 @@
 
 Start here if you are picking up Pawns of Divinity — a new session, a new agent, or the author after a break. Ten minutes with this page should be enough to make a safe first change.
 
+## Start here for visual work
+
+Read [Hand-painted Haunted Storybook](ART_DIRECTION.md) and open its linked paintings and character sheets before making visual decisions. Hollow Court below describes the playable prototype. The new island and visual test scene are concepts.
+
 ## The game in one paragraph
 
 Two players are gods moving five mortal champions each around a 30 × 20 grid battlefield, the Hollow Court: an old observatory courtyard with a home castle and a capturable forward castle per side, a jungle route to the north, a flank to the south and a fallen violet crystal in the centre. Units alternate activations — move, then optionally attack or use an ability. Holding forward castles and the centre, and defeating enemies, earns victory points at the end of each round; first to 15 wins. Six characters exist: Hooded Assassin, Gentle Guardian, Time Weaver, Nigel, Gravebound Colossus and Beothuk Spirit Guardian.

@@ -83,7 +83,7 @@ An optional per-rig `AnimationTree` with a matching state graph is supported, bu
 
 ## Shading masks (affects how clips look)
 
-Each playable model has Body and Detail 1024² UV0 masks in `Assets/Characters/<Character>/Textures/` (see `ART_DIRECTION.md`). Regenerate after any geometry or UV change:
+Each playable model has Body and Detail 1024² UV0 masks in `Assets/Characters/<Character>/Textures/`. Regenerate after any geometry or UV change:
 
 ```powershell
 & $blender -b --factory-startup --python-exit-code 1 -P Tools/CharacterUV.py

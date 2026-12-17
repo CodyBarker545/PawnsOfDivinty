@@ -7,7 +7,7 @@ What effects exist, the rules every effect must follow, and the plan for gamepla
 1. **Effects show results, never cause them.** An effect starts only after the session returns a result (hit, miss, heal, status applied, terrain created). No effect may change HP, position, statuses or turn order, and no gameplay waits on a particle system finishing.
 2. **Persistent world effects mirror gameplay state.** Smoke, ice, ghost walls and shields are drawn from the authoritative terrain/status data each refresh, and disappear when that data says they expire — not on a timer of their own.
 3. **Readability first.** Units, team colour, selection, movement and targeting marks must stay legible through any effect at the default tactical camera. Keep the grid visible.
-4. **Colour language** (from `ART_DIRECTION.md`): Blue team arcane `#537CD2`/`#4CBAFF`, Red team crimson `#843940`/`#FF5547`, neutral amethyst `#A38AF1`, contested amber `#FFC367`, sacred gold `#BFA06A`. Don't use team colours for neutral effects. Pair colour with shape or text for colour-blind players.
+4. **Existing Hollow Court effect colours**: Blue team arcane `#537CD2`/`#4CBAFF`, Red team crimson `#843940`/`#FF5547`, neutral amethyst `#A38AF1`, contested amber `#FFC367`, sacred gold `#BFA06A`. Don't use team colours for neutral effects. Pair colour with shape or text for colour-blind players.
 5. **Renderer budget.** GL Compatibility: no volumetric fog, no screen-space effects, no heavy full-screen passes. Prefer `CPUParticles3D` with low counts, unshaded additive quads, small bounded `OmniLight3D`s without shadows, and shader-driven tile overlays. Scale particle density by quality profile.
 
 ## Exists

@@ -1,160 +1,154 @@
-# Art direction
+# Pawns of Divinity — Hand-painted Haunted Storybook
 
-The visual rules for Pawns of Divinity. Part 1 is the lasting direction for any map or asset. Part 2 is the current, shipping look: the **Hollow Court** pass on `Scenes/CliffsideArenaHollowCourt.tscn`. The original Art Bible v0.1, the environment style guide and the AI production workflow are in `Docs/archive/` for detail.
+**Current visual direction · 17 December 2026**
 
-# Part 1 — Direction
+Aim for the feeling Cody describes as **“the scary part of a kids’ cartoon.”** Give players a moment to enjoy a familiar scene before they spot something unsettling. In the bridge painting, the view from the riverbank frames a patch of stormy sky through the arch. Look again and you can make out a pair of eyes in the clouds.
 
-## Vision
+For new visual work, open the paintings below before sketching, modelling, texturing or writing shaders. Use the island for the world, the spruce trail for tactical readability and the relevant character sheet for identity. Hollow Court describes the running prototype. Its layout, earlier art guides, older concept variants and existing models carry no visual requirements into this direction.
 
-Stylized dark fantasy: a world shaped by the rise and collapse of divine civilizations. Weathered fortresses, sacred ruins, dense forests and scars of supernatural impact. Strong silhouettes, cohesive hand-painted-looking surfaces, muted natural colour and selective magical light — always subordinate to tactical readability.
+## The island
 
-**Avoid:** photorealistic asset packs mixed with cartoon models, glossy masonry, bright saturated terrain, darkness that hides units, overwhelming particles, clutter that hides characters, and geometry that adds nothing at the gameplay camera.
+[![Isle of Mourning painted overview](../SourceAssets/levels/Concept_Art/IsleOfMourning-02/01-Island.png)](../SourceAssets/levels/Concept_Art/IsleOfMourning-02/01-Island.png)
 
-## Five pillars
+The **Isle of Mourning** is a working setting. Players act as gods. Mortals see a real, windswept island above a dangerous sea. Let a constellation suggest a hand and cloud folds suggest eyes. Keep the gods out of the action space. No giant chess table, figurine bases or hands picking people up.
 
-1. **Stylized realism.** Recognizable, believable objects with exaggerated, deliberate shapes. Fine detail supports large forms.
-2. **Ancient and weathered.** Chipped stone, moss in joints, worn timber, ruins that collapsed naturally.
-3. **Sacred versus corrupted.** Sacred: order, symmetry, circles, restrained gold light. Corrupted: fractured forms, irregular growth, controlled violet light.
-4. **Tactical readability.** From the default camera a player must identify units, teams, routes, blockers, objectives and effects. Gameplay information beats decoration every time.
-5. **Cohesive craftsmanship.** Shared shape language, texture density, roughness, scale and saturation. A beautiful asset that doesn't belong is rejected or reworked.
+| Open the reference | What to carry forward |
+|---|---|
+| [Island overview](../SourceAssets/levels/Concept_Art/IsleOfMourning-02/01-Island.png) | A high stone crossing, an open ford by the red bell tree and a low timber crossing through spruce. Connect the approaches so a player can see alternatives. |
+| [Beneath the mourners](../SourceAssets/levels/Concept_Art/IsleOfMourning-02/02-Mourners.png) | Set the black hollow of a hood against the sky. Use the arch to frame the watching eyes. Paint the current in hooked strokes around rocks. |
+| [Spruce trail](../SourceAssets/levels/Concept_Art/IsleOfMourning-02/03-SpruceTrail.png) | Keep the middle of the path quiet. Frame it with dark, uneven tree groups. The small bell and ribbon reward a closer look. |
+| [Ruined abbey](../SourceAssets/levels/Concept_Art/IsleOfMourning-02/04-Abbey.png) | Wind blows leaves through a roofless nave. The candles stay lit. Let the player discover the hand through the broken window. |
 
-## Readability rules
+The paintings establish mood and relative landmarks. Distances, routes and scale still need a shared blockout. Gameplay rules and grid data determine movement, cover and objectives. Keep selection and movement overlays distinct from the terrain.
 
-- Judge everything at the **default tactical view** first, then rotated and zoomed.
-- Ground is quieter than characters. Strong saturation is reserved for team identity, objectives, selection/targeting and magic.
-- Blue and Red must stay distinct on grass, stone and forest. Always pair team colour with shape or text for colour-blind players.
-- Selected and targeted units get deliberate emphasis; effects never hide units, HP bars or the grid.
-- A block of trees on a tile must still read as cover; large trees stay off the grid.
-- Character materials must separate from similarly coloured terrain; dark designs get rim light.
-- Portraits, stat panels, journal and command UI stay outside the world lighting pass.
+## The five playable champions
 
-## Factions
+Open each full sheet for poses, equipment, expressions and palette. Keep adult proportions and a distinct silhouette from above. Test each identity at play size before adding small details.
 
-| Faction | Side | Architecture | Accent |
-|---|---|---|---|
-| Aether Spire | Blue | Tall, vertical, ceremonial; pale slate, narrow towers, elegant arches, gold sacred detail | Muted blue / arcane |
-| Forgebound Ridge | Red | Broad, heavy, fortified; darker masonry, iron and timber, warm forge light | Muted red / crimson |
+| Character sheet | Preserve at a distance | Show up close |
+|---|---|---|
+| [Hooded Assassin](../SourceAssets/characters/Concept_Art/HauntedStorybook-01/HoodedAssassin.png) | Low stance, bent crimson hood, leaf-torn cape, twin Vesper daggers | His smirk vanishes when he hears the bell. |
+| [Gentle Guardian](../SourceAssets/characters/Concept_Art/HauntedStorybook-01/GentleGuardian.png) | Sweeping rose and cream drape, dark waves of hair, raised Sunleaf scroll | A ginger cat shelters at her ankle. Her expression changes before she steps in to protect it. |
+| [Nigel](../SourceAssets/characters/Concept_Art/HauntedStorybook-01/Nigel.png) | Broad green orc, black forked beard against a grey pelt, heavy Sunder axe | The same face can roar and go cross-eyed watching a moth. |
+| [Gravebound Colossus — doorless v2](../SourceAssets/characters/Concept_Art/HauntedStorybook-01/GraveboundColossus-Doorless-v2.png) | A walking cathedral. The open entrance occupies the entire head space. Keep it doorless in every view. | The candlelit stairway recedes impossibly far inside. Preserve the empty threshold, with no face, helmet or door leaves. Use the Spire lance and Chancel shield studies. |
+| [Beothuk Spirit Guardian](../SourceAssets/characters/Concept_Art/HauntedStorybook-01/BeothukSpiritGuardian.png) | Windblown hair, grey mantle, ochre accents and the long curve of the Rime bow | Quiet watchfulness and a restrained smile. The ice magic is fictional. The sheet is fantasy concept art. Never present it as evidence of Beothuk beliefs, dress or practices. |
 
-Both share an older divine civilization: heavy foundations, monumental arches, circular sacred symbols, weathered carvings, broken pillars, substantial stairs. Faction differences never change gate widths, sight blockers, capture floors or other gameplay geometry. The red side may mirror blue assets with red accents, as it does today.
+These sheets guide design. Check anatomy, equipment fit and scale against the rig before production. No new sheet has been chosen for the Time Weaver.
 
-## Asset standards
+## Character selection — Hall of the Draw
 
-Every new asset passes these stages: **concept** (gameplay function, silhouette, scale, material family, references) → **model or generate** (Blender, Meshy) → **art review** against this page → **materials** (consistent UV scale and weathering) → **integration** (scale, lighting, camera-distance readability, performance) → **approval**.
+[Open the full Hall of the Draw painting](../SourceAssets/Environment/Concept_Art/Afterlife-01/02-HallOfTheDraw.png)
 
-- Consistent world scale and origins; feet and bases on the origin.
-- Prefer modular, reusable pieces; instance repeated objects (MultiMesh for scatter).
-- Collision only where gameplay needs it. Decoration has no collision or navigation.
-- Budgets come from profiling on target hardware, not fixed numbers. Current reference: about 5 ms/frame on High at 1080p on a GTX 1660 Ti.
-- Keep editable sources and licences in `SourceAssets/`.
+Cody chose this painting as the visual reference for character selection. The champions are already dead. Two gods draw them from their resting places to fight for their amusement. The player should feel the power of choosing a champion and see what that choice costs the soul.
 
-**AI-assisted assets.** AI speeds up execution; it does not set the visual identity. Every generation request states the art direction, gameplay purpose, silhouette, materials and colours, wear, camera distance and Blender/Godot requirements. Paid generation needs approval. Review every output before it enters the library. A coherent set of moderately detailed assets beats a set of impressive but mismatched ones.
+Frame two opposing ledges above a dark teal whirlpool. Recessed arches hold the waiting dead. Leave the chasm open between the teams. Trace fine threads up to the two high openings so the gods stay unseen. Use amber and blue light as in the painting, with team names and distinct markers for readability. Use the character sheets above for the actual champions.
 
-# Part 2 — Current look: Hollow Court
+Suggested interaction for a future prototype
 
-## The last light on the pass
+1. **Browse.** A focused soul lifts its head in its niche. A slack thread catches the light. Show the champion’s name, role and abilities in a steady, readable panel. Moving focus away lets the soul settle again.
+2. **Confirm.** Once the game accepts the pick, the thread pulls taut and draws the soul to the choosing god’s ledge. The candle in the empty niche keeps burning.
+3. **Review.** Keep each visible pick recognizable by silhouette and name. Respect the draft’s visibility rules. Let players move on without waiting for a camera sweep or animation.
 
-An old observatory still measures the sun long after its roof fell. A warm break in the clouds catches the crowns of the pines and the gilt edges of the stone. The sky goes from apricot at the ridge to ink blue overhead. The opposing armies are the brightest moving silhouettes. Look at the default tactical view first. At a glance the eye should find the ten figures, the four courts and the split violet crystal. The outer world should read as a single valley.
+The painting shows a full hall. The matching figures on opposing ledges do not establish duplicate-pick rules, selection order or what opponents can see.
 
-Keep the existing low-poly silhouettes. Use broad value changes for depth, a few deliberate fine marks near focal points, and cool shadows with visible structure. Keep character silhouettes clean with restrained faction rim light. Stay with the existing GL Compatibility renderer, existing terrain paint and the single playable scene `Scenes/CliffsideArenaHollowCourt.tscn`.
+## How to paint the world
 
-## Palette
+- Block in moss greens, violet slate shadows and deep teal water. Reserve vermilion for the bell tree and deliberate character accents. Use candlelight sparingly.
+- Paint broad strokes that describe the surface. Grass bends with the wind, stone breaks into planes and foam curls around obstacles. Save the heaviest ink edges for silhouettes.
+- Keep surfaces matte. Avoid glossy highlights, uniform noise, ornate trim on every object, oversized heads, anime faces and toy proportions.
+- Let a single strange detail interrupt an ordinary moment. Try a ribbon stirring beside a silent bell. When the wind stops, the bell rings once.
+- Check the tactical camera first. Can players distinguish both teams, a selected champion, a target and the routes behind them? Pair team colour with a shape cue. Check again in motion and at combat distance.
 
-| Anchor | Hex | Use |
-| --- | --- | --- |
-| Midnight | #18212E | Ink, seams, deepest recesses |
-| Slate | #3C4A59 | Masonry and broken walls |
-| Field | #526546 | Grass before direct light |
-| Fir | #294A40 | Canopy, woodland shadow |
-| Antique gold | #BFA06A | Engraved stone, trim, sunlit edges |
-| Crimson | #843940 | Red fabric and heraldry |
-| Arcane | #537CD2 | Blue heraldry |
-| Amethyst | #A38AF1 | Neutral impact crystal |
-| Amber | #FFC367 | Contested control, with a faster pulse |
+## Planned Godot visual test scene
 
-Treat these as anchors. Make faction rims lighter than fabric. Keep cyan, red, orange and mint tactical marks on their original materials. Preserve text labels and shape differences for players who cannot distinguish team hues. Keep portraits, statistics, the journal and command panels outside the world pass.
+**Proposed for Cody to compare and choose settings.** Build a separate scene with a short stretch of spruce trail, the ford, the bell tree and a champion from each team. Leave the match scene and gameplay data untouched.
 
-## Material recipes
+1. Start with painted terrain and a fixed tactical camera. Offer a close combat view. Hold pose, camera and lighting constant for each comparison.
+2. Give Cody independent toggles and strength sliders for outlines, stepped shading, rim light, shadows, colour grading, mist, water flow, wind and supernatural cues. Check availability in the current GL Compatibility renderer before choosing implementations.
+3. Include a baseline reset, A/B views, saved presets and frame time. Compare one change at a time, then preview the chosen mix with movement and targeting visible.
+4. Record Cody’s chosen settings here after review. No rendering preset or renderer change has been approved yet.
 
-| Asset | Authoring surface | Direction |
-| --- | --- | --- |
-| Units | `Assets/Shaders/Court/CourtStyle.tres` | Use three bands with thresholds 0.13 and 0.67 and transition half-width 0.135. Start with fill 0.60, faction rim 0.035 and unit glint 0.105. |
-| Plate and fabric | `Assets/Shaders/Retro/ModelSurface.gdshaderinc` | Use region weights for diffuse lift and roughness. Treat unknown atlases as fabric. Preserve painted detail through a smooth highlight roll-off. |
-| Silhouette | `Assets/Shaders/Court/Ink.tres` | Leave this legacy pass disconnected. Expanded backfaces cover interior pixels on the two-sided animated meshes. Check any future silhouette effect in motion and at tactical scale. |
-| Stone | `Assets/Levels/CliffsideArenaHollowCourt/Court/Masonry.gdshader` and `WeatheredSurface.gdshader` | Broad slate blocks, brighter upward edges, restrained granular relief and warm gilding. |
-| Center | `Assets/Levels/CliffsideArenaHollowCourt/Court/SunkenGround.tres` | Damp slate with a worn double ring, four points and fractures under the crystal. The ring is decorative. Keep the grid authoritative. |
-| Trees and rocks | `Assets/Levels/CliffsideArenaHollowCourt/Zones/UpperForestLane/WoodlandFoliage.gdshader` | Group cutout values, correct back faces, retain wind. Use zero wind on stone. |
-| Surroundings | `Assets/Levels/CliffsideArenaHollowCourt/Zones/OuterKingdom/KingdomSurface.tres` | Use the baked woodland, rock, road and verge masks. Reduce detail on distant rock and cool the ridges before distance fog. |
-| Playable lanes | `Assets/Levels/CliffsideArenaHollowCourt/Zones/RetroTerrain/HollowCourtTerrainAssets.tres` | Keep the painted grass, trail and moss indices. Control normal depth, albedo modulation and macro variation. Keep terrain elevation and collision unchanged. |
-| Magic | `WorldEffects` in the main scene | Tune neutral, blue, red, disputed, emission, pulse, float height, wind and particle density. Use the existing small lights and CPU motes. |
+### First 20 candidates to compare
 
-Scenery uses `Assets/Shaders/Court/Bands.gdshaderinc`. Characters use `CharacterLight.gdshaderinc` with the same warm directional key and continuous shadow attenuation. A cool, albedo-weighted fill replaces environment reflections and ambient light on units. Apply fill once per fragment so occlusion and light count cannot remove or multiply it. Keep local lights smooth. Leave WorldLighting and global exposure unchanged.
+This is the suggested review order. The paintings set the artistic target. Cody chooses which techniques achieve it. Keep unused options in the catalogue so later experiments can revisit them.
 
-Edit **Characters** in CourtStyle.tres and reopen the scene to regenerate cached materials. Each profile vector sets exposure, skin fill, plate glint strength and magical emission in that order. The Colossus uses a restrained mineral finish with separate gilding and a recessed luminous core. Protect markings on the Spirit Guardian, keep the Gentle Guardian's hair distinct from her skin, retain the Assassin's red cloth and separate Nigel's beard and pelt. Validate front, back, three-quarter, face and tactical views against the imported material under identical lighting.
+| # | Candidate | What to look for in the test scene |
+|---|---|---|
+| 1 | Hand-painted textures | Compare the trail against the spruce painting. Brush direction should describe grass, bark and stone even at tactical zoom. |
+| 2 | Ramp shading | Compare smooth shading with two and three shadow bands. Check the folds of the Guardian’s drape. |
+| 3 | Selective outlines | Compare silhouette edges alone with internal lines. Keep the Assassin’s daggers visible without tracing every grass blade. |
+| 4 | Colour grading | Compare the neutral image with cooler violet shadows. Preserve skin tones and team cues. |
+| 5 | Vertex colour painting | Break up repeated turf and darken rock bases without creating false paths. |
+| 6 | Flow maps | Steer painted currents around the ford stones. Check that foam travels downstream. |
+| 7 | Stylized shoreline foam | Use broken, curling strokes to show the force of the sea below the cliffs. |
+| 8 | Wind-driven vegetation | Compare still, light and gusting wind. Keep the trail readable as branches move. |
+| 9 | Height fog | Pool haze below the bridge while keeping the deck and units clear. |
+| 10 | Cloud shadows | Sweep a broad shadow over both teams. Check selection contrast at the darkest point. |
+| 11 | Rim lighting | Separate dark armour from spruce in shadow. Watch for a bright halo in daylight. |
+| 12 | Contact shadows | Ground boots and bridge supports. Keep the selected unit’s marker visible. |
+| 13 | Animated sky shaders | Let eyes emerge from clouds and a hand resolve from stars. Check whether the shapes reward a second look. |
+| 14 | Ground mist | Drift thin patches along the riverbank without hiding feet or cell boundaries. |
+| 15 | Secondary motion | Compare the follow-through of a cloak, a braid and a heavy chain after a sudden stop. |
+| 16 | Weapon trails | Compare the short sweep of a dagger with the heavier arc of Nigel’s axe. |
+| 17 | Impact frames | Test a brief change in pose or contrast on contact. Check which unit took the blow. |
+| 18 | Hitstop | Compare short visual pauses on a light and heavy strike. Leave simulation timing alone. |
+| 19 | Environmental particles | Try leaves, spirits and embers separately. Keep attention on the active champion. |
+| 20 | Dynamic lighting | Compare candlelight and spell light on the same stone. Preserve the painted shadow shapes. |
 
-The existing RetroWorld autoload and editor preview still supply the material adapter. The full-screen dither pass is disconnected. Models keep albedo, UV transforms, alpha cutouts, normal, roughness, metal, AO and emission maps where supported. Generated materials share a shader per variant and are cached by source and team. Keep imported unit meshes beneath the fixture's Facing node and supply TeamId. Unshaded indicators, alpha overlays and custom effects bypass conversion. Keep vertex snap and affine mapping off. No active water surface was found in the main level. The unused creek and mine shaders are unchanged.
+### Full technique catalogue
 
-The center reads the same ownership state as the HUD. A disputed center flashes amber. An occupied crystal retracts visually to keep torsos legible. The existing four-crown sets retain faction ownership, with amber contention pulses. Check dynamic ownership in Play mode. Editor preview does not simulate a match.
+These options include alternatives and overlapping techniques. For example, compare painted shadows against dynamic shadows before combining them. Use toggles for effects, sliders for strength, and side-by-side versions for changes to artwork, animation or rendering methods. Review performance options against identical camera paths.
 
-## Landscape and lighting
+#### Lighting and shadows
 
-Use the existing ProceduralWorld inspector. Seed 18475, cluster strength 0.78, forest density 0.69, rock density 0.39 and mountain amplitude 20.5 define this release. Keep the protected rectangle and bridge exclusions. Large trees stay away from the grid. Put saplings close to larger trees, half bury stones in groups and leave negative space along the approach. A block of trees on a tactical tile must still mean cover.
+- **Light and bounce** — global illumination, baked lighting, lightmaps, bounce lighting, light probes, reflection probes, dynamic lighting and emissive materials.
+- **Surface lighting** — ambient occlusion (AO), screen-space ambient occlusion (SSAO), horizon-based ambient occlusion (HBAO), screen-space indirect lighting (SSIL), rim lighting and subsurface scattering.
+- **Shaped light** — light cookies, volumetric lighting, god rays and light shafts.
+- **Shadow methods** — contact shadows, soft shadows, cascaded shadow maps, percentage-closer filtering (PCF), contact-hardening shadows (PCSS), blob shadows, projected shadows, baked shadows, cloud shadows and animated shadows.
 
-The included `Assets/Levels/CliffsideArenaHollowCourt/Landscape/HollowCourtLandscape.scn` is already baked. Change decorations with Rebuild Decorative Instances. Changing landforms requires Generate Surrounding World. Save work and back up the bake before regeneration. Reload the scene afterward. Never rebuild tactical data for an art pass.
+#### Painted surfaces and stylized rendering
 
-Use WorldLighting for the warm directional key, cool fill and depth fog. High uses 2× MSAA, four shadow splits, 69 units of shadow distance and restrained glow. Medium uses two splits and no MSAA. Low drops directional shadows and MSAA. Keep exposure fixed. Compatibility uses depth fog and existing surface AO maps. Avoid extra full-screen effects, camera blur and volumetric fog on this backend.
+- **Light and colour** — cel shading, toon shading, ramp shading, texture-based lighting, stylized specular highlights, MatCap shading, palette mapping and gradient mapping.
+- **Edges and marks** — inverted hull outlines, screen-space outlines, depth-based outlines, normal-based outlines, painterly shaders, Kuwahara filtering, cross-hatching, halftone shading and brushstroke shaders.
+- **Surface detail** — hand-painted textures, normal mapping, bump mapping, height mapping, parallax mapping, parallax occlusion mapping, displacement mapping and detail textures.
+- **Terrain and wear** — vertex colour painting, triplanar mapping, texture blending, terrain splat mapping, procedural noise, roughness variation, edge wear, moss accumulation, wetness shaders and decals.
+- **Material effects** — Fresnel effects and dissolve shaders.
 
-## Reproduce the checks
+#### Water, weather and atmosphere
 
-Use the Godot 4.7.2 .NET console executable as `$godot` in PowerShell from the project root. Use a real rendering driver for captures and baking.
+- **Water motion** — Gerstner waves, vertex displacement, flow maps, water ripples, waterfalls, surface distortion and water trails.
+- **Water appearance** — screen-space reflections, planar reflections, refraction, depth-based water colouring, shoreline foam, intersection foam, caustics and underwater fog.
+- **Air and sky** — distance fog, height fog, volumetric fog, local fog volumes, ground mist, atmospheric scattering, procedural skies, volumetric clouds, animated skyboxes, animated sky shaders and parallax backgrounds.
+- **Living terrain** — weather systems, wind simulation, vertex-animated vegetation, interactive grass, falling leaves, floating dust, fireflies, rain splashes, lightning and environmental particles.
 
-```powershell
-$env:GODOT_BIN = $godot
-dotnet build PawnsOfDivinity.csproj
-dotnet test Tests/PawnsOfDivinity.Tests/PawnsOfDivinity.Tests.csproj -m:1
-& $godot --path . -- --beta-smoke-test
-& $godot --path . -- --verify-tactical-grid
-& $godot --path . res://Scenes/Tests/CharacterAnimationVerification.tscn
-& $godot --path . --disable-vsync --script res://Scripts/World/ReviewBattlefield.gd -- --review-output=res://artifacts/review --review-native --review-terrain --review-valley --review-states --audit-materials
-```
+#### Champions and combat
 
-Use `--capture-attack`, `--capture-movement` and `--capture-objectives` as separate play runs for actual HUD feedback. The optional review states exercise the shader in isolation. Their neutral gameplay label stays unchanged by design. Keep them distinct from match captures.
+- **Movement** — inverse kinematics, foot placement, look-at tracking, secondary motion, spring bones, cloth simulation, hair physics, breathing animation, procedural leaning, animation blending and additive animation.
+- **Acting** — squash and stretch, anticipation, follow-through, facial expressions and eye tracking.
+- **Visibility** — silhouette highlighting, occlusion transparency and character selection shaders.
+- **Attack motion** — weapon trails, mesh trails, ribbon particles, speed lines, afterimages, ghost trails, smear frames and projectile trails.
+- **Hit feedback** — impact frames, hit flashes, hitstop, screen shake, camera impulses, shockwaves, radial blur, distortion fields, particle bursts, ground cracks, directional sparks, impact decals, damage overlays and dynamic impact lighting.
+- **Magic** — magic circles, energy shields and disintegration effects.
 
-## Southern bank and old road
+#### Camera and post-processing
 
-Keep the grid and Terrain3D authoritative. SouthBank is a visual overlap in field coordinates. Its inner edge dips under the shelf and its outer edge sinks into the valley. Reuse KingdomSurface on both sides. The bake interpolates woodland, exposed stone, trail and verge weights from each landscape triangle into vertex RGBA. Ease normals near the join and inspect the slopes under both bridges at grazing angles. Group stones and briars outside the playable area.
+- **Framing** — orthographic projection, perspective projection, camera smoothing, camera damping, dynamic framing, cinematic transitions, camera shake, dolly zoom, tilt-shift, object fading, camera collision avoidance, focus transitions and parallax scrolling.
+- **Exposure and colour** — bloom, glow, colour grading, colour lookup tables (LUTs), tone mapping, HDR, auto exposure, dithering and posterization.
+- **Lens and finish** — vignette, film grain, chromatic aberration, lens distortion, depth of field, motion blur, lens flare and sharpening.
 
-Frame the pass with a broken beacon line, a roadside shrine and an aqueduct. Let the worn path link the southern structures. Leave openings and sightlines clear. Bury foundations in the slope and check parapets against the nearest tile during camera rotation. OuterKingdom sites use field X, Z and yaw in radians. MarchStone reads block tone from U and height from 1 - V. Reserve U above 0.89 for muted gilt. Use world-space slate, cool distance wash, low moss and shared Court light bands. Keep the bake free of collision and navigation data.
+#### Image quality and performance
 
-## Painted masks
+- **Sampling and resolution** — MSAA, FXAA, TAA, SMAA, anisotropic filtering, mipmapping, dynamic resolution, spatial upscaling and temporal upscaling.
+- **Scene cost** — level of detail (LOD), impostors, occlusion culling, frustum culling, GPU instancing, mesh batching and texture atlases.
 
-Each playable model has two 1024 × 1024 UV0 masks in `Assets/Characters/<Character>/Textures/`. Use lossless RGBA, mipmaps, linear filtering, no sRGB conversion, no normal conversion and no alpha-border repair. Alpha carries independent data. Keep the albedo sampler in colour space.
+### Cody’s review log
 
-| Atlas suffix | Red | Green | Blue | Alpha |
-| --- | --- | --- | --- | --- |
-| Body | Skin | Hair | Fabric | Leather |
-| Detail | Steel or weathered stone | Gold | Fur | Magic |
+Everything starts **unreviewed**. Record a row for each comparison, including options Cody leaves off. Keep tactical and close combat choices separate when they differ. Mark unsupported experiments as blocked and record the dependency. Check [Godot’s renderer comparison](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html) against the installed version before proposing renderer changes.
 
-Run the following from the project root after changing a character atlas or geometry. Blender rasterizes rest positions. Python uses NumPy, SciPy and Pillow to classify anatomical regions and painted colours, pad UV islands and soften edges. Inspect the results after each rebake, especially thin trim, braids and markings. The older Pigments masks are unused for characters.
+| Technique | View and preset | Decision (keep, off, revisit, blocked) | Settings and reason | Capture and frame time |
+|---|---|---|---|---|
+| — | — | — | — | — |
 
-```powershell
-& $blender -b --factory-startup --python-exit-code 1 -P Tools/CharacterUV.py
-python Tools/CharacterMasks.py
-& $godot --headless --editor --path . --import
-```
+## Reference access
 
-Runtime poses come from a skeleton-rooted AnimationPlayer and the matching Mixamo library. The editor can show the bind pose. Check Idle, Walk, Attack, HitReaction and Death in the verification scene and inspect both teams during play.
-
-Gatehouse projects 2048 by 1024 texels across the drawbridge local XZ plane. Red carries grain, knots, plank gaps and wear. Green selects straps and side rails. Blue carries edge light and patina. Height isolates raised chains and winding gear. Preserve UV0 for underlying wear and fasteners. Keep abutments cooler and lighter than timber.
-
-## Rebuilding the art
-
-Run the review above first. The valley option records 24 headings, both bridges, distant sites and ten portraits at one lighting position. It also writes bank.csv with surface samples. Run from the project root with Blender and Godot paths in PowerShell variables.
-
-```powershell
-& $blender -b --factory-startup --python-exit-code 1 -P Tools/BakeCourtPigments.py
-& $blender -b --factory-startup --python-exit-code 1 -P Tools/BuildCourtMarches.py -- artifacts/review/bank.csv
-& $godot --headless --editor --path . --import
-& $godot --path . --script res://Scripts/World/BakeLandscape.gd
-```
-
-Retain the GLBs, PNGs, import settings, shader includes and build tools with the local asset library. Git excludes many of these files. Review legacy texture path casing before a case-sensitive export.
+The linked PNGs live in the local, Git-ignored SourceAssets library. If missing on another checkout, restore the named files from Cody’s source library before matching the style. Keep these references outside runtime dependencies. Follow [asset handling](../Pipeline/README.md) for exports.
